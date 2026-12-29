@@ -5,6 +5,7 @@ import xml.etree.ElementTree as ET
 from inventory import entries,home,data
 from application_names import installed_icon_names,launcher_names
 from pack import build
+import common_apps
 
 def gui_names():
     # A linkage scan catches X11 and GTK/Qt tools without launchers. It also
@@ -94,6 +95,8 @@ def main():
     check('Launcher icons',[r['target'] for r in plan])
     check('Desktop actions',[a for row in plan for a in row['actions'].values()])
     check('Application image names',installed_icon_names())
+    check('Additional application names',common_apps.lookups)
+    errors.extend(key for key,model in common_apps.lookups.items() if names.get(key)!=model)
     check('AppStream',appstream())
     check('Autostart IDs',autostart())
     check('Graphical toolkit or AppImage',gui_names())

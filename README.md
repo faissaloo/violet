@@ -44,6 +44,8 @@ After editing the Markdown or template, regenerate the browser copy and check it
 
 ## Theme catalogue
 
+Violet includes [74 additional applications](common_apps.txt) independently of which packages are installed. Each row gives a model ID, display name and alternate launcher names. Search the Collection section of the generated catalogue or view `build/collection.png` for the whole set. The application scan checks these assignments separately from the installed launchers. Adding an icon leaves the menu and installed software unchanged.
+
 Run the local build below to produce `build/catalogue.html` with icon names and previews at ten sizes. The gallery covers applications, controls, device indicators and status frames. The inventory and coverage reports reflect the applications installed on the machine that generates them. Keep them local.
 
 ## Browser study
@@ -163,4 +165,4 @@ PulseAudio Volume Control uses `multimedia-volume-control` for System Sounds and
 
 Run `/usr/bin/python3 rescan.py` to list new and removed launchers. Check the proposed assignments and add missing program identities in `application_names.py`. Register their geometry in a module listed in `series.py`. Use `/usr/bin/python3 rescan.py --merge` to merge the changes into the original inventory. This keeps the pre-installation icon fields for existing launchers and records retired IDs separately. Render the new models, export their dock meshes and rebuild the pack and catalogue before checking the new names.
 
-This machine's in-place extension uses the pre-update snapshots in `build/apps`. Run `/usr/bin/python3 extend.py check` to compare the staged files with the active installation. It verifies the preserved artwork and dock models. Running `/usr/bin/python3 extend.py apply` backs up changed files and retains the original launcher rollback records. Run both installed toolkit checks and `/usr/bin/python3 audit_apps.py --installed` afterwards. The earlier `update_series.py` was specific to the transition to 189 designs.
+This machine's in-place extension uses the pre-update snapshots in `build/common` for the collection and `build/apps` for the earlier release. Run `/usr/bin/python3 extend.py check --icons-only` to compare the staged icons with the active installation. It verifies the preserved artwork and dock models. Running `/usr/bin/python3 extend.py apply --icons-only` backs up changed files and updates the icon files without applying desktop settings or editing launchers. VS Code uses the launcher name `code`. The original source document is preserved under `sourcefile`. Run both installed toolkit checks and `/usr/bin/python3 audit_apps.py --installed` afterwards.

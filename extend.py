@@ -5,7 +5,8 @@ from gtk_theme import configure
 from pathlib import Path
 import os,sys,shutil,tempfile,time,hashlib,subprocess
 build=Path('build')
-baseline=build/'apps'
+icons_only='--icons-only' in sys.argv
+baseline=build/('common' if (build/'common/icons.json').exists() else 'apps')
 old=load(baseline/'icons.json')
 previous=old
 oldrows={x['id']:x for x in load(baseline/'plan.json')}
@@ -16,7 +17,9 @@ staged=share/theme
 meshdir=Path('scalable/apps')
 backup=Path((state/'latest').read_text())
 manifest=load(backup/'manifest.json')
-assert set(old.values())<=set(models.values())
+# The old generic code file became sourcefile to free the launcher ID for VS Code.
+renames={'code':'sourcefile'} if models.get('code')=='bluebench' else {}
+assert {renames.get(v,v) for v in old.values()}<=set(models.values())
 assert all(models[k]==v for k,v in old.items() if v in Path('approved.txt').read_text().split() and k in models and k==v)
 work=[]
 def stage(src,dst,allow_existing=True):
@@ -36,10 +39,13 @@ for folder in staged.glob('*x*/apps'):
     for k,v in models.items():
         src=folder/(k+'.png')
         dst=data/src.relative_to(share)
-        if old.get(k)==v:assert digest(src)==digest(dst),k
+        if k in old and renames.get(old[k],old[k])==v:assert digest(src)==digest(dst),k
+        if k=='code' and k in renames and digest(dst) not in (digest(src),digest(folder/'sourcefile.png')):
+            raise FileExistsError(dst)
         stage(src,dst,k in previous)
-for name in ['index.theme','README.md','DESIGN.md']:
-    stage(staged/name,base/name)
+if not icons_only:
+    for name in ['index.theme','README.md','DESIGN.md']:
+        stage(staged/name,base/name)
 for model in set(models.values()):assert models.setdefault(model,model)==model,model
 for key,model in models.items():
     name=key+'.glb'
@@ -50,11 +56,14 @@ for key,model in models.items():
         src=baseline/'links'/model/name
         src.parent.mkdir(exist_ok=True,parents=True)
         if not src.is_symlink():src.symlink_to(model+'.glb')
-        if dst.exists() and not dst.is_symlink():raise FileExistsError(dst)
+        if dst.exists() and not dst.is_symlink():
+            if key not in renames or signature(dst)!=signature(build/'live/Violet'/meshdir/(renames[key]+'.glb')):
+                raise FileExistsError(dst)
     stage(src,dst,key in previous or key==model and dst.is_symlink())
 style=share/'plasma/desktoptheme/Violet'
-for src in [*(style/'icons').glob('*.svg'),style/'metadata.json']:
-    stage(src,data/src.relative_to(share))
+if not icons_only:
+    for src in [*(style/'icons').glob('*.svg'),style/'metadata.json']:
+        stage(src,data/src.relative_to(share))
 current={r['id']:r for r in entries()}
 overrides={row['dest']:row for row in manifest['launchers']}
 edits=[]
@@ -64,6 +73,7 @@ for row in planned:
     entry=current[row['id']]
     assert row['actions']==entry['actions'],row['id']
     if entry['icon']==row['target']:continue
+    if icons_only:raise RuntimeError('Unexpected launcher edit: '+row['id'])
     was=oldrows.get(row['id'])
     assert (was['target'] if was else row['icon'])==entry['icon'],row['id']
     src=Path(entry['path'])
@@ -88,7 +98,7 @@ for row in planned:
     edits.append((src,dst,digest(patch)))
 work.sort(key=lambda item:(item[0].is_symlink(), 'applications' in item[1].parts))
 print(len(work),'files to update including',len(edits),'launcher icon fields',flush=True)
-if sys.argv[1:]!=['apply']:sys.exit()
+if [a for a in sys.argv[1:] if a!='--icons-only']!=['apply']:sys.exit()
 assert os.geteuid()!=0 and (base/'index.theme').is_file()
 if work:
     saved=backup/('coverage-'+time.strftime('%Y%m%d-%H%M%S'))
@@ -115,9 +125,9 @@ if work:
         else:
             original=str((saved/dst.relative_to(data)).relative_to(backup)) if src==dst else ''
             manifest['launchers'].append(dict(source=str(src),dest=str(dst),original=original,digest=checksum))
-    dump(backup/'manifest.json',manifest)
+    if edits:dump(backup/'manifest.json',manifest)
     assert all(signature(src)==signature(dst) for src,dst,_ in work)
-configure(backup,config,atomic)
+if not icons_only:configure(backup,config,atomic)
 notify()
 if any('desktoptheme' in dst.parts for _,dst,_ in work):
     run('plasma-apply-desktoptheme','default')
