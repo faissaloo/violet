@@ -20,6 +20,19 @@ for folder in ['aurorae/themes/Violet','plasma/desktoptheme/Violet']:
         ids=[node.attrib['id'] for node in doc.iter() if 'id' in node.attrib]
         assert len(set(ids))==len(ids)
         assert not QImage(str(p)).isNull(),p
+if '--widgets' in sys.argv:
+    assert app.style().objectName().lower() == 'violet'
+    decoration = root / 'aurorae/themes/Violet/decoration.svg'
+    svg = ET.parse(decoration)
+    image = QImage(str(decoration))
+    for state in ('', 'inactive-'):
+        for part in (f'decoration-{state}top', f'decoration-maximized-{state}center'):
+            group = svg.find(f".//*[@id='{part}']")
+            assert group is not None, part
+            face = group[0].attrib
+            x = int(face['x']) + int(face['width']) // 2
+            edges = [image.pixelColor(x, y).name() for y in (0, 1, 34, 35)]
+            assert edges == ['#a2a3af', '#696a77', '#272831', '#0c0c13'], (part, edges)
 models=json.loads(Path('build/icons.json').read_text())
 base=root/'icons/Violet'
 rows=json.loads(Path('build/plan.json').read_text())

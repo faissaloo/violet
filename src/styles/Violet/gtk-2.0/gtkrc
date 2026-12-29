@@ -1,0 +1,34 @@
+style "violet" {
+  xthickness = 2
+  ythickness = 2
+  bg[NORMAL] = "#42434c"
+  bg[ACTIVE] = "#32333c"
+  bg[PRELIGHT] = "#686878"
+  bg[SELECTED] = "#7532db"
+  bg[INSENSITIVE] = "#50515b"
+  fg[NORMAL] = "#f5f4fa"
+  fg[ACTIVE] = "#ffffff"
+  fg[PRELIGHT] = "#ffffff"
+  fg[SELECTED] = "#ffffff"
+  fg[INSENSITIVE] = "#bdbfcb"
+  base[NORMAL] = "#202127"
+  base[ACTIVE] = "#6038a0"
+  base[SELECTED] = "#7532db"
+  base[INSENSITIVE] = "#32333c"
+  text[NORMAL] = "#f5f4fa"
+  text[ACTIVE] = "#ffffff"
+  text[SELECTED] = "#ffffff"
+  text[INSENSITIVE] = "#bdbfcb"
+  GtkWidget::focus-line-width = 2
+  GtkRange::slider-width = 15
+  GtkButton::default-border = { 2, 2, 2, 2 }
+}
+style "violet-button" = "violet" {
+  bg[NORMAL] = "#676873"
+  bg[ACTIVE] = "#7532db"
+  bg[PRELIGHT] = "#776694"
+}
+style "violet-entry" = "violet" { base[NORMAL] = "#1b1b21" }
+class "GtkWidget" style "violet"
+class "GtkButton" style "violet-button"
+class "GtkEntry" style "violet-entry"

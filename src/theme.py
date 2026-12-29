@@ -81,7 +81,7 @@ def nine(prefix,c,offset,top=3,pressed=False,margin=0,outline=False,stepped=Fals
                 if j==0 or (j==1 and prefix=='north-'):out+=rect(x,y+step,w,1,col)
             for step,col in enumerate(shadows):
                 if i==2 or (i==1 and prefix=='east-'):out+=rect(x+w-1-step,y,1,h,col)
-                if j==2 or (j==1 and prefix=='south-'):out+=rect(x,y+h-1-step,w,1,col)
+                if j==2 or (j==1 and prefix=='south-') or (j==0 and prefix.startswith('decoration-')):out+=rect(x,y+h-1-step,w,1,col)
             out+='</g>'
     if margin:
         for idx,side in enumerate(['top','bottom','left','right']):
@@ -126,7 +126,7 @@ ButtonMarginTop=1
 ''')
     body=nine('decoration-',frame,0,36,stepped=True)+nine('decoration-inactive-',frame,48,36,stepped=True)
     for x,pre in [(98,''),(136,'inactive-')]:
-        body+=f'<g id="decoration-maximized-{pre}center">'+rect(x,0,32,36,frame)+rect(x,0,32,1,'a2a3af')+rect(x,1,32,1,'696a77')+'</g>'
+        body+=f'<g id="decoration-maximized-{pre}center">'+rect(x,0,32,36,frame)+rect(x,0,32,1,'a2a3af')+rect(x,1,32,1,'696a77')+rect(x,34,32,1,'272831')+rect(x,35,32,1,'0c0c13')+'</g>'
     svg(aur/'decoration.svg',body,180,80)
     paths={'close':'M7 7L19 19M7 19L19 7','minimize':'M6 18H20','maximize':'M6 7H20V19H6ZM6 9H20',
            'restore':'M9 10V6H20V16H17M5 11H16V20H5ZM5 13H16',

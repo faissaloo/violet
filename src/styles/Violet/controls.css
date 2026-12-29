@@ -1,0 +1,195 @@
+/* Violet GTK 3 and 4. The toolkit supplies symbolic assets and layout metrics. */
+@define-color theme_bg_color #42434c;
+@define-color theme_fg_color #f5f4fa;
+@define-color theme_base_color #202127;
+@define-color theme_text_color #f5f4fa;
+@define-color theme_selected_bg_color #7532db;
+@define-color theme_selected_fg_color #ffffff;
+@define-color insensitive_fg_color #bdbfcb;
+@define-color borders #272831;
+@define-color warning_color #ffecb3;
+@define-color error_color #ff9685;
+@define-color success_color #8fe0bc;
+@define-color accent_color #c3a2ff;
+@define-color accent_bg_color #7532db;
+@define-color accent_fg_color white;
+@define-color violet_focus #a378ff;
+@define-color violet_inset #1b1b21;
+@define-color violet_side #32333c;
+
+.background, window, dialog, messagedialog, statusbar, toolbar, .toolbar,
+menubar, .menubar, actionbar > revealer > box, headerbar, .titlebar {
+  background-image: none;
+  background-color: @theme_bg_color;
+  color: @theme_fg_color;
+  border-radius: 0;
+}
+window.csd, window.solid-csd, decoration, window.background, window > box,
+headerbar, .titlebar, .titlebar:backdrop, .csd .titlebar, .csd headerbar {
+  border-radius: 0;
+}
+headerbar, .titlebar, headerbar:backdrop, .titlebar:backdrop {
+  min-height: 34px;
+  padding: 3px 5px;
+  border: 1px solid;
+  border-color: #a2a3af #0c0c13 #0c0c13 #a2a3af;
+  background: @theme_bg_color;
+  color: white;
+  box-shadow: inset 1px 1px #696a77, inset -1px -1px #272831;
+}
+headerbar:backdrop, .titlebar:backdrop { color: @insensitive_fg_color; }
+.titlebar headerbar { border: none; box-shadow: none; padding: 0; }
+toolbar, .toolbar, menubar { border-bottom: 1px solid @borders; }
+.view, .view:backdrop, textview, textview text, list, listview, columnview,
+gridview, treeview.view, iconview, flowbox {
+  background-color: @theme_base_color;
+  color: @theme_text_color;
+}
+.sidebar, .sidebar list, .sidebar .view, placessidebar, paned > separator,
+notebook > header { background-color: @violet_side; color: @theme_fg_color; }
+selection, .view:selected, .view:selected:focus, treeview.view:selected,
+row:selected, listview > row:selected, gridview > child:selected,
+flowboxchild:selected, iconview:selected, .sidebar row:selected,
+menuitem:hover, menubar > menuitem:hover, modelbutton:hover {
+  background: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+  border-radius: 0;
+}
+row:hover:not(:selected) { background-color: #383546; }
+row:selected label, menuitem:hover label, button label { color: inherit; }
+*:disabled { color: @insensitive_fg_color; }
+*:link { color: #d4baff; }
+*:visited { color: #efafef; }
+separator { background-color: @borders; min-height: 1px; min-width: 1px; }
+frame, frame > border { border: 1px solid @borders; border-radius: 0; }
+tooltip, tooltip.background { background: @violet_inset; border: 1px solid #a2a3af; border-radius: 0; }
+tooltip label { color: @theme_fg_color; }
+
+button, button:backdrop, headerbar button, .titlebar button, button.titlebutton,
+windowcontrols button > image, treeview header button, columnview header button,
+notebook > header > tabs > tab, menu, popover > contents, scrollbar slider,
+scale slider, switch slider {
+  border-radius: 0;
+  border: 1px solid;
+  border-color: #a2a3af #0c0c13 #0c0c13 #a2a3af;
+  box-shadow: inset 1px 1px #696a77, inset -1px -1px #272831;
+  background: #676873;
+  color: white;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  transition: none;
+}
+button { min-height: 22px; padding: 3px 9px; }
+button.image-button, headerbar button { padding: 3px 5px; }
+button.titlebutton, windowcontrols button > image {
+  min-width: 18px; min-height: 18px; padding: 3px; margin: 0;
+}
+windowcontrols button { background: none; border: 0; box-shadow: none; padding: 0; }
+button.titlebutton.close, windowcontrols button.close > image, button.destructive-action {
+  background: #b83424; border-top-color: #ff9885; border-left-color: #ff9885;
+}
+button.titlebutton.close:hover, windowcontrols button.close:hover > image { background: #df4530; }
+button.suggested-action, button:checked, button.toggle:checked, switch:checked {
+  background: @theme_selected_bg_color; color: white;
+}
+button.flat:not(:hover):not(:active):not(:checked), button.link {
+  background: transparent; box-shadow: none; border-color: transparent;
+}
+button:disabled, button:backdrop:disabled { background: #50515b; color: @insensitive_fg_color; }
+button:hover, headerbar button:hover, scale slider:hover, scrollbar slider:hover,
+windowcontrols button:hover > image, notebook > header > tabs > tab:hover {
+  border-color: #c3a2ff;
+}
+button:active, button:checked, headerbar button:active, windowcontrols button:active > image,
+entry, spinbutton, searchentry, scale trough, progressbar trough, levelbar trough, switch,
+check, radio {
+  border-radius: 0;
+  border: 1px solid;
+  border-color: #0c0c13 #a2a3af #a2a3af #0c0c13;
+  box-shadow: inset 1px 1px #272831, inset -1px -1px #696a77;
+}
+entry, entry:backdrop, searchentry, spinbutton, spinbutton:backdrop, scale trough,
+progressbar trough, levelbar trough, check, radio, switch:not(:checked) {
+  background: @violet_inset; color: @theme_fg_color;
+}
+entry, searchentry, spinbutton { min-height: 24px; }
+entry, searchentry { padding: 3px 6px; }
+spinbutton entry { border: 0; box-shadow: none; }
+button:focus, entry:focus, searchentry:focus, spinbutton:focus, switch:focus,
+checkbutton:focus check, radiobutton:focus radio, scale:focus slider, row:focus {
+  outline: 2px solid @violet_focus; outline-offset: 1px;
+}
+check, radio { min-width: 14px; min-height: 14px; }
+radio { border-radius: 50%; }
+check:checked, radio:checked, check:indeterminate, radio:indeterminate,
+scale highlight, progressbar progress, levelbar block.filled {
+  background: @theme_selected_bg_color; color: white;
+}
+progressbar progress, scale highlight, levelbar block { border: none; border-radius: 0; }
+progressbar trough, progressbar progress { min-height: 10px; }
+scrollbar, scrollbar trough { background: @theme_base_color; border-radius: 0; }
+scrollbar slider { min-height: 12px; min-width: 12px; }
+scrollbar.vertical slider { min-height: 24px; }
+scrollbar.horizontal slider { min-width: 24px; }
+scale slider { min-height: 16px; min-width: 12px; }
+menu, popover > contents { background: @theme_bg_color; padding: 3px; }
+notebook > header > tabs > tab { background: @violet_side; padding: 6px 12px; }
+notebook > header > tabs > tab:checked {
+  background: @theme_bg_color; box-shadow: inset 0 2px @violet_focus;
+}
+
+/* Compound controls carry toolkit-specific child classes. */
+window.background headerbar button.titlebutton:not(.appmenu) {
+  border-radius: 0;
+  padding: 3px;
+  margin: 0 1px;
+  min-height: 18px;
+  min-width: 18px;
+}
+window.background combobox > box > button.combo:only-child,
+window.background spinbutton.horizontal > button.image-button.up:not(.flat),
+window.background spinbutton.horizontal > button.image-button.down:not(.flat),
+window.background spinbutton.horizontal > button,
+window.background scale > trough > slider,
+window.background scrollbar > range > trough > slider {
+  background: #676873;
+  color: white;
+  border-radius: 0;
+  border: 1px solid;
+  border-color: #a2a3af #0c0c13 #0c0c13 #a2a3af;
+  box-shadow: inset 1px 1px #696a77, inset -1px -1px #272831;
+}
+window.background spinbutton.horizontal {
+  border-radius: 0;
+  background: @violet_inset;
+  color: @theme_fg_color;
+  border: 1px solid;
+  border-color: #0c0c13 #a2a3af #a2a3af #0c0c13;
+  box-shadow: inset 1px 1px #272831, inset -1px -1px #696a77;
+}
+window.background spinbutton.horizontal button.image-button:not(.flat):dir(ltr):last-child,
+window.background spinbutton.horizontal button.image-button:not(.flat):dir(rtl):first-child {
+  border-radius: 0;
+}
+window.background spinbutton.horizontal button:active,
+window.background combobox > box > button.combo:checked:only-child,
+window.background scale > trough > slider:active {
+  background: #525360;
+  border-color: #0c0c13 #a2a3af #a2a3af #0c0c13;
+  box-shadow: inset 1px 1px #272831, inset -1px -1px #696a77;
+}
+window.background scale > trough > slider:hover,
+window.background combobox > box > button.combo:hover:only-child { border-color: @accent_color; }
+window.background progressbar.horizontal trough, window.background progressbar.horizontal progress {
+  min-height: 10px;
+  margin: 0;
+}
+window.background progressbar.vertical trough, window.background progressbar.vertical progress {
+  min-width: 10px;
+  margin: 0;
+}
+window.background progressbar trough progress, window.background scale trough highlight {
+  border-radius: 0;
+  background: @theme_selected_bg_color;
+  border: none;
+}

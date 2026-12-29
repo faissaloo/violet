@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Violet
+Comment=Charcoal surfaces with stepped bevels and violet selection
+
+[X-GNOME-Metatheme]
+GtkTheme=Violet
+IconTheme=Violet

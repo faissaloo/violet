@@ -1,0 +1,6 @@
+@import url("resource:///org/gtk/libgtk/theme/Default/Default-dark.css");
+@import url("../controls.css");
+windowcontrols { border-spacing: 3px; }
+entry:focus-within, spinbutton:focus-within, searchentry:focus-within {
+  outline: 2px solid @violet_focus; outline-offset: 1px;
+}
