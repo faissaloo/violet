@@ -1,0 +1,62 @@
+#!/bin/bash
+# Run on a Plasma 5.27 host. Never install into the logged-in desktop.
+set -euo pipefail
+cd "${1:-build/debs}"
+root=$(mktemp -d "$PWD/check.XXXXXXXX")
+trap 'rm -r -- "$root"' EXIT
+packages=(./violet*.deb)
+apt-get -s install "${packages[@]}" >/dev/null
+for file in "${packages[@]}"; do
+    name=$(dpkg-deb -f "$file" Package)
+    echo "Checking $name"
+    if [[ $name != violet ]]; then
+        apt-get -s --no-install-recommends install "$file" >/dev/null
+        if dpkg-deb -f "$file" Depends | grep -qw violet; then
+            echo "Unexpected dependency on another Violet component" >&2
+            exit 1
+        fi
+    fi
+    dpkg-deb -x "$file" "$root"
+done
+cd "$root"
+export XDG_DATA_HOME="$root/home" XDG_DATA_DIRS="$root/usr/share"
+desktop-file-validate usr/share/applications/violet-dock.desktop
+test -x usr/lib/violet/audio/audio-start
+test -f usr/share/doc/violet-docs/guide/DESIGN.html
+test -f usr/share/wallpapers/CherryTerrace/contents/images/1920x1200.png
+test -f usr/share/color-schemes/Violet.colors
+test -d usr/share/aurorae/themes/Violet
+test -d usr/share/plasma/desktoptheme/Violet
+for bin in usr/bin/* usr/lib/*/violet/*.so; do
+    deps=$(ldd "$bin")
+    if grep -q 'not found' <<< "$deps"; then echo "$deps"; exit 1; fi
+done
+for path in usr/share/plasma/plasmoids/org.violet.worldclock/contents/ui/{directory,zones}.js; do
+    test "$(stat -c %s "$path")" -gt 10000
+done
+/usr/bin/python3 - <<'PY'
+from pathlib import Path
+import re
+root = Path.cwd()
+for path in root.rglob('*'):
+    if path.is_symlink():
+        assert not path.readlink().is_absolute(), path
+        assert path.resolve(strict=True).is_relative_to(root), path
+    elif path.is_file():
+        assert path.is_relative_to(root/'usr'), path
+        assert b'/home/faissaloo/' not in path.read_bytes(), path
+guide = Path('usr/share/doc/violet-docs/guide')
+for url in re.findall(r'(?:href|src)="([^"#]+)"', (guide/'DESIGN.html').read_text()):
+    assert (guide/url).is_file(), url
+icons = Path('usr/share/icons/Violet')
+models = {p.stem for p in icons.glob('scalable/apps/*.glb')}
+assert len(models) > 2000
+sizes = list(icons.glob('[0-9]*x*/apps'))
+assert len(sizes) == 10
+for size in sizes:
+    assert models == {p.stem for p in size.glob('*.png')}, size
+PY
+usr/bin/live-icon check "$(usr/bin/live-icon lookup Violet org.kde.dolphin)"
+find usr/share/icons/Violet/scalable/apps -type f -name '*.glb' -print0 |
+    xargs -0 -P 4 -n 1 usr/bin/live-icon check >/dev/null
+echo "Package checks passed"

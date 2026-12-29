@@ -15,6 +15,8 @@ A KDE Plasma 5 desktop with charcoal window frames, violet highlights and hand-m
 
 ## Get started
 
+[Download Ubuntu 24.04 packages](https://github.com/faissaloo/violet/releases/tag/v0.1.0) · [Install the full desktop or individual components](docs/packages.md)
+
 ```sh
 git clone --recurse-submodules https://github.com/faissaloo/violet.git
 cd violet
