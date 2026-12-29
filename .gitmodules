@@ -1,0 +1,4 @@
+[submodule "plank-reloaded"]
+	path = plank-reloaded
+	url = https://github.com/faissaloo/plank-reloaded.git
+	branch = violet-wayland
