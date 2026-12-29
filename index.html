@@ -1,0 +1,108 @@
+<!doctype html><meta charset="utf-8"><title>Violet • Dolphin preview</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="finish.css">
+<nav><img class="brand" src="icons/start-here.png" alt="Ubuntu"><b>Dolphin</b><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>G</u>o</span><span><u>T</u>ools</span><span><u>S</u>ettings</span><span><u>H</u>elp</span>
+<div class="tray">
+<svg viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z"/><path d="M15 8Q19 12 15 16M18 5Q25 12 18 19" stroke="white" fill="none" stroke-width="2"/></svg>
+<svg viewBox="0 0 24 24"><path d="M0 7Q12 -3 24 7L21 10Q12 3 3 10ZM5 12Q12 6 19 12L16 15Q12 12 8 15ZM10 17Q12 15 14 17L12 20Z"/></svg>
+<svg viewBox="0 0 24 24" style="width:25px;height:25px"><path fill-rule="evenodd" d="M1 6H21V18H1ZM2.5 7.5V16.5H19.5V7.5ZM22 10H24V14H22ZM4 9H17V15H4Z"/></svg>
+<time>Tue 29 Dec 22:14</time>
+<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" fill="none" stroke="white" stroke-width="2.5"/><path d="M14 16L16 14L23 21L21 23Z"/></svg>
+</div></nav>
+<main>
+<header><img src="icons/dolphin.png">Applications - Dolphin<div class="group"><button aria-label="Minimize"><img src="controls/minimize.png" alt=""></button><button aria-label="Maximize"><img src="controls/maximize.png" alt=""></button><button aria-label="Close" class="close"><img src="controls/close.png" alt=""></button></div></header>
+
+<div class="bar"></div>
+<section><aside></aside><div id="grid"></div></section>
+<footer><span id="status" style="flex:1">10 applications</span>−<div class="track"></div>+<div class="sep" style="height:20px"></div>148.3 GiB free <div class="grip"></div></footer>
+</main>
+<div id="panel"></div>
+<script>
+function fit(){
+ const scale=Math.min(1.16,innerWidth/1320,(innerHeight-136)/684)
+ const main=document.querySelector('main')
+ main.style.transform='translate(-50%,calc(-50% - '+Math.min(33,innerHeight*.04)+'px)) scale('+Math.max(.1,scale)+')'
+ const dock=document.querySelector('#panel')
+ dock.style.transform='translateX(-50%) scale('+Math.min(1.13,innerWidth/1110,innerHeight/590)+')'
+ dock.style.transformOrigin='bottom center'
+}
+onresize=fit;fit()
+</script>
+<script>
+function symbol(id){return '<img class="control" draggable="false" alt="" src="controls/'+id+'.png">'}
+function buttons(...ids){return ids.map(id=>'<button class="'+(id==='grid'?'active':'')+'" style="'+(id==='forward'?'opacity:.5':'')+'">'+symbol(id)+'</button>').join('')}
+document.querySelector('.bar').innerHTML=buttons('back','forward','up')+'<div class="sep"></div>'+buttons('home')+'<div class="path">'+symbol('desktop')+' Computer '+symbol('next')+symbol('apps')+' Applications</div>'+buttons('grid','list')+'<div class="search">'+symbol('search')+'<input type="search" aria-label="Search applications" placeholder="Search"></div>' 
+const pic=id=>'<img draggable="false" src="icons/'+id+'.png">'
+let menu=''
+for(let [id,title] of [['','Places'],['home','Home'],['desktop','Desktop'],['docs','Documents'],['download','Downloads'],['apps','Applications'],['trash','Trash'],['','Remote'],['network','Network'],['','Devices'],['partitionmanager','System']]){
+ menu+=id?'<div class="row '+(id==='apps'?'selected':'')+'">'+(id==='partitionmanager'?pic(id):symbol(id))+title+'</div>':'<h4>'+symbol('expand')+title+'</h4>'
+}
+document.querySelector('aside').innerHTML=menu
+for(let [id,title] of [['dolphin','Dolphin'],['konsole','Konsole'],['kate','Kate'],['spectacle','Spectacle'],['kcalc','KCalc'],['elisa','Elisa'],['kmail','KMail'],['kclock','KClock'],['kmix','KMix'],['partitionmanager','Partition Manager']]){
+ let item=document.createElement('div')
+ item.className='app'
+ item.innerHTML=pic(id)+'<span>'+title+'</span>'
+ item.onclick=()=>{
+ document.querySelectorAll('.app').forEach(el=>{el.classList.toggle('chosen',el===item);el.lastChild.classList.toggle('selected',el===item)})
+ const count=grid.querySelectorAll('.app:not([hidden])').length
+ document.getElementById('status').textContent=title+' selected • '+count+(count===1?' application':' applications')
+ }
+ grid.append(item)
+}
+</script>
+<script>grid.firstElementChild.click()</script>
+<dialog id="detail" aria-label="Icon detail">
+ <img alt="">
+ <div><a id="compare" href="lighting.html">Compare lighting</a> · Click image or press Esc to close</div>
+</dialog>
+<style>
+#detail{padding:22px;border:1px solid #18181d;background:var(--canvas);color:#ddd;box-shadow:var(--raised),0 16px 54px #0009;text-align:center;cursor:zoom-out}
+#compare{color:#cfb6ff} #detail::backdrop{background:#080711ac}
+#detail img{display:block;margin:0 auto 20px;max-width:78vw;max-height:72vh;filter:drop-shadow(0 6px 5px #0005)}
+</style>
+<script>
+// Transparent lower margins, measured from the 16% alpha contour at 76 CSS pixels.
+const margins={'start-here':6,dolphin:10.5,konsole:4.6,kate:6.2,kmail:11.7,spectacle:10,elisa:9.6,kmix:8.9,kclock:15.2,kcalc:3.2,partitionmanager:8.2,trash:5.7}
+const dock=document.querySelector('#panel')
+for(const id of ['start-here','|','dolphin','konsole','kate','kmail','spectacle','elisa','kmix','kclock','kcalc','partitionmanager','|','trash']){
+ if(id==='|'){dock.insertAdjacentHTML('beforeend','<div class="sep"></div>');continue}
+ const pin=document.createElement('div')
+ pin.className='pin '+(id==='start-here'?'launcher':id==='dolphin'?'running':'')
+ pin.innerHTML=id==='trash'?symbol(id):pic(id)
+ pin.style.setProperty('--bottom',margins[id]+'px')
+ dock.append(pin)
+}
+const modes=[...document.querySelectorAll('.bar button')].slice(-2)
+modes.forEach((btn,i)=>{
+ btn.ariaLabel=i?'List view':'Icon view'
+ btn.onclick=event=>{
+  if(event.altKey)return
+  modes.forEach(el=>el.classList.toggle('active',el===btn))
+  grid.classList.toggle('list',i===1)
+ }
+})
+document.querySelector('.search input').oninput=e=>{
+ const q=e.target.value.trim().toLowerCase()
+ let count=0
+ for(const item of grid.children){
+  item.hidden=!item.textContent.toLowerCase().includes(q)
+  if(!item.hidden)count++
+ }
+ document.getElementById('status').textContent=count+(count===1?' application':' applications')
+}
+const detail=document.querySelector('#detail')
+function inspectIcon(img){
+ detail.querySelector('img').src=img.src
+ const file=new URL(img.src).pathname.split('/').slice(-2).join('/')
+ document.getElementById('compare').href='lighting.html#'+file
+ detail.showModal()
+}
+for(const img of document.querySelectorAll('main img,#panel img')){
+ const isApp=img.closest('.app')
+ const isMode=modes.includes(img.parentElement)
+ img.title=isMode?'Click to change view · Alt-click to inspect':isApp?'Double-click to inspect':'Click to inspect'
+ if(!isApp)img.style.cursor=isMode?'pointer':'zoom-in'
+ img.addEventListener(isApp?'dblclick':'click',event=>{if(!isMode||event.altKey)inspectIcon(img)})
+}
+detail.onclick=()=>detail.close()
+</script>

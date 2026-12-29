@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Violet | Lighting comparison</title>
+<style>
+*{box-sizing:border-box}
+body{background:#202127;color:#f6f6fb;font:12pt Hack,monospace;margin:0;min-height:100vh}
+header{background:#42434c;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 4vw;box-shadow:inset 0 1px #fff5,0 1px #000}
+h1{margin:0;font:16pt OCR-A,Hack,monospace}
+a{color:#eee8ff}
+main{width:min(1160px,92vw);margin:26px auto}
+nav,section,footer{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+select,button{font:11pt Hack,monospace;color:white;border:1px solid #101018;background:#42434c;box-shadow:inset 0 1px #ffffff72,0 1px #ffffff38;padding:8px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#7532db;box-shadow:inset 0 2px 3px #13121675}
+section{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:20px auto;position:relative}
+figure{margin:0;display:flex;align-items:center;flex-direction:column}
+figure+figure{border-left:1px solid #ffffff23}
+figcaption{font-size:11pt;color:#dedde5;text-align:center;margin-bottom:12px}
+img{width:min(43vw,56vh,540px);aspect-ratio:1;object-fit:contain}
+#split figure{grid-area:1/1}
+#split figcaption{visibility:hidden}
+#split figure+figure{clip-path:inset(0 0 0 var(--pos));border:none}
+#split:after{content:'';position:absolute;top:28px;bottom:0;left:var(--pos);width:1px;background:#fff9}
+#split{width:min(88vw,68vh,760px);grid-template-columns:1fr}
+#split img{width:100%}
+footer[hidden]{display:none}
+input{accent-color:#904dff;width:min(50vw,480px)}
+@media(max-width:600px){header{font-size:12px}h1{font-size:14px}button,figcaption,select,footer{font-size:12px}}
+</style>
+<header><h1>Violet / Lighting</h1><a href="index.html">Desktop</a></header>
+<main>
+<nav>
+<select id="models" aria-label="Icon"></select>
+<button id="pair" aria-pressed="true">Side by side</button>
+<button id="wipe" aria-pressed="false">Split view</button>
+</nav>
+<section>
+<figure><figcaption>Previous studio</figcaption><img alt="Previous render" id="previousRender"></figure>
+<figure><figcaption>Window light</figcaption><img id="newImage" alt="New render"></figure>
+</section>
+<footer hidden>Before <input id="divider" type="range" min="0" max="100" value="50" aria-label="Comparison position"> After</footer>
+</main>
+<script>
+const area=document.querySelector('section'),slider=document.querySelector('footer')
+const entries={
+ icons:'spectacle dolphin konsole kate kcalc elisa kmail kclock kmix partitionmanager start-here',
+ controls:'home docs up back forward download desktop apps trash network search grid list next expand minimize maximize close'
+}
+for(const [folder,items] of Object.entries(entries)){
+ const group=document.createElement('optgroup')
+ group.label=folder==='icons'?'Applications and launcher':'Controls'
+ for(const id of items.split(' ')){
+  const name=({kmix:'KMix',kcalc:'KCalc',kclock:'KClock',kmail:'KMail',partitionmanager:'Partition Manager','start-here':'Launcher',docs:'Documents'})[id]||id[0].toUpperCase()+id.slice(1)
+  group.append(new Option(name,folder+'/'+id+'.png'))
+ }
+ models.append(group)
+}
+if(Array.from(models.options).some(o=>o.value===location.hash.slice(1)))models.value=location.hash.slice(1)
+models.onchange=()=>{previousRender.src='before/'+models.value;newImage.src=models.value}
+divider.oninput=()=>area.style.setProperty('--pos',divider.value+'%')
+function mode(split){
+ area.id=split?'split':''
+ slider.hidden=!split
+ pair.setAttribute('aria-pressed',!split)
+ wipe.setAttribute('aria-pressed',split)
+}
+wipe.onclick=()=>mode(true)
+pair.onclick=()=>mode(false)
+models.onchange();divider.oninput()
+</script>
+</html>

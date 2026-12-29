@@ -1,0 +1,169 @@
+<!doctype html><meta charset="utf-8"><title>Violet • Dolphin preview</title>
+<style>
+:root{
+ --raised:inset 1px 1px #e3e3ea,inset -1px -1px #111118,inset 2px 2px #9595a1,inset -2px -2px #303039;
+ --sunken:inset 1px 1px #111116,inset -1px -1px #91919b,inset 2px 2px #25252c,inset -2px -2px #56565e
+}
+.group img{width:18px;height:18px;filter:drop-shadow(1px 1px #131319)}
+.close{margin-left:3px}
+
+*{box-sizing:border-box;user-select:none}
+body{margin:0;background:#120825;color:#f5f4ff;font:15px Arial,sans-serif;text-shadow:1px 1px #121214;overflow:hidden}
+#sky,main{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+#sky{width:100%;height:100%}
+main{width:1210px;background:var(--titanium);box-shadow:var(--raised),0 0 0 1px #08080c,0 25px 65px #000b,0 6px 14px #0008;padding:0 5px 5px}
+header,nav,footer,.bar,.path,.group,.row,.search,.track{display:flex;align-items:center}
+header{height:38px;margin:0 -4px;position:relative;justify-content:center;font:bold 16px Arial;background:var(--titanium);box-shadow:inset 0 1px #ffffff68,inset 0 -1px #151519,0 1px #101015;color:#fff;text-shadow:1px 1px #08090b}
+header>img{width:32px;position:absolute;left:6px}
+.group{position:absolute;right:5px;gap:2px}
+button{font:inherit;color:inherit;text-shadow:inherit;display:grid;place-items:center;height:34px;min-width:41px;padding:0;border:1px solid #101016;background:var(--nickel);box-shadow:var(--raised)}
+button:hover{filter:brightness(1.24)}
+button:active,.active{background:var(--violet);box-shadow:var(--sunken)}
+header button{width:26px;min-width:26px;height:26px;}
+.close{background:var(--copper)}
+nav{background:var(--panel);height:31px;gap:23px;padding:0 10px;border-top:1px solid #fff5;border-bottom:1px solid #17171c}
+.bar{height:58px;border-top:1px solid #ffffff42;background:var(--titanium);padding:0 9px;gap:5px;position:relative}
+.sep{height:35px;border-right:1px solid #ffffff30;border-left:1px solid #141418;margin:0 8px}
+.path,.search{height:34px;border:1px solid #07070a;background:var(--carbon);box-shadow:var(--sunken);gap:10px;padding:0 10px}
+.path{flex:1;margin:0 9px}
+.search{margin-left:10px;width:195px;color:#bcbcc4}
+.control{width:31px;height:31px;filter:drop-shadow(0 1px 1px #0009)}
+.path img[src*=next]{width:14px} .path img,.search img{width:23px;height:23px} h4 img.control{width:14px;height:14px;vertical-align:middle;margin-right:10px}
+section{height:495px;display:flex;border:1px solid #08080a;box-shadow:0 1px #ffffff50}
+aside{background:var(--slate);width:218px;border-right:1px solid #090910;box-shadow:inset -2px 0 #ffffff12}
+h4{margin:0 0 4px;padding:7px 10px;font-size:14px;background:var(--nickel);border-bottom:1px solid #15151c;border-top:1px solid #fff3}
+h4:not(:first-child){margin-top:15px}
+.row{gap:9px;padding-left:15px;height:37px;position:relative}
+.row img{width:31px;height:31px}
+.selected{background:var(--violet);box-shadow:inset 0 1px #ca99ff,inset 0 -1px #2e0062}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);flex:1;align-content:center;gap:20px 4px;background:var(--smoke);box-shadow:inset 2px 2px #101014;padding:0 12px}
+.app{display:flex;align-items:center;flex-direction:column;gap:10px;padding:13px 0;border:1px solid transparent;cursor:default}
+.app img{width:141px;height:141px;filter:drop-shadow(0 6px 4px #000a)}
+.app span{padding:4px 8px;position:relative;font-size:16px}
+.app:hover{background:#ffffff09}
+.chosen{background:#8536ff20;border:1px dotted #b399ec;box-shadow:inset 0 1px #ffffff20}
+footer{background:var(--titanium);height:33px;gap:10px;padding:5px 11px 0;color:#dddde2;font-size:14px;position:relative}
+.track{margin:0 4px;width:126px;height:7px;background:var(--carbon);box-shadow:var(--sunken)}
+.track:before{content:"";width:63%;height:4px;background:var(--violet)}
+.track:after{content:"";width:14px;height:22px;border:1px solid #141419;background:var(--alloy);box-shadow:var(--raised)}
+#panel{position:absolute;bottom:0;left:0;right:0;height:54px;background:var(--panel);box-shadow:inset 0 1px #aaaab6,inset 0 2px #676775,0 -1px #14141b;display:flex;align-items:center;gap:6px;padding:3px 5px}
+#panel img{width:34px;filter:drop-shadow(1px 2px 1px #0009)}
+#panel .start{height:46px;width:62px;background:var(--violet)}
+#panel .start img{width:43px}
+#panel .task{display:flex;justify-content:flex-start;gap:9px;padding:0 10px;width:240px;height:39px;box-shadow:var(--sunken);background:var(--carbon)}
+#panel time{margin-left:auto;padding:9px 16px;box-shadow:var(--sunken)}
+@media(max-width:760px){#panel{transform-origin:bottom left;transform:scale(.7);width:143%}}
+</style>
+<canvas id="sky" width="2000" height="1300"></canvas>
+<main>
+<header><img src="icons/dolphin.png">Applications — Dolphin<div class="group"><button aria-label="Minimize"><img src="controls/minimize.png" alt=""></button><button aria-label="Maximize"><img src="controls/maximize.png" alt=""></button><button aria-label="Close" class="close"><img src="controls/close.png" alt=""></button></div></header>
+<nav><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>G</u>o</span><span><u>T</u>ools</span><span><u>S</u>ettings</span><span><u>H</u>elp</span></nav>
+<div class="bar"></div>
+<section><aside></aside><div id="grid"></div></section>
+<footer><span id="status" style="flex:1">10 applications</span>−<div class="track"></div>＋<div class="sep" style="height:20px"></div>148.3 GiB free <div style="color:#999">◢</div></footer>
+</main>
+<div id="panel">
+<button class="start" aria-label="Application Launcher"><img src="icons/start-here.png"></button>
+<div class="sep"></div>
+<img src="icons/konsole.png"><img src="icons/kate.png"><img src="icons/elisa.png">
+<div class="sep"></div>
+<button class="task"><img src="icons/dolphin.png">Applications — Dolphin</button>
+<time>22:14</time>
+</div>
+<script>
+let seed=387
+function rand(){return (seed=seed*16807%2147483647)/2147483647}
+// Directional abrasion at three lengths, lit by broad and narrow studio strips.
+function brush(name,w,h,rgb,strength,across=false){
+ const tile=document.createElement('canvas')
+ tile.width=w;tile.height=h
+ const c=tile.getContext('2d'), image=c.createImageData(w,h)
+ const length=across?h:w
+ for(let j=0;j<(across?w:h);j++){
+  let fine=0,mid=0,coarse=0
+  for(let i=-110;i<length;i++){
+   fine=.71*fine+rand()-.5;mid=.955*mid+rand()-.5;coarse=.981*coarse+rand()-.5
+   if(i<0)continue
+   const x=across?j:i,y=across?i:j
+   const u=(x+.28*y)/w,v=y/h
+   const band=(p,s)=>Math.exp(-(((u-p)/s)**2))
+   const light=1.2*band(.19,.14)-.84*band(.46,.105)+1.5*band(.78,.075)-.69*band(.95,.12)
+   const reflection=light+(.5-v)*.8
+   const scuff=1.07*fine+.78*mid+.38*coarse+rand()-.5
+   const d=strength*(reflection+scuff*.78)
+   const offset=4*(y*w+x)
+   for(let k=0;k<3;k++)image.data[offset+k]=rgb[k]+d
+   image.data[offset+3]=255
+  }
+ }
+ c.putImageData(image,0,0)
+ document.documentElement.style.setProperty('--'+name,'url('+tile.toDataURL()+')')
+}
+brush('alloy',1300,52,[165,170,178],16)
+brush('titanium',1300,96,[71,74,82],10)
+brush('smoke',1080,560,[31,32,38],3.5)
+brush('slate',230,540,[49,51,60],5,true)
+brush('nickel',270,60,[89,93,101],12)
+brush('carbon',900,52,[25,26,31],3)
+brush('violet',260,50,[108,40,206],10)
+brush('copper',50,50,[174,58,44],13)
+brush('panel',1960,64,[55,57,65],8)
+// A lathe finish on the desktop, with violet reflections.
+const ctx=sky.getContext('2d'),data=ctx.createImageData(2000,1300)
+const grooves=Array.from({length:6000},()=>rand()-.5)
+for(let y=0;y<1300;y++)for(let x=0;x<2000;x++){
+ const dx=x-935,dy=y-677,r=Math.hypot(dx,dy),a=Math.atan2(dy,dx)
+ const sweep=Math.pow(Math.abs(Math.cos(2*a+.56)),9)
+ const light=12+29*sweep+13*Math.pow(Math.sin(a+.08),8)+grooves[Math.floor(2*r)]*11+rand()*5
+ const hue=16+52*Math.pow(Math.cos(a+.51),18)
+ data.data.set([light+.42*hue,light*.88,light+hue,255],(y*2000+x)*4)
+}
+ctx.putImageData(data,0,0)
+function fit(){document.querySelector('main').style.transform='translate(-50%,calc(-50% - 25px)) scale('+Math.min(innerWidth/1400,(innerHeight-54)/815)+')'}
+onresize=fit;fit()
+</script>
+<script>
+function symbol(id){return '<img class="control" draggable="false" alt="" src="controls/'+id+'.png">'}
+function buttons(...ids){return ids.map(id=>'<button class="'+(id==='grid'?'active':'')+'" style="'+(id==='forward'?'opacity:.5':'')+'">'+symbol(id)+'</button>').join('')}
+document.querySelector('.bar').innerHTML=buttons('back','forward','up')+'<div class="sep"></div>'+buttons('home')+'<div class="path">'+symbol('desktop')+' Computer '+symbol('next')+symbol('apps')+' Applications</div>'+buttons('grid','list')+'<div class="search">'+symbol('search')+' Search…</div>'
+const pic=id=>'<img draggable="false" src="icons/'+id+'.png">'
+let menu=''
+for(let [id,title] of [['','Places'],['home','Home'],['desktop','Desktop'],['docs','Documents'],['download','Downloads'],['apps','Applications'],['trash','Trash'],['','Remote'],['network','Network'],['','Devices'],['partitionmanager','System']]){
+ menu+=id?'<div class="row '+(id==='apps'?'selected':'')+'">'+(id==='partitionmanager'?pic(id):symbol(id))+title+'</div>':'<h4>'+symbol('expand')+title+'</h4>'
+}
+document.querySelector('aside').innerHTML=menu
+for(let [id,title] of [['dolphin','Dolphin'],['konsole','Konsole'],['kate','Kate'],['spectacle','Spectacle'],['kcalc','KCalc'],['elisa','Elisa'],['kmail','KMail'],['kclock','KClock'],['kmix','KMix'],['partitionmanager','Partition Manager']]){
+ let item=document.createElement('div')
+ item.className='app'
+ item.innerHTML=pic(id)+'<span>'+title+'</span>'
+ item.onclick=()=>{
+ document.querySelectorAll('.app').forEach(el=>{el.classList.toggle('chosen',el===item);el.lastChild.classList.toggle('selected',el===item)})
+ document.getElementById('status').textContent=title+' selected　•　10 applications'
+ }
+ grid.append(item)
+ if(id==='dolphin')item.click()
+}
+</script>
+<dialog id="detail" aria-label="Icon detail">
+ <img alt="">
+ <div>Click or press Esc to close</div>
+</dialog>
+<style>
+#detail{padding:22px;border:1px solid #18181d;background:var(--smoke);color:#ddd;box-shadow:var(--raised),0 16px 54px #0009;text-align:center;cursor:zoom-out}
+#detail::backdrop{background:#080711ac}
+#detail img{display:block;margin:0 auto 20px;max-width:78vw;max-height:72vh;filter:drop-shadow(0 6px 5px #0005)}
+</style>
+<script>
+const detail=document.querySelector('#detail')
+function inspectIcon(img){
+ detail.querySelector('img').src=img.src
+ detail.showModal()
+}
+for(const img of document.querySelectorAll('main img,#panel img')){
+ const isApp=img.closest('.app')
+ img.title=isApp?'Double-click to inspect':'Click to inspect'
+ if(!isApp)img.style.cursor='zoom-in'
+ img.addEventListener(isApp?'dblclick':'click',()=>inspectIcon(img))
+}
+detail.onclick=()=>detail.close()
+</script>
