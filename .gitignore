@@ -1,0 +1,15 @@
+__pycache__/
+
+build/
+
+.venv/
+
+# Local tools, credentials and generated exports
+/.agents/
+/.aws/
+/.codex/
+.env
+.env.*
+*.pem
+*.key
+/violet-sample.zip
