@@ -266,42 +266,117 @@ for j in range(250):
 ridge_mesh('Juniper valley',verts,nx,meadow,ground,True)
 del verts
 
-# Sun-catching lime plaster, tiled parapets and recessed windows.
-plaster=[finish(c,'stone',0,.78,6,.4,.17) for c in ['ffddaf','ddaa84','efe3c8','d09677']]
-roof=[finish(c,'terracotta',0,.73,7,.5,.11) for c in ['a64e33','563653','386677']]
-foundation=finish('786054','stone',0,.87,5,.81,.13)
-glass=finish('182033','glass',.18,.24,3,.29)
-lantern=finish('ffb45a','glass',.07,.36,2,.25,1.8)
+# The village gets all its light from the sky, sun and reflected daylight.
+plaster=[finish(c,'stone',0,.78,6,.36) for c in ['ffebcc','f6d8af','fdf8ee','edc29d']]
+roof=[finish(c,'terracotta',0,.73,7,.5) for c in ['bc5c38','8e4c41','396d70']]
+foundation=finish('76645b','stone',0,.87,5,.81)
+limestone=finish('cdb99e','stone',0,.8,11,.64)
+timber=finish('593525','oak',0,.69,8,.6)
+cedar=finish('934927','oak',0,.65,7,.55)
+shutters=[finish(c,'oak',0,.68,7,.49) for c in ('225353','49636d','653837')]
+panes=[finish(c,'glass',.08,.36,3,.21) for c in ('182537','23394c','1d3341','39546a')]
+village_materials=plaster+roof+shutters+panes+[foundation,limestone,timber,cedar]
+assert all(m.node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value==0
+           for m in village_materials)
+
 houses=[]
 def dwelling(x,y,scale):
+ origin=x,y
+ start=len(V)
+ detail=random.Random(f'house-{len(houses)}')
  z=hillside(x,y)
  w=scale*land.uniform(.87,1.27);d=w*.76
  floor=z+.23*w
  wall=land.choice(plaster)
  cap=land.choice(roof)
- # A battered stone base spreads into the steep hillside.
+ shutter=detail.choice(shutters)
+ # The retaining wall flares downhill. Alternate masonry courses and coping.
  def base(z,r):
   return [(x+i*w*.595*r,y+j*d*.645*r,z) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]
  solid(base(floor-1.65*w,1.64),base(floor,1),foundation)
- for k in range(1,4):
-  box(x,y,floor-k*.19*w,w*1.21,d*1.3,.026*w,cap)
- box(x,y,floor,w*1.23,d*1.32,.058*w,plaster[1])
+ for i in range(1,8):
+  depth=i*.18
+  r=1+depth*.64/1.65
+  solid(base(floor-depth*w,r+.023),base(floor-(depth-.026)*w,r+.016),limestone)
+ box(x,y,floor,w*1.26,d*1.37,.065*w,limestone)
+ floor+=.065*w
  levels=land.choice([1,1,2,2,2,3])
  for k in range(levels):
-  h=.435*w
-  box(x,y,floor,w,d,h,wall)
-  for col in (-.31,0,.31):
-   window=land.choice([glass,glass,glass,lantern])
-   box(x+col*w,y-d/2-.01,floor+.138*w,.128*w,.036,.196*w,window)
-   box(x+col*w,y-d/2-.022,floor+.108*w,.172*w,.063,.03*w,cap)
+  front=y-d/2
+  h=.46*w
+  balcony=k>0 and (k==levels-1 or detail.random()<.56)
+  # Set the glazing back from the face. Build the jambs and lintels around it.
+  box(x,y+.042*w,floor,w,d-.084*w,h,wall)
+  for i,col in enumerate((-.31,0,.31)):
+   cx=x+col*w
+   pane=land.choice(panes)
+   door=i==1 and (k==0 or balcony)
+   sill=0 if door else .135
+   opening=.205 if door else .173
+   left=-.5 if i==0 else col-.155
+   right=.5 if i==2 else col+.155
+   def facade(a,b,bottom,top):
+    box(x+(a+b)*w/2,front+.042*w,floor+bottom*w,(b-a)*w,.084*w,(top-bottom)*w,wall)
+   facade(left,col-opening/2,0,.46)
+   facade(col+opening/2,right,0,.46)
+   facade(col-opening/2,col+opening/2,.365,.46)
+   if sill:facade(col-opening/2,col+opening/2,0,sill)
+   box(cx,front+.06*w,floor+sill*w,opening*w,.054*w,(.365-sill)*w,cedar if door else pane)
+   box(cx,front-.017*w,floor+.355*w,(opening+.075)*w,.074*w,.041*w,limestone)
+   if not door:
+    box(cx,front-.016*w,floor+.11*w,.233*w,.1*w,.035*w,limestone)
+    box(cx,front+.022*w,floor+.135*w,.019*w,.033*w,.23*w,timber)
+    for side in (-1,1):
+     box(cx+side*.118*w,front-.016*w,floor+.135*w,.055*w,.036*w,.218*w,shutter)
+   elif k==0:
+    box(cx,front-.078*w,floor+.39*w,.35*w,.22*w,.045*w,cap)
+    box(cx,front-.089*w,floor,.3*w,.18*w,.039*w,limestone)
+  for side in (-1,1):
+   for pos in (-.17,.11):
+    box(x+side*w*.5,y+pos*w,floor+.13*w,.021*w,.14*w,.215*w,panes[0])
+    box(x+side*w*.51,y+pos*w,floor+.11*w,.057*w,.19*w,.028*w,limestone)
+  if balcony:
+   box(x,front-.091*w,floor,.99*w,.21*w,.046*w,limestone)
+   box(x,front-.19*w,floor+.155*w,.99*w,.034*w,.028*w,cedar)
+   for post in range(9):
+    box(x+(post-4)*.117*w,front-.19*w,floor,.026*w,.03*w,.16*w,timber)
+   for side in (-1,1):
+    box(x+side*.466*w,front-.178*w,floor,.041*w,.041*w,h,timber)
   floor+=h
-  box(x,y,floor,w*1.09,d*1.09,.067*w,cap)
-  floor+=.067*w
+  box(x,y-.025*w,floor,w*1.1,d+.19*w,.023*w,timber)
+  box(x,y-.025*w,floor+.023*w,w*1.11,d+.2*w,.023*w,limestone)
+  floor+=.046*w
   if k==0 and levels>1:
    x+=w*land.uniform(-.1,.1);w*=.82;d*=.87
- if land.random()<.52:
-  box(x+w*.24,y,floor,w*.34,d*.57,.22*w,wall)
-  box(x+w*.24,y,floor+.22*w,w*.4,d*.62,.043*w,cap)
+ # A mix of shaded roof terraces and hipped tile roofs breaks up the skyline.
+ terrace=land.random()<.52
+ if terrace:
+  box(x,y,floor,w*1.09,d*1.12,.047*w,limestone)
+  for side in (-1,1):
+   box(x+side*.49*w,y,floor,.065*w,d,.144*w,wall)
+   box(x,y+side*.47*d,floor,w,.064*w,.121*w,wall)
+  box(x+.205*w,y+.067*w,floor,.42*w,d*.58,.32*w,wall)
+  box(x+.205*w,y+.067*w,floor+.32*w,.51*w,d*.72,.064*w,cap)
+  box(x+.205*w,y+.052*w-d*.29,floor+.133*w,.169*w,.042*w,.156*w,shutter)
+  for i in range(3):
+   box(x+(-.46+i*.18)*w,y-.31*w,floor,.026*w,.026*w,.298*w,timber)
+  box(x-.27*w,y-.14*w,floor+.29*w,.52*w,.48*w,.036*w,cap)
+ else:
+  rise=detail.uniform(.19,.315)*w
+  def course(t,lip):
+   return [(x+i*w*(.61-.43*t+lip),y+j*w*(.547-.527*t+lip)-.05*w,
+            floor+rise*t) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+  for i in range(5):
+   solid(course(i/5,.015),course((i+1)/5,0),cap)
+  box(x,y-.05*w,floor+rise,.48*w,.103*w,.052*w,cedar)
+  box(x+.27*w,y+.108*w,floor,.109*w,.131*w,rise+.105*w,wall)
+  box(x+.27*w,y+.108*w,floor+rise+.105*w,.158*w,.157*w,.046*w,cap)
+ # Rotate the whole assembly without changing the layout or forest random stream.
+ angle=detail.choice((-1,1))*detail.uniform(.13,.43)
+ u,v=origin
+ for i in range(start,len(V)):
+  px,py,pz=V[i]
+  V[i]=(u+(px-u)*cos(angle)-(py-v)*sin(angle),v+(px-u)*sin(angle)+(py-v)*cos(angle),pz)
  houses.append((x,y,scale))
 # Groups of homes climb the slopes, leaving a wooded ravine at the centre.
 for cx,cy,count,size in [(-7.4,42,10,1.01),(-5.6,49,8,.74),(5.4,45,10,1.01),(11.9,49,8,.78),(-15,50,6,.79),(2.2,51,4,.66)]:
