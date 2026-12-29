@@ -5,7 +5,10 @@ from gtk_theme import configure
 from pathlib import Path
 import os,sys,shutil,tempfile,time,hashlib,subprocess
 build=Path('build')
-icons_only='--icons-only' in sys.argv
+new_launchers='--new-launchers' in sys.argv
+if new_launchers and '--icons-only' in sys.argv:
+    raise SystemExit('Choose either --icons-only or --new-launchers')
+icons_only='--icons-only' in sys.argv or new_launchers
 baseline=build/('common' if (build/'common/icons.json').exists() else 'apps')
 old=load(baseline/'icons.json')
 previous=old
@@ -73,8 +76,9 @@ for row in planned:
     entry=current[row['id']]
     assert row['actions']==entry['actions'],row['id']
     if entry['icon']==row['target']:continue
-    if icons_only:raise RuntimeError('Unexpected launcher edit: '+row['id'])
     was=oldrows.get(row['id'])
+    if icons_only and (not new_launchers or was):
+        raise RuntimeError('Unexpected launcher edit: '+row['id'])
     assert (was['target'] if was else row['icon'])==entry['icon'],row['id']
     src=Path(entry['path'])
     dst=data/'applications'/entry['relative']
@@ -98,7 +102,9 @@ for row in planned:
     edits.append((src,dst,digest(patch)))
 work.sort(key=lambda item:(item[0].is_symlink(), 'applications' in item[1].parts))
 print(len(work),'files to update including',len(edits),'launcher icon fields',flush=True)
-if [a for a in sys.argv[1:] if a!='--icons-only']!=['apply']:sys.exit()
+if new_launchers:
+    print('New launcher fields:',*[dst.name for _,dst,_ in edits],flush=True)
+if [a for a in sys.argv[1:] if a not in ('--icons-only','--new-launchers')]!=['apply']:sys.exit()
 assert os.geteuid()!=0 and (base/'index.theme').is_file()
 if work:
     saved=backup/('coverage-'+time.strftime('%Y%m%d-%H%M%S'))

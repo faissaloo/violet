@@ -90,6 +90,8 @@ For frame-only revisions, regenerate with `/usr/bin/python3 src/theme.py` and up
 
 To revise existing application artwork, render the named masters with Blender, run `/usr/bin/python3 src/refresh_icons.py firefox telegram-desktop_telegram-desktop` to rebuild their ten sizes and corresponding dock meshes, and check the catalogue. Repeat the refresh command with `--install` to back up and replace just those assets and notify the KDE icon loader. Use model names from the inventory. The mesh step runs only if the separate live models are installed.
 
+To refresh the complete catalogue after rendering all masters, use `/usr/bin/python3 src/refresh_icons.py --all-artwork`. This also rebuilds the embedded Plasma icon sheets. After checking the staged artwork and live meshes, add `--install` to back up and replace the artwork in the current installation. Restart Violet Dock to reload cached textures.
+
 ## Violet Dock and live models
 
 The [Plasma widget guide](https://github.com/faissaloo/plank-reloaded/blob/violet-wayland/violet/plasma/README.md) covers World Clock, Stereo and Audio separately.
@@ -118,3 +120,5 @@ PulseAudio Volume Control uses `multimedia-volume-control` for System Sounds and
 Run `/usr/bin/python3 src/rescan.py` to list new and removed launchers. Check the proposed assignments and add missing program identities in `src/application_names.py`. Register their geometry in a module listed in `src/series.py`. Use `/usr/bin/python3 src/rescan.py --merge` to merge the changes into the original inventory. This keeps the pre-installation icon fields for existing launchers and records retired IDs separately. Render the new models, export their dock meshes and rebuild the pack and catalogue before checking the new names.
 
 This machine's in-place extension uses the pre-update snapshots in `build/common` for the collection and `build/apps` for the earlier release. Run `/usr/bin/python3 src/extend.py check --icons-only` to compare the staged icons with the active installation. It verifies the preserved artwork and dock models. Running `/usr/bin/python3 src/extend.py apply --icons-only` backs up changed files and updates the icon files without applying desktop settings or editing launchers. VS Code uses the launcher name `code`. The original source document is preserved under `sourcefile`. Run both installed toolkit checks and `/usr/bin/python3 src/audit_apps.py --installed` afterwards.
+
+When a newly inventoried application shares a generic icon name, use `/usr/bin/python3 src/extend.py check --new-launchers` to review the new desktop files that need their own icon field. The corresponding `apply --new-launchers` command includes these icon fields in the artwork update. It refuses changes to launchers already present in the baseline snapshot. Existing command lines and desktop settings are preserved.

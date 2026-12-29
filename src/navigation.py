@@ -159,3 +159,99 @@ def navigation(k):
    ubuntu(parent,(0,0,z),size)
    for ob in list(root.children)[-1].children:ob.data.materials[0]=c
   for x,y in [(-1.677,.135),(1.079,1.574),(.931,-1.619)]:ring(x,y,.27,.397,.028,nickel)
+
+@register('compass mail-sent widget-alternatives')
+def desktop_requests(k):
+ if k=='compass':
+  # Liquid-filled field compass with a sighting line and jewel bearing.
+  root.rotation_euler=(.31,-.218,-.061)
+  ring(0,2.01,-.169,.334,.083,brass)
+  disc(0,-.142,0,2.119,.648,graphite,.119)
+  disc(0,-.142,.324,2.003,.216,brass)
+  disc(0,-.142,.438,1.843,.068,cream)
+  ring(0,-.142,.493,1.855,.052,nickel)
+  for i in range(72):
+   a=i*pi/36
+   length=.241 if i%6==0 else .108
+   r=1.759-length/2
+   box(r*sin(a),r*cos(a)-.142,.482,.038,length,.014,ink,.003,-a)
+  for i,letter in enumerate('NESW'):
+   a=i*pi/2
+   text(1.253*sin(a),1.253*cos(a)-.142,.489,letter,.414,ruby if not i else ink)
+  for i in range(8):
+   a=pi*i/4
+   plate([(.97*sin(a),.97*cos(a)-.142),(.18*cos(a),-.142-.18*sin(a)),(-.18*cos(a),-.142+.18*sin(a))],.49,.018,steel,.003)
+  sub(0,-.142,.569,-.531)
+  for d,c in [(1,ruby),(-1,navy)]:
+   for q in [-1,1]:facet([(0,1.608*d,0),(q*.306,0,0),(0,0,.221)],c if q*d>0 else (orange if d>0 else steel))
+  disc(0,0,.192,.213,.133,brass)
+  pin(0,0,.263)
+  pop()
+ elif k=='mail-sent':
+  root.rotation_euler=(.12,-.202,0)
+  box(-.227,.221,0,3.96,2.94,.242,navy,.057)
+  facet([(-2.171,-1.219,.136),(1.712,-1.219,.136),(-.224,.488,.237)],cream)
+  facet([(-2.171,1.643,.137),(1.712,1.643,.137),(-.224,.031,.373)],buff)
+  for j in range(16):box(-2.045+.242*j,1.526,.205,.152,.161,.052,ruby if j%2 else azure,.008,-.329)
+  for d in [-1,1]:line(-.224,.034,-.224+d*1.933,1.617,.382,.037,brass)
+  swipe(.782,-.962,.562,.746,mint)
+ else:
+  # Two removable tiles in a selector rack.
+  root.rotation_euler=(.211,-.244,.01)
+  for d,c in [(-1,indigo),(1,teal)]:
+   sub(d*1.049,d*.402,-d*.173)
+   box(0,0,0,1.986,3.079,.505,graphite,.081)
+   box(0,0,.251,1.809,2.841,.105,c)
+   for q in [-1,1]:pin(q*.688,1.242,.318)
+   if d<0:
+    for i in range(4):box((i%2-.5)*.733,(i//2-.5)*.766,.355,.578,.639,.163,nickel)
+   else:
+    for i in range(3):box(0,.594-i*.594,.355,1.396,.372,.163,cream)
+   pop()
+  dart(.037,-1.409,.519,pi,.462,brass)
+ frame_object()
+
+@register('elementaryfiles')
+def elementary_files(k):
+ # Enamel card-index cabinet. The top drawer slides out along nickel runners.
+ root.rotation_mode='YXZ'
+ root.rotation_euler=(.275,-.316,0)
+ paint=mat('196a76',.18,.394)
+ panel=mat('359fa8',.08,.406)
+ box(0,0,-.29,3.847,3.568,2.192,paint,.102)
+ box(0,1.783,-.29,3.874,.095,2.202,nickel)
+ for d in [-1,1]:
+  box(1.411*d,-1.844,-.301,.474,.154,1.819,graphite)
+  box(d*1.709,.778,1.528,.133,1.309,1.818,steel)
+  box(d*1.781,.438,1.531,.074,.176,1.761,nickel)
+ box(0,.816,.818,3.555,1.631,.068,black)
+ box(0,.149,1.593,3.417,.122,1.688,graphite)
+ for j in range(6):
+  z=1.012+j*.233
+  y=1.144-.082*j
+  box(0,y,z,3.226,1.532,.086,buff if j%2 else cream,.012)
+  x=-1.286+(j%3)*1.199
+  box(x,y+.784,z,.71,.226,.076,[ruby,honey,indigo][j%3])
+  stamp(x,y+.79,z+.043,chr(65+4*j),.181,white)
+ for y,z,letter in [(-.859,.891,'M – Z'),(.811,2.451,'A – L')]:
+  box(0,y,z,3.56,1.524,.188,panel,.067)
+  box(0,y+.239,z+.123,1.63,.513,.103,brass)
+  box(0,y+.239,z+.176,1.337,.373,.039,cream)
+  stamp(0,y+.241,z+.201,letter,.302,ink)
+  for d in [-1,1]:pin(1.548*d,y+.494,z+.105)
+  handle(0,y-.314,z+.171,1.132)
+ frame_object()
+
+@register('violet-kde-preview')
+def style_preview(k):
+ # A working window sample and a fan of anodised finish chips.
+ root.rotation_mode='YXZ'
+ root.rotation_euler=(.127,-.215,0)
+ sash(.217,.524,0,1.154,indigo,0,'list')
+ sub(-1.46,-1.744,.637,0,.731)
+ for i,colors in enumerate([[cream,aluminium,steel,graphite],
+                            [ice,cyan,azure,navy],
+                            [lilac,violet,indigo,deep]]):
+  swatch(0,0,.208*i,-.201-.548*i,1,colors)
+ pop()
+ frame_object()

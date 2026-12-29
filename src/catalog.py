@@ -120,6 +120,7 @@ for model,requests in extra.items():
     for request in requests.split():aliases[request]=model
 
 direct={
+    'io.elementary.files':'elementaryfiles',
  'violet-dock':'dock',
  'Lagrange':'lagrange','Waydroid':'waydroid','appimagekit-igdm':'igdm','debian-uxterm':'uxterm',
  'org.gnome.DiskUtility':'disk','prerex':'prerex','vprerex':'vprerex','texdoctk':'tex','sparrowwallet-Sparrow':'sparrowwallet-Sparrow',

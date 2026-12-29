@@ -475,3 +475,15 @@ table("""
 desktop computer-laptop
 refreshpower system-reboot system-restart
 """)
+
+# Additional Dolphin, message viewer and Plasma action names.
+table("""
+compass compass
+mail-sent mail-sent
+widget-alternatives widget-alternatives
+trash delete
+favorite emblem-favorite
+kmail message-rfc822
+""")
+add('elementaryfiles','io.elementary.files Io.elementary.files')
+add('violet-kde-preview','violet-kde-preview')
