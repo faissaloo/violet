@@ -182,9 +182,12 @@ def device(k):
    x=-1.431+j*.96
    box(x,-.961,1.189,.806,.573,.127,nickel)
    box(x,-.971,1.268,.684,.456,.083,black)
-   for a in range(5):box(x-.232+.116*a,-1.114,1.319,.039,.166,.019,brass)
+   for a in range(8):box(x-.262+.075*a,-1.114,1.319,.032,.166,.019,brass)
+   box(x,-.769,1.313,.307,.114,.037,black)
+   stamp(x,-.54,1.218,str(j+1),.167,cream)
    disc(x-.287,-.508,1.216,.068,.067,green)
   for sign in [-1,1]:antenna(1.581*sign,-.404,-.682)
+  for j in range(13):box(-1.166+.194*j,-.341,.046,.082,.024,1.106,black)
   for j in range(3):arc(0,.256,.252,.456+j*.473,.661,2.481,.104,cyan)
   disc(0,.218,.236,.166,.18,mint)
  elif k=='power':

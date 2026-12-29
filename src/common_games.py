@@ -6,11 +6,20 @@ def stickbase(x,y,z,r,c):
  for j in range(3):disc(-.479,-.224+j*.181,0,.828-.154*j,.213,black).rotation_euler.x=pi/2
  box(-.479,.631,0,.29,1.381,.291,steel)
  ball(-.479,1.461,0,.743,c)
+ for d in [-1,1]:
+  pin(1.562*d,-.98,1.399)
+  for q in [-1,1]:box(1.417*d,-1.567,.912*q,.412,.159,.361,black)
+ box(-.723,-1.019,1.374,.779,.223,.076,black)
+ box(-.722,-1.018,1.411,.486,.084,.045,nickel)
  for j in [-1,1]:disc(1.164,-.281,j*.619,.351,.242,ruby if j>0 else honey).rotation_euler.x=pi/2
  pop()
 def promptbox(x,y,z,r,c,light,mark='>_'):
  sub(x,y,z,0,r)
  signal_frame(0,0,0,4.057,2.908,c)
+ for d in [-1,1]:
+  for q in [-1,1]:pin(1.873*d,1.29*q,.349)
+ for j in range(11):box(0,-.784+.165*j,.428,3.366,.012,.008,navy)
+ disc(1.498,-.94,.436,.058,.048,mint)
  stamp(0,.176,.456,mark,1.926 if len(mark)==2 else 1.33,light)
  for j in range(4):box(-1.488+j*.213,-.941,.458,.137,.076,.041,steel)
  pop()
@@ -30,8 +39,8 @@ def game_terminal(k):
   disc(0,1.384,0,1.389,.071,oak).rotation_euler.x=pi/2
   star(0,.475,1.082,.81,navy)
  elif k=='portableflask':
-  for x,h,c in [(-.877,.114,azure),(.754,-.183,teal)]:
-   sub(x,h,0,-x*.119)
+  for x,c in [(-.932,azure),(.932,teal)]:
+   sub(x,0,0)
    for y,r,t,material in [(-.694,.899,2.366,c),(.485,.758,.386,c),(.919,.367,1.141,c),(1.597,.466,.452,nickel)]:
     disc(0,y,0,r,t,material,.104).rotation_euler.x=pi/2
    for j in range(3):ring(0,1.426+j*.159,0,.456,.034,graphite).rotation_euler.x=pi/2
@@ -40,10 +49,15 @@ def game_terminal(k):
  elif k=='gamepocket':
   box(0,0,0,4.501,2.321,.877,graphite,.342)
   box(0,0,.483,4.336,2.118,.214,steel,.214)
+  for d in [-1,1]:
+   for q in [-1,1]:pin(d*1.887,q*.794,.591)
+   box(d*1.223,1.19,0,1.164,.192,.628,black)
+  for j in range(4):box(-.258+j*.172,.496,.604,.12,.056,.055,mint if not j else graphite)
   for a in [0,pi/2]:box(-1.197,0,.729,.423,1.397,.287,black,.066,a)
   for j,c in enumerate([ruby,blue,mint,honey]):
    a=j*pi/2
    disc(1.187+.493*cos(a),.493*sin(a),.701,.253,.299,c)
+   stamp(1.187+.493*cos(a),.493*sin(a),.858,'AXYB'[j],.279,cream)
   for i in [-1,1]:box(.191*i,-.436,.613,.298,.157,.158,ink,.054,.42)
  elif k=='stageblocks':
   root.rotation_euler=(.437,-.516,.047)
@@ -78,6 +92,8 @@ def game_terminal(k):
   for i in range(9):box(-1.449+i*.186,-1.156,1.203,.118,.236,.107,black)
   for i in [1.011,1.471]:knob(i,-1.132,1.208,.225,nickel)
   hinge(0,2.226,0,.179,2.653,oak)
+  for j in range(7):box(1.976,.271,-1.121+.184*j,.032,1.519,.097,graphite)
+  for d in [-1,1]:box(d*1.451,-1.486,.066,.458,.158,1.894,black)
   for d in [-1,1]:box(1.264*d,1.986,0,.238,.642,.273,nickel)
  elif k=='spoolconsole':
   box(0,-.651,0,4.059,2.321,1.815,navy)
@@ -85,10 +101,12 @@ def game_terminal(k):
   box(0,1.301,.349,3.186,1.807,.098,cream)
   for j in range(4):stamp(-.623,1.905-j*.36,.416,['$ pwd','/home','$ ls','bin/'][j],.317,ink)
   promptbox(0,-.672,.993,.649,aluminium,ice)
-  for i in [-1,1]:box(1.681*i,-.686,.94,.258,1.431,.142,steel)
+  for i in [-1,1]:
+   box(1.681*i,-.686,.94,.258,1.431,.142,steel)
+   for j in range(6):disc(i*1.427,1.026+j*.201,.403,.048,.015,graphite)
  elif k=='dualshell':
   for d in [-1,1]:
-   sub(.973*d,.243*d,.207*d)
+   sub(1.157*d,0,0)
    g.rotation_euler.y=-d*.193
    box(0,0,0,2.284,3.821,.638,graphite)
    for j in [-1,1]:promptbox(0,j*.867,.423,.525,steel,red if d==j else cream)

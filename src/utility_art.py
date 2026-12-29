@@ -17,6 +17,9 @@ def cabinet_speaker(x,y,z,size,angle=0):
  driver(0,-.643,.72,.99,aluminium)
  driver(0,1.015,.719,.594,honey)
  disc(.863,-1.593,.744,.068,.055,green)
+ for d in [-1,1]:
+  box(.814*d,-2.011,0,.347,.128,.787,black)
+  for q in [-1,1]:pin(.957*d,1.767*q,.699)
  pop()
 
 @register('audiopcb dac hifi headset earbuds audiojack broadcast unlatched enabled flatline volumeup')
@@ -64,8 +67,7 @@ def audio_hardware(k):
   line(1.41,.129,1.553,.399,1.834,.073,ink)
   for j in range(8):box(-.881,.989,-.936+j*.216,1.634,.021,.071,ink)
  elif k=='hifi':
-  cabinet_speaker(-.893,.267,-.36,.906,.059)
-  cabinet_speaker(.974,-.22,.371,.98,-.077)
+  for d in [-1,1]:cabinet_speaker(1.11*d,0,0,.906)
  elif k=='headset':
   for r,c,h in [(1.82,steel,.155),(1.636,leather,.17),(1.975,nickel,.06)]:
    arc(0,.07,0,r,-.32,pi+.32,h,c)

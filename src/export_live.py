@@ -34,8 +34,9 @@ def export(name):
             # Moving sheets uncover each other. Sample clean linen from the
             # front sheet instead of projecting every tab onto every sheet.
             if obj.get("live_paper"):
-                u = (xyz[:,0]/3.741+.5)*300+80
-                v = 112+(u-80)*.115+(.5-xyz[:,1]/3.171)*37+(.5-xyz[:,2]/.074)*6
+                # Follow the exposed strip between the tabs and the stitched cover.
+                u = (xyz[:,0]/3.741+.5)*296+92
+                v = 99+(u-92)*.051+(.5-xyz[:,1]/3.171)*21+(.5-xyz[:,2]/.074)*4
                 paper_uv.append((count,np.column_stack([u,v])/512))
             mat = np.array(ob.matrix_world, dtype='<f4')
             xyz = (xyz @ mat[:3,:3].T + mat[:3,3])/scene.camera.data.ortho_scale

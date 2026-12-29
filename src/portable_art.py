@@ -171,7 +171,7 @@ def builtin_application(k):
   disc(.989,-.763,.866,.593,.261,graphite)
   stamp(1.002,-.759,1.017,'<>',.747,mint)
  elif k=='voicecheck':
-  cabinet_speaker(-.991,.265,0,.943,.047)
+  cabinet_speaker(-.991,.265,0,.943)
   fader(1.001,.094,.373,.422,orange)
   box(1.004,.154,.059,1.731,3.435,.51,graphite)
   for i in range(7):box(1.584,-1.026+.352*i,.341,.228,.268,.111,(mint if i<4 else honey if i<6 else red))

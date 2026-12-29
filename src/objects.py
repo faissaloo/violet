@@ -109,11 +109,15 @@ def thunderbird():
  a,bottom,c,d=(-2,1.07,.19),(-2,-1.561,.19),(2,-1.561,.19),(2,1.07,.19)
  facet([a,bottom,(.21,-.27,.319)],azure)
  facet([d,c,(-.21,-.27,.319)],azure)
- facet([bottom,c,(0,.269,.419)],mat('2675d0'))
+ facet([bottom,c,(0,.269,.337)],mat('2675d0'))
  facet([a,d,(0,-.808,.588)],cream)
  wire([a,(0,-.817,.583),d],.04,nickel)
+ # Folded pocket seams and a matching airmail border on the bottom hem.
+ for sign in (-1,1):
+  wire([(1.981*sign,-1.49,.21),(.625*sign,-.284,.382)],.018,silver)
  for i in range(17):
   box(-1.873+i*.234,.962,.241,.139,.149,.028,ruby if i%2 else blue,.004,-.344)
+  box(-1.873+i*.234,-1.447,.247,.137,.133,.024,ruby if i%2 else cream,.004,-.344)
  disc(.026,-.554,.694,.679,.147,navy)
  ring(.026,-.554,.771,.642,.054,silver)
  slab([(.103,-.061),(-.337,-.621),(-.039,-.621),(-.177,-1.054),(.339,-.456),(.072,-.456)],.089,honey).location.z=.824
@@ -228,6 +232,10 @@ def artbench(k):
   for i in range(3):
    box(-.244,-.743-.417*i,.827,2.972,.299,.149,black)
    disc(1.546,-.743-.417*i,.841,.102,.091,green)
+   box(-.259,-.74-.417*i,.913,2.56,.109,.047,steel)
+   for j in range(4):box(-1.411+j*.122,-.74-.417*i,.945,.062,.084,.018,black)
+  for d in [-1,1]:
+   for z in [-.427,.427]:box(1.483*d,-2.034,z,.386,.156,.349,black)
   slab([(-1.369,.641),(0,-.713),(1.369,.641),(.499,.641),(.499,2.109),(-.499,2.109),(-.499,.641)],.331,ruby,.053).location.z=.984
   for y in [1.354,1.613,1.872]:box(0,y,1.157,.656,.054,.023,silver)
  elif k=='sparrowwallet-Sparrow':
@@ -400,6 +408,9 @@ def handset(k):
  box(0,0,.209,2.495,4.249,.114,black,.074)
  box(0,0,.273,2.315,3.653,.028,antireflective('132337'))
  box(0,1.995,.276,.744,.079,.031,steel)
+ for i in range(8):disc(-.301+i*.086,1.996,.298,.023,.014,ink)
+ for y in [.864,.227]:box(1.309,y,0,.07,.477,.166,graphite)
+ for y in [-1.733,1.644]:box(1.291,y,0,.032,.047,.397,black)
  disc(-.637,2,.279,.079,.038,navy)
  box(0,-1.962,.282,.643,.054,.034,cream)
  for i in range(4):box(-1+i*.071,1.608+.023*i,.299,.054,.067+i*.039,.011,cream)
@@ -413,7 +424,14 @@ def handset(k):
   box(0,-1.391,.323,1.705,.468,.064,emerald)
   text(0,-1.391,.362,'CALL',.299)
  elif k=='waydroid':
-  for j in range(12):box((j%3-1)*.689,1.039-j//3*.733,.349,.534,.528,.121,[azure,emerald,honey,red,lilac][j%5],.067)
+  for j in range(12):
+   x,y=(j%3-1)*.689,1.039-j//3*.733
+   box(x,y,.349,.534,.528,.121,[azure,emerald,honey,red,lilac][j%5],.067)
+   if j%3==0:ring(x,y,.417,.138,.031,cream)
+   elif j%3==1:
+    for t in range(3):box(x,y+.089-t*.089,.421,.25-.044*t,.038,.021,cream)
+   else:
+    for t in range(3):box(x-.094+t*.093,y-.051+t*.041,.422,.052,.126+t*.08,.026,cream)
   text(0,-1.491,.322,'Waydroid',.324)
  else:
   text(0,1.177,.313,'Java ME',.453,cream)

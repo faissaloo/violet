@@ -132,6 +132,9 @@ def start(rx=-.22,ry=-.28,rz=0):
 outdir='preview/icons'
 def save(name):
  global g
+ if outdir=="build/masters":
+  from stance import position
+  position(name,root,s,b.context)
  if len(sys.argv)==1 or name in sys.argv:
   texture_scene()
   s.render.filepath=str(Path(outdir,name+'.png').resolve())

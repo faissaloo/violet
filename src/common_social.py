@@ -71,8 +71,13 @@ def workroom(k):
   sub(0,.809,.782,0,.557);barbank(0,0,0,mint);pop()
   ring(0,-.928,.398,.768,.17,emerald)
   plate([(-.253,-1.347),(.387,-.929),(-.253,-.494)],.497,.142,mint)
+  for d in [-1,1]:
+   x=1.191*d
+   plate([(x+d*.131,-.923),(x-d*.106,-.739),(x-d*.106,-1.105)],.378,.077,aluminium)
+   box(x+d*.156,-.923,.389,.056,.393,.077,aluminium)
+  box(1.621,.827,0,.072,.561,.211,nickel)
  elif k=='berryamp':
-  cabinet_speaker(0,0,0,1,.072)
+  cabinet_speaker(0,0,0,1)
   for i in [-1,1]:
    box(i*1.079,.113,.762,.189,3.781,.132,ruby)
   ring(0,-.597,.984,.807,.089,red)
@@ -85,6 +90,12 @@ def workroom(k):
   for i in range(9):box(.751+.124*i,.732,1.367,.037,.279 if i%2 else .469,.062,honey)
   knob(1.253,-.571,.941,.637,nickel)
   line(-1.859,1.377,.853,2.697,0,.111,silver)
+  ball(.853,2.697,0,.123,nickel)
+  for d in [-1,1]:
+   box(1.647*d,-1.461,0,.497,.169,1.12,black)
+   for q in [-1,1]:pin(d*2.038,q*1.183,.961)
+  box(1.302,.709,1.398,.046,.578,.037,ruby)
+  stamp(1.232,.473,1.416,'FM',.149,cream)
  elif k=='multitrack':
   root.rotation_euler=(-.32,-.269,.084)
   box(0,0,0,4.344,3.872,.771,graphite)
@@ -93,6 +104,7 @@ def workroom(k):
    fader(x,-.349,.421,[.45,-.66,.167,.773,-.213][j],c,2.298)
    knob(x,1.207,.428,.326,steel)
    box(x,-1.708,.442,.386,.192,.116,c)
+   stamp(x,-1.708,.507,str(j+1),.169,ink)
  elif k=='scorestand':
   # Conductor's baton and two blank staves on a concert stand.
   box(0,-1.417,0,.187,2.028,.218,nickel)
@@ -142,6 +154,8 @@ def workroom(k):
    sub(-1.719+.724*j+(.516 if j==4 else 0),h/2-1.414,0,-.363 if j==4 else 0)
    box(0,0,0,.689,h,1.779,c,.068)
    box(0,h/2,0,.531,.075,1.524,buff)
+   stamp(0,.381,.913,['I','II','III','IV','V'][j],.317,cream if j!=3 else ink)
+   for q in range(4):box(0,-.033-q*.119,.902,.488-.04*q,.035,.028,brass)
    for d in [-1,1]:box(0,d*(h/2-.346),.9,.638,.116,.061,brass)
    pop()
  else:

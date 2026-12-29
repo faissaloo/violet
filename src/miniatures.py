@@ -220,6 +220,10 @@ def display(k):
    box(1.34,-.754,.659,1.133,2.064,.044,navy)
    print_photo(1.34,-.754,.693,1.054,1.976,photograph('Northan_lights_by_mizuno.webp'))
  elif k=='ghostty':
+  disc(0,1.877,.265,.053,.028,graphite)
+  disc(.016,1.884,.281,.024,.012,ice)
+  for i in range(5):box(1.121+i*.139,-1.231,.278,.087,.034,.027,graphite)
+  for i in [-1,1]:box(.997*i,-2.071,.06,.337,.063,.841,black)
   for j in range(24):box(0,-.891+j*.109,.317,3.956,.015,.011,navy)
   text(-.758,.441,.343,'>_',1.693,ice,'SansMono-Bold')
   for j in range(4):box(1.223,.997-j*.458,.339,.595,.099,.028,[lilac,azure,ice,green][j])

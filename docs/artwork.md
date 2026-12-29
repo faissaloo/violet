@@ -6,6 +6,12 @@
 
 Run commands from the repository root. For the native desktop theme and its complete icon catalogue, follow the [build guide](setup.md#native-plasma-5-theme).
 
+## Desktop icons on the dock
+
+For a freestanding model, set the elevation, yaw and bottom clearance in [stance.py](../src/stance.py). Rotate around the vertical first. Use a shallow elevation that reveals the top and keeps the base on the shelf. Measure clearance in the dock’s 76-pixel reference frame. Allow for the individual pin offsets in `plank-reloaded/violet/src/pins.rs`. The studio measures the projected geometry after modifiers and applies the same framing to the Cycles image and live mesh. Handheld and flying objects can keep a deliberate diagonal in their own builders.
+
+After rendering the affected masters, use `/usr/bin/python3 src/refresh_icons.py --stance` to rebuild the dock set. With live models enabled, run `/usr/bin/python3 src/check_stance.py` to check the shelf line, image bounds and embedded textures. Both commands also accept individual model names in place of the full set. Inspect the results at dock size before running `/usr/bin/python3 src/refresh_icons.py --stance --install`. Restart Violet Dock to reload its cached meshes.
+
 ## Browser study
 
 Open [index.html](../index.html) locally and click an app to preview selection. Type in Search to filter the list. Use the grid and list buttons to change views. Double-click an app icon or click a sidebar or dock icon to inspect its render. Alt-click either view button to inspect its icon. Click the enlarged image or press Esc to return. Other controls are visual samples. The wallpaper and window are drawn in the browser. Opening this page leaves KDE settings unchanged.

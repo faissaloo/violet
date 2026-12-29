@@ -129,6 +129,10 @@ def office(k):
   for x in [-1.323,0,1.323]:line(0,-.146,x,-2.079,-.241,.147,steel)
   box(0,.532,0,3.933,2.799,.09,cream)
   for y in [-.832,1.962]:hinge(0,y,.089,.149,4.32,graphite)
+  for d in [-1,1]:
+   for y in [-.832,1.962]:hinge(2.119*d,y,.089,.183,.151,nickel)
+   box(1.303*d,-2.068,-.241,.326,.187,.322,black)
+  pin(0,-.825,.253)
   for j,c in enumerate([orange,ruby,honey]):
    pts=[(-.728,.512)]+[(-.728+.941*cos(i*pi/72),.512+.941*sin(i*pi/72)) for i in range(48*j,48*(j+1)+1)]
    plate(pts,.139,.145,c)
@@ -143,6 +147,8 @@ def office(k):
   box(0,-1.52,.381,4.204,.14,.515,oak)
   hinge(1.123,-1.296,.456,.119,1.165,white)
   for j in range(3):box(-1.416,-1.208,.456+j*.082,.79,.444,.084,[walnut,buff,walnut][j])
+  for d in [-1,1]:
+   for q in [-1,1]:pin(d*1.972,q*1.671,.198,brass)
  elif k=='startcenter':
   root.rotation_euler=(-.375,-.336,.027)
   for j,col in enumerate([blue,emerald,orange]):
@@ -151,6 +157,10 @@ def office(k):
    for side in [-1,1]:box(side*1.821,y+.297,.096*j,.204,.67,2.679,col)
    for i in range(3):box(0,y+.146+.093*i,.233+.131*i,3.363,.087,2.526,cream if i!=1 else buff)
    box(0,y+.477,1.584,1.223,.254,.187,col)
+   for d in [-1,1]:
+    box(d*1.817,y+.637,-.843,.139,1.044,.198,nickel)
+    pin(d*1.831,y+.313,1.472)
+   stamp(0,y+.474,1.687,['DOC','XLS','PPT'][j],.196,cream)
   sheet(-.046,1.263,-.632,2.986,1.628,.124)
  elif k=='writer':
   # Manuscript emerging from an electric type roller.
@@ -161,6 +171,11 @@ def office(k):
   box(0,-1.244,.57,3.876,.091,.086,silver)
   for i in range(35):box(-1.762+i*.103,-1.097,.568,.018,.121 if i%5 else .211,.034,white)
   box(.706,-1.26,.675,.251,.484,.22,red)
+  for d in [-1,1]:
+   for j in range(12):
+    a=j*pi/6
+    hinge(d*1.987,-.643+.406*sin(a),.406*cos(a)+.047,.039,.373,steel)
+   box(d*1.59,-1.863,0,.388,.12,.663,black)
   pencil(1.542,.124,.991,-.346,navy)
  elif k in ['prerex','dia','vprerex']:
   # Node diagram, a prerequisite chart and a chart under an inspection lens.

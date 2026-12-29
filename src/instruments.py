@@ -80,6 +80,10 @@ def instrument(k):
   box(0,0,0,3.991,2.22,2.59,indigo,.162)
   box(0,-.013,1.26,3.888,2.004,.141,graphite)
   lens(-.743,0,1.375,.886)
+  for d in [-1,1]:
+   for q in [-1,1]:box(d*1.484,-1.145,q*.924,.327,.169,.299,black)
+  for j in range(9):box(1.995,-.045,-.898+.192*j,.046,1.324,.091,graphite)
+  for j in range(3):disc(.361+j*.412,1.129,.389,.144,.098,steel).rotation_euler.x=pi/2
   for i in range(8):box(.526+i*.16,.12,1.343,.083,1.275,.061,black)
   for j in range(3):disc(.741+j*.378,-.748,1.359,.085,.062,green if not j else steel)
   for i in range(5):hinge(.882,1.115,-.923+i*.22,.036,1.301,black)
@@ -106,6 +110,16 @@ def instrument(k):
    disc(-1.221,.594-j*1.111,1.228,.342,.224,brass)
    disc(-1.221,.594-j*1.111,1.357,.221,.058,black)
   for i in range(8):hinge(0,1.494,-.718+.189*i,.039,2.504,steel)
+  for d in [-1,1]:
+   for q in [-1,1]:
+    pin(d*1.733,q*1.246,1.114)
+    disc(d*1.487,-1.543,q*.663,.241,.14,black).rotation_euler.x=pi/2
+  for i in range(48):
+   a=i*pi/24
+   box(.51+.946*cos(a),.946*sin(a),1.441,.046,.033,.443,steel,.007,a)
+  disc(-.642,-1.004,1.129,.067,.08,mint)
+  for j,t in enumerate(['IN','OUT']):stamp(-1.221,1.032-j*1.036,1.117,t,.175,ink)
+  stamp(.51,-1.162,1.125,'VOLUME',.173,ink)
  elif k=='praat':
   # Ribbon microphone in a two-axis yoke.
   root.rotation_euler=(-.153,-.435,.18)
@@ -125,6 +139,11 @@ def instrument(k):
   signal_frame(-.421,.148,.864,2.957,2.536,steel)
   gridlines(-.421,.148,1.294,2.388,1.891)
   graph(-.421,.148,1.34,2.394,1.859,green)
+  for d in [-1,1]:
+   for q in [-1,1]:
+    pin(d*1.922,q*1.386,1.063)
+    box(d*1.601,-1.654,q*.68,.381,.164,.302,black)
+  for j in range(7):box(2.132,.234,-.657+j*.18,.027,1.534,.089,black)
   for i in range(3):
    disc(1.548,.952-.921*i,1.159,.364,.357,black)
    disc(1.548,.952-.921*i,1.351,.265,.061,[honey,steel,azure][i])
@@ -183,6 +202,8 @@ def instrument(k):
    wire([(-.399,-1.854,0),(-.399,-2.166,0),(1.589,-2.166,0),(1.959,-1.711,0),(1.959,.073,0)],.096,black)
    box(1.96,.368,0,.714,.918,.482,graphite)
    box(1.96,1.107,0,.566,.624,.285,silver)
+   for d in [-1,1]:box(1.96+.137*d,1.161,.149,.121,.141,.023,graphite)
+   for j,t in enumerate(['−','○','+']):stamp(-.992+j*.609,-1.123,.422,t,.28,cream)
   elif k=='terminal':
    sub(0,-.258,-.296,.12)
    signal_frame(0,0,0,3.917,3.426,indigo);pop()
@@ -200,6 +221,9 @@ def instrument(k):
    box(0,-1.415,-.104,3.786,.511,2.528,case)
    box(.699,-1.361,1.179,1.716,.121,.064,black)
    disc(-1.367,-1.41,1.201,.09,.068,green)
+   for j in range(6):box(-1.216+j*.176,-.996,.866,.086,.226,.068,steel)
+   for d in [-1,1]:
+    for q in [-1,1]:box(d*1.433,-1.719,q*.792,.438,.121,.283,graphite)
    for j in range(7):box(1.9,.186,-1.096+j*.177,.018,1.279,.087,graphite)
  elif k=='net.minetest.minetest':
   root.rotation_euler=(-.752,-.386,-.334)

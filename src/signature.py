@@ -31,6 +31,15 @@ def signature(k):
    box(1.633*sign,-.557,1.159,.433,.484,.101,brass)
    box(1.633*sign,-.548,1.218,.276,.322,.04,leather)
   handle(0,-1.008,1.132,1.333)
+  # Double stitched straps with buckle tongues and brass corner guards.
+  for d in [-1,1]:
+   for offset in [-.078,.078]:
+    for j in range(18):
+     box(1.636*d+offset,1.022-.148*j,1.113,.012,.079,.014,buff,.003)
+   box(1.633*d,-.479,1.251,.041,.243,.032,brass)
+   for y in [-1.401,.863]:pin(1.636*d,y,1.126,brass)
+   box(1.867*d,-1.611,1.043,.261,.253,.103,brass)
+   box(1.942*d,-1.626,-.044,.127,.228,2.031,brass)
  elif k=='kate':
   # Open typescript, turned corner, writing pen with a gold nib.
   root.rotation_euler=(-.372,-.25,.114)
@@ -59,10 +68,15 @@ def signature(k):
   disc(0,-.688,.557,.488,.16,ruby)
   ring(0,-.688,.649,.418,.031,brass)
   text(0,-.694,.666,'@',.711,cream)
+  for d in [-1,1]:
+   wire([(1.998*d,-1.694,.299),(.421*d,-.49,.487)],.016,buff)
  elif k=='kmix':
   root.rotation_euler=(-.546,-.357,.135)
   box(0,0,0,3.917,3.974,.68,graphite)
-  for x in [-2,2]:box(x,0,.105,.318,4.146,.952,oak)
+  for x in [-2,2]:
+   box(x,0,.105,.318,4.146,.952,oak)
+   for y in [-1.89,1.89]:pin(x,y,.586,brass)
+   box(.872*x,-2.062,0,.299,.161,.53,black)
   for i in range(5):
    x=(i-2)*.738
    for j,c in enumerate([ruby,blue,nickel]):
@@ -72,6 +86,7 @@ def signature(k):
     box(x,y+.066,.662,.041,.123,.023,cream)
    box(x,-.643,.353,.139,2.296,.071,black)
    for j in range(10):box(x-.231,-1.655+j*.219,.364,.121,.026,.019,cream)
+   stamp(x,-1.889,.359,str(i+1),.175,cream)
    y=[.047,-.682,-1.075,.14,-.527][i]
    box(x,y,.565,.492,.47,.315,cream if i!=4 else ruby)
    box(x,y,.738,.482,.063,.041,black)
@@ -87,8 +102,18 @@ def signature(k):
   box(0,-.297,-.158,4.322,2.575,.318,nickel)
   programmer_dvorak()
   box(0,-1.111,.022,1.593,.724,.037,graphite)
+  # Mount ports in the tilted chassis so the sockets stay flush with its wall.
+  for d in [-1,1]:
+   for j in range(3):
+    box(d*2.162,.558-.452*j,-.161,.027,.324,.127,steel,.011)
+    box(d*2.177,.558-.452*j,-.161,.018,.269,.084,black,.009)
+  box(1.671,-1.586,-.149,.214,.023,.048,mint)
   pop()
   hinge(0,-.933,.146,.166,4.154,steel)
+  disc(0,2.026,.372,.069,.035,black)
+  disc(0,2.026,.394,.037,.012,azure)
+  for d in [-1,1]:
+   hinge(1.536*d,-.933,.146,.189,.611,nickel)
  elif k=='spectacle':
   # Rangefinder body with a raised viewfinder, knurled top dial and coated lens.
   root.rotation_euler=(.302,-.456,.064)
@@ -104,6 +129,16 @@ def signature(k):
   lens(.336,-.134,.859,1.093)
   for j in range(3):box(1.621,.628-j*.125,.64,.361,.042,.049,nickel)
   disc(-1.131,.622,.65,.115,.119,ruby)
+  for j in range(16):
+   a=j*pi/8
+   for x in [-1.385,1.373]:
+    box(x+.41*cos(a),1.398,.41*sin(a),.043,.151,.044,nickel,.009)
+   box(.336+1.098*cos(a),-.134+1.098*sin(a),1.021,.087,.049,.297,steel,.009,a)
+  for d in [-1,1]:
+   pin(1.783*d,1.04,.653)
+   ring(2.012*d,.587,0,.147,.036,nickel)
+  box(-.724,1.037,.648,.537,.274,.099,black)
+  for i in range(6):box(-.935+i*.084,1.038,.708,.041,.216,.041,cream)
  elif k=='kcalc':
   # Landscape scientific calculator with a full-width solar collector and graph display.
   root.rotation_euler=(-.397,-.256,.123)
@@ -112,6 +147,9 @@ def signature(k):
   box(0,1.022,.348,3.957,1.392,.102,black)
   for i in range(8):box(.148+i*.226,1.459,.425,.207,.316,.042,mat('612f1a',.32,.194))
   stamp(-.987,1.461,.431,'SOLAR SCIENTIFIC',.165,cream)
+  for d in [-1,1]:
+   for j in range(8):box(2.153*d,-1.321+j*.179,0,.038,.081,.257,steel,.009)
+   for y in [-1.714,1.714]:pin(d*2.011,y,.338)
   box(0,.841,.423,3.734,.782,.074,mat('c1cdac'))
   stamp(-1.388,.83,.469,'τ =',.427)
   stamp(.589,.829,.471,f'{m.tau:.9f}',.351)
@@ -133,6 +171,11 @@ def signature(k):
   for y in [-.151,.538]:disc(0,y,.853,.051,.037,honey)
   stamp(0,-.84,.789,'24H   •   ALARM',.142,buff)
   box(0,1.379,0,1.812,.189,.636,steel)
+  for d in [-1,1]:
+   for y in [-1.171,1.171]:pin(d*1.829,y,.748)
+   box(d*1.593,-1.381,0,.452,.153,1.017,black)
+   for j in range(2):disc(d*(1.24+j*.361),1.364,0,.147,.123,graphite).rotation_euler.x=pi/2
+  for j in range(9):box(2.155,0,-.538+j*.132,.028,1.302,.044,graphite)
   for i in range(9):box(-.726+i*.174,1.482,0,.049,.027,.492,black)
  elif k=='partitionmanager':
   root.rotation_euler=(-.451,-.318,.647)
