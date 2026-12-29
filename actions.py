@@ -127,7 +127,7 @@ def action(k):
  elif k in ['mic','micmute']:
   instrument('praat')
   if k=='micmute':cutbar(.479,0,1.381,4.313,-.858,ruby)
-@register('copy cut save plus minus gearbox down restore refreshfolder favorite zoomin zoomout pause play stop prevtrack nexttrack game science colorwheel tablet code generic photosheet refreshpower tag')
+@register('copy cut save plus minus gearbox down restore refreshfolder favorite zoomin zoomout pause play stop prevtrack nexttrack game science colorwheel tablet sourcefile generic photosheet refreshpower tag')
 def actions_extra(k):
  s.render.resolution_x=s.render.resolution_y=288
  s.cycles.samples=16
@@ -199,10 +199,10 @@ def actions_extra(k):
   box(0,0,0,3.486,4.196,.389,graphite)
   print_photo(0,0,.212,3.096,3.772,photograph('Northan_lights_by_mizuno.webp'))
   pencil(1.018,.042,.414,-.356,steel)
- elif k in ['generic','code','photosheet']:
+ elif k in ['generic','sourcefile','photosheet']:
   plate([(-1.672,2.072),(.612,2.072),(1.682,1.014),(1.682,-2.063),(-1.672,-2.063)],0,.133,cream,.031)
   plate([(.61,2.04),(.61,1.013),(1.671,1.013)],.123,.104,buff)
-  if k=='code':
+  if k=='sourcefile':
    stamp(0,.124,.093,'{ }',1.446,blue)
    for i in range(3):box(0,-.819-.266*i,.089,2.773,.082,.026,graphite)
   elif k=='photosheet':

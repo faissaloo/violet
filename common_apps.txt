@@ -1,0 +1,74 @@
+bookglass|Okular|okular org.kde.okular okularApplication_pdf okular_org.kde.okular
+slideview|Gwenview|gwenview org.kde.gwenview gwenview_org.kde.gwenview
+archivepress|Ark|ark org.kde.ark ark_org.kde.ark
+photolibrary|digiKam|digikam org.kde.digikam org.kde.digiKam digiKam5 digikam_digikam
+buildbench|KDevelop|kdevelop org.kde.kdevelop kdevelop5 kdevelop_org.kde.kdevelop
+diarypin|KOrganizer|korganizer org.kde.korganizer korganizer_org.kde.korganizer
+disksectors|Filelight|filelight org.kde.filelight filelight_org.kde.filelight
+peerhub|KTorrent|ktorrent org.kde.ktorrent ktorrent_org.kde.ktorrent
+brassguard|Brave|brave brave-browser brave-browser-stable Brave-browser com.brave.Browser brave_brave
+racetab|Vivaldi|vivaldi vivaldi-stable vivaldi-browser Vivaldi-stable com.vivaldi.Vivaldi vivaldi_vivaldi
+theatreportal|Opera|opera opera-stable opera-browser com.opera.Opera opera_opera
+tideglass|Microsoft Edge|microsoft-edge Microsoft-edge microsoft-edge-stable microsoft-edge-dev msedge com.microsoft.Edge
+icepass|LibreWolf|librewolf io.gitlab.librewolf-community io.gitlab.librewolf-community.librewolf librewolf_librewolf
+sandgarden|Zen Browser|zen zen-browser Zen io.github.zen_browser.zen app.zen_browser.zen app.zen_browser.zen-beta
+bluebench|Visual Studio Code|code Code vscode visual-studio-code code-oss Code-OSS code_code code-url-handler code-insiders com.visualstudio.code com.visualstudio.code.oss
+openforge|VSCodium|codium Codium vscodium codium_codium com.vscodium.codium codium-url-handler
+idebulb|IntelliJ IDEA|idea idea-ultimate idea-community jetbrains-idea jetbrains-idea-ce jetbrains-idea-ultimate com.jetbrains.IntelliJ-IDEA-Community com.jetbrains.IntelliJ-IDEA-Ultimate intellij-idea-community_intellij-idea-community intellij-idea-ultimate_intellij-idea-ultimate intellij-idea-community intellij-idea-ultimate com.jetbrains.IntelliJ-IDEA
+pybench|PyCharm|pycharm pycharm-community pycharm-professional jetbrains-pycharm jetbrains-pycharm-ce jetbrains-pycharm-professional com.jetbrains.PyCharm-Community com.jetbrains.PyCharm-Professional com.jetbrains.PyCharm pycharm-community_pycharm-community pycharm-professional_pycharm-professional pycharm_pycharm
+androidrig|Android Studio|android-studio android-studio_android-studio jetbrains-studio com.google.AndroidStudio androidstudio
+amberpad|Sublime Text|sublime-text sublime_text subl sublime-text_sublime-text com.sublimetext.three com.sublimetext.four
+violetscroll|Emacs|emacs emacsclient org.gnu.emacs emacs_emacs
+zedblade|Zed|zed zed-editor dev.zed.Zed dev.zed.Zed-Preview zeditor
+greenfold|Neovim|neovim nvim vim-nvim io.neovim.nvim nvim_nvim
+meshstudio|Blender|blender blender_blender org.blender.Blender blender-lts
+pigmentdish|Krita|krita org.kde.krita krita_krita krita_org.kde.krita
+darklamp|darktable|Darktable org.darktable.Darktable darktable_darktable
+rawback|RawTherapee|rawtherapee com.rawtherapee.RawTherapee rawtherapee_rawtherapee
+streamturret|OBS Studio|obs obs-studio OBS com.obsproject.Studio obsproject obs-studio_obs-studio
+gradingdesk|DaVinci Resolve|resolve Resolve davinci-resolve DaVinciResolve davinci-resolve-studio com.blackmagicdesign.resolve com.blackmagicdesign.DaVinciResolve
+transpress|HandBrake|ghb fr.handbrake.ghb handbrake HandBrakeGUI handbrake-jz_handbrake-jz
+filmknife|Shotcut|shotcut org.shotcut.Shotcut shotcut_shotcut
+securechat|Signal|signal signal-desktop Signal-Desktop org.signal.Signal signal-desktop_signal-desktop
+relaylinks|Element|element element-desktop Element-desktop im.riot.Riot im.riot.Element element-desktop_element-desktop
+conferenceeye|Zoom|zoom ZoomLinux zoom-client zoom-client_zoom-client us.zoom.Zoom ZoomLauncher
+meetingroom|Microsoft Teams|teams Teams teams-for-linux teams-for-linux_teams-for-linux microsoft-teams com.microsoft.Teams com.github.IsmaelMartinez.teams_for_linux
+greenphone|WhatsApp|whatsapp whatsapp-desktop whatsapp-for-linux whatsie whatsie_whatsie com.github.eneshecan.WhatsAppForLinux io.github.mimbrero.WhatsAppDesktop io.github.keshavbhatt.Whatsie
+fieldradio|Mattermost|mattermost mattermost-desktop Mattermost-desktop com.mattermost.Desktop mattermost-desktop_mattermost-desktop
+greenplayer|Spotify|spotify spotify-client spotify_spotify com.spotify.Client
+berryamp|Strawberry|strawberry strawberry-player org.strawberrymusicplayer.strawberry strawberry_strawberry
+radiotuner|Rhythmbox|rhythmbox org.gnome.Rhythmbox org.gnome.Rhythmbox3
+multitrack|Ardour|ardour ardour6 ardour7 ardour8 ardour9 ardour10 org.ardour.Ardour
+scorestand|MuseScore|musescore musescore3 musescore4 MuseScore4 mscore org.musescore.MuseScore org.musescore.MuseScore4 musescore_musescore
+stepbank|LMMS|lmms io.lmms.LMMS lmms_lmms
+glassnotes|Obsidian|obsidian md.obsidian.Obsidian obsidian_obsidian
+linkjournal|Joplin|joplin joplin-desktop Joplin-desktop net.cozic.joplin_desktop joplin-desktop_joplin-desktop
+blocknotes|Notion|notion notion-app notion-desktop notion-snap_notion-snap notion-enhanced
+officetray|ONLYOFFICE|onlyoffice onlyoffice-desktopeditors onlyoffice-desktopeditors_onlyoffice-desktopeditors org.onlyoffice.desktopeditors desktopeditors asc-de-application
+shelfbooks|Calibre|calibre calibre-gui com.calibre_ebook.calibre calibre-gui-viewer
+flashcards|Anki|anki net.ankiweb.Anki anki_anki
+keycabinet|KeePassXC|keepassxc org.keepassxc.KeePassXC keepassxc_keepassxc
+vaultwall|Bitwarden|bitwarden com.bitwarden.desktop bitwarden_bitwarden
+masterkey|1Password|1password 1password_1password com.onepassword.OnePassword onepassword
+tunnelpath|Proton VPN|protonvpn protonvpn-app protonvpn-gui ProtonVPN proton-vpn-gtk-app com.protonvpn.www ch.protonvpn.www ch.protonvpn.ProtonVPN
+sealdrive|VeraCrypt|veracrypt org.veracrypt.VeraCrypt org.veracrypt.veracrypt
+piecebank|qBittorrent|qbittorrent org.qbittorrent.qBittorrent qbittorrent_qbittorrent
+parcelcross|FileZilla|filezilla org.filezillaproject.Filezilla org.filezillaproject.FileZilla filezilla_filezilla
+virtualframe|VirtualBox|virtualbox virtualbox-qt virtualbox-vm VirtualBoxVM virtualbox-manager org.virtualbox.VirtualBox
+cargoqueue|Docker|docker docker-desktop DockerDesktop com.docker.desktop docker_docker
+splitdisk|GParted|gparted gpartedbin org.gnome.GParted org.gnome.gparted
+rewindunit|Timeshift|timeshift timeshift-gtk timeshift-launcher org.linuxmint.timeshift
+linkdesk|Remmina|remmina org.remmina.Remmina remmina_remmina
+packetlens|Wireshark|wireshark org.wireshark.Wireshark wireshark-qt wireshark_wireshark
+arcadestick|Lutris|lutris net.lutris.Lutris lutris_lutris
+champions|Heroic|heroic heroic-games-launcher com.heroicgameslauncher.hgl heroic_heroic
+portableflask|Bottles|bottles com.usebottles.bottles
+gamepocket|RetroArch|retroarch org.libretro.RetroArch retroarch_retroarch
+stageblocks|Godot|godot godot3 godot4 godot-engine org.godotengine.Godot org.godotengine.GodotSharp org.godotengine.Godot3 godot-4
+axisframe|Unity|unity unityhub UnityHub unity-editor UnityEditor com.unity.UnityHub com.unity.UnityEditor unity3d
+heatpipes|Alacritty|alacritty org.alacritty.Alacritty Alacritty-tty
+nightconsole|Kitty|kitty kitty-open net.kovidgoyal.kitty
+spoolconsole|WezTerm|wezterm wezterm-gui org.wezfurlong.wezterm
+dualshell|Terminator|terminator net.tenshu.Terminator
+tileconsole|Tilix|tilix com.gexperts.Tilix
+shadeconsole|Yakuake|yakuake org.kde.yakuake yakuake_org.kde.yakuake

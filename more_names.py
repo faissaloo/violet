@@ -52,7 +52,7 @@ extra={
 'science':'applications-science applications-engineering',
 'colorwheel':'applications-graphics color-management',
 'tablet':'tablet input-tablet',
-'code':'application-json application-x-php text-html text-x-csrc text-x-c++src text-css application-javascript text-x-script application-xml application-x-shellscript text-x-python text-x-log',
+'sourcefile':'application-json application-x-php text-html text-x-csrc text-x-c++src text-css application-javascript text-x-script application-xml application-x-shellscript text-x-python text-x-log',
 'generic':'unknown application-octet-stream application-x-generic empty',
 'photosheet':'image-jpeg image-png image-x-generic image-webp image-tiff image-svg+xml',
 'refreshpower':'system-reboot system-restart system-shutdown',

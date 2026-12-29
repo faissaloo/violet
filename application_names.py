@@ -195,7 +195,7 @@ indexer baloo_file baloo_file_extractor tracker-miner-fs-3
 warnupdate update-manager-core
 shellprefs gnome-terminal-preferences
 mapguide gnome-help
-code wish wish8.6
+sourcefile wish wish8.6
 fontcase kfontinst kanji-fontmap-creator
 certificate gcr-viewer-gtk4
 screensaver ksplashqml
@@ -462,7 +462,7 @@ phoenix 9119_NewShortcut4_BD0A23BC876541A2A7942D4E9D8B1E80.0
 flashmovie 3A0E_flash.0 9AC9_flashplayer13.0 9E26_flashplayer13.0 BC1A_flashplayer32.0 CE48_flash.0 E59A_flashplayer13.0
 winerun application-x-ms-application application-x-msdownload
 presentationhost application-x-ms-xbap application-xaml+xml
-code application-x-wine-extension-ascx application-x-wine-extension-aspx text-x-component
+sourcefile application-x-wine-extension-ascx application-x-wine-extension-aspx text-x-component
 fontbook application-x-wine-extension-compositefont
 mediatype application-x-wine-extension-f4p
 winmanual application-x-wine-extension-its

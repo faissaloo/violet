@@ -300,7 +300,7 @@ menu show-menu open-menu-symbolic application-menu-symbolic
 split filename-divider
 monitor ksysguardd
 globe konqueror preferences-web-browser-shortcuts
-code applications-development applications-development-web
+sourcefile applications-development applications-development-web
 game applications-games-arcade gnome-amusements
 help applications-education-miscellaneous
 math applications-education-mathematics

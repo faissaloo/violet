@@ -153,6 +153,10 @@ from application_names import extra as program_names,specific
 direct.update(specific)
 aliases.update(program_names)
 aliases.update(specific)
+from common_apps import lookups
+for name,art in lookups.items():
+    if aliases.setdefault(name,art)!=art or direct.setdefault(name,art)!=art:
+        raise ValueError(f'Conflicting application icon {name}')
 def choose(row):
     key,icon=row['id'],row['icon']
     if key in direct:return direct[key]
