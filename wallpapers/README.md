@@ -2,6 +2,8 @@
 
 [Cherry Terrace](cherry-terrace.png) is the 1920 × 1200 desktop master. Its Blender scene lives in [courtyard.py](../src/courtyard.py) beside [studio.py](../src/studio.py). Cycles renders the cherry trees, mountain villages, water and mosaic from geometry and procedural materials.
 
+The [terrace inlay](../src/terrace.py) follows the pool around both corners. The two strands of the border cross above and below one another. Larger stone medallions mark the tree aisles, and smaller ones fill the gaps between them. To change the design, edit the strand spacing in `pitch` and the medallion positions at the end of `mosaic()`. When adjusting the sun in the main scene, check the reflection on the left aisle at full size.
+
 The snow cover follows elevation and slope. `hillside()` sets the ground level for the foreground forest, houses, orchards and paths. Edit the village centres above `footpath()` to move the clusters. The mountain terrain and distant trees use separate random seeds so edits leave the cherry blossoms in place.
 
 Run these commands at the project root after setting up the [local renderer](../docs/setup.md#project-workspace).
