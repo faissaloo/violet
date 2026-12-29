@@ -159,48 +159,292 @@ for i in range(-32,33):
     for scale,z,material in [(.62,.075,gold),(.55,.076,c)]:
      face([(u+(a-u)*scale,v+(b-v)*scale,z) for a,b,_ in quad],material)
   pipe(p+[p[0]],.006,gold)
-# Layered mountain ranges. Combine shaped summit envelopes with ridged fractal relief.
+# The stream cuts through forested foothills between the two villages.
+# Use the same height field for planting and laying the stone foundations.
 from mathutils import noise as terrain
+land=random.Random(671)
+def field(x,y,z=0):
+ return terrain.noise(Vector((x,y,z)),noise_basis='PERLIN_NEW')
+
+def hillside(x,y):
+ bank=abs(x-1.7*sin(.28*y))
+ grade=.54*min(19,bank)+.345*(y-39)-1.24
+ folds=1.12*sin(.48*x+.19*y)+.55*cos(.72*x-.35*y)
+ return (grade+folds+field(x*.37,y*.33)*.68+field(x*1.32,y*1.32)*.13
+         -max(0,y-52)*.91-max(0,36-y)*.63)
+
+def ridge_mesh(name,verts,nx,materials,select,smooth):
+ faces=[];indices=[]
+ for v in range(nx+1,len(verts)):
+  if v%nx==0:continue
+  a,b1,c,d=v-nx-1,v-nx,v,v-1
+  # Split along the shorter diagonal to follow the rock's natural creases.
+  pairs=((a,b1,c),(a,c,d)) if abs(verts[a][2]-verts[c][2])<abs(verts[b1][2]-verts[d][2]) else ((a,b1,d),(d,b1,c))
+  for tri in pairs:
+   faces.append(tri)
+   if select:
+    p,q,r=(Vector(verts[k]) for k in tri)
+    normal=(q-p).cross(r-p).normalized()
+    indices.append(select((p+q+r)/3,normal))
+ mesh=b.data.meshes.new(name)
+ mesh.from_pydata(verts,[],faces)
+ for material in materials:mesh.materials.append(material)
+ if select:mesh.polygons.foreach_set('material_index',indices)
+ mesh.polygons.foreach_set('use_smooth',[smooth]*len(faces))
+ s.collection.objects.link(b.data.objects.new(name,mesh))
+
+def snowpack(rock,snow):
+ # Blend snow at shading points, so that the snow line can cross a triangle.
+ tree=rock.node_tree
+ new,link=tree.nodes.new,tree.links.new
+ geometry=new('ShaderNodeNewGeometry')
+ def height(vector):
+  xyz=new('ShaderNodeSeparateXYZ')
+  link(vector,xyz.inputs[0])
+  return xyz.outputs[2]
+ def combine(a,factor,bias):
+  node=new('ShaderNodeMath')
+  node.operation='MULTIPLY_ADD'
+  link(a,node.inputs[0])
+  node.inputs[1].default_value=factor
+  if isinstance(bias,(int,float)):node.inputs[2].default_value=bias
+  else:link(bias,node.inputs[2])
+  return node.outputs[0]
+ def drift(scale):
+  noise=new('ShaderNodeTexNoise')
+  noise.inputs['Scale'].default_value=scale
+  noise.inputs['Detail'].default_value=5
+  noise.inputs['Roughness'].default_value=.64
+  link(geometry.outputs['Position'],noise.inputs[0])
+  return noise.outputs[0]
+ # High, sheltered ledges hold snow. Vertical ribs show through the cap.
+ level=combine(height(geometry.outputs['Normal']),15,combine(height(geometry.outputs['Position']),.61,0))
+ cover=combine(drift(.245),18,level)
+ cover=combine(drift(1.86),10,cover)
+ blend=new('ShaderNodeMapRange')
+ blend.inputs[1].default_value=34.2
+ blend.inputs[2].default_value=39.8
+ link(cover,blend.inputs[0])
+ ice=new('ShaderNodeBsdfPrincipled')
+ ice.inputs['Base Color'].default_value=snow
+ ice.inputs['Roughness'].default_value=.84
+ bump=new('ShaderNodeBump')
+ bump.inputs['Distance'].default_value=.103
+ link(drift(3.5),bump.inputs['Height'])
+ link(bump.outputs[0],ice.inputs['Normal'])
+ mix=new('ShaderNodeMixShader')
+ link(blend.outputs[0],mix.inputs[0])
+ link(tree.nodes.get('Principled BSDF').outputs[0],mix.inputs[1])
+ link(ice.outputs[0],mix.inputs[2])
+ link(mix.outputs[0],tree.nodes.get('Material Output').inputs[0])
+
 def mountains(layer,y0,width,peaks,col,haze):
- rock=finish(col,'stone',0,.89,.46,.59,haze)
- snow=finish('e5dfef','stone',0,.8,.79,.48,.105)
- shale=finish('73738b','stone',0,.79,.4,.7,.14)
- nx,ny=660,111
- verts=[];faces=[];indices=[]
+ rock=finish(col,'stone',0,.89,.94,.95,haze,vein=True)
+ if layer==2:snowpack(rock,(.77,.81,.95,1))
+ nx,ny=1081,221
+ verts=[]
  for j in range(ny):
   t=j/(ny-1)
   for i in range(nx):
-   x=width*(2*i/(nx-1)-1)
-   y=y0+(t-.64)*width*.46
+   x=width*(2*(i+land.uniform(-.22,.22))/(nx-1)-1)
+   y=y0+(t-.64)*width*.46+land.uniform(-.052,.052)
    dx=x+3*sin(y*.154+layer)+1.5*cos(y*.28+x*.12)
    summit=max(h-slope*hypot(dx-a,(t-.65)*width*.54) for a,h,slope in peaks)
    f=terrain.ridged_multi_fractal(Vector((x*.067,y*.075,layer*3.7+.37)),.88,2.09,7,1,2)
    z=summit+(f-.84)*(2.1+layer*2.8)-max(0,.32-t)*52
-   verts.append((x,y,z))
-   if i and j:
-    v=len(verts)-1
-    for tri in [(v-nx-1,v-nx,v),(v-nx-1,v,v-1)]:
-     faces.append(tri)
-     slope=max(abs(z-verts[q][2]) for q in tri)/(width*2/nx)
-     line=25+2.6*sin(.35*x)+1.6*cos(.54*y)+min(6,slope*1.2)
-     indices.append(1 if z>line else 2 if z>line-3 else 0)
- m=b.data.meshes.new('Alpine ridge')
- m.from_pydata(verts,[],faces)
- for c in [rock,snow,shale]:m.materials.append(c)
- m.polygons.foreach_set('material_index',indices)
- m.polygons.foreach_set('use_smooth',[True]*len(faces))
- s.collection.objects.link(b.data.objects.new('Alpine ridge',m))
-# Ridges
-# Raking light breaks up the rock faces on the distant slopes.
+   # Slanting buttresses, broken ledges and fine fluting below the snow.
+   flute=terrain.ridged_multi_fractal(Vector((x*.46+y*.14,y*.17,layer+.7)),.81,2.12,5,1,2)
+   bed=sin(z*3.7+.8*x+field(x*.26,y*.24)*3)
+   z+=1.34*(flute-.88)+.18*field(x*1.6,y*1.3)+.082*bed
+   # Offset the rock surface across the fall line, breaking up long cliffs.
+   ledge=field(x*.58,z*.66,y*.24)*.53+.145*field(x*2.3,z*2.7,y)
+   verts.append((x+ledge*.32,y+ledge,z))
+ ridge_mesh('Alpine ridge',verts,nx,[rock],None,True)
+
+# Raking light on the high ridges.
 b.ops.object.light_add(type='AREA',location=(-65,58,57))
 rim=b.context.object
 rim.rotation_euler=(Vector((2,110,21))-rim.location).to_track_quat('-Z','Y').to_euler()
-rim.data.energy=90000
-rim.data.size=32
+rim.data.energy=135000
+rim.data.size=19
 rim.data.color=(1,.82,.74)
-mountains(2,122,135,[(-102,36,.67),(-65,30,.75),(-26,33,.84),(-12,26,1),(10,45,1.34),(26,33,1.12),(49,24,.8),(78,39,.81),(110,29,.6)],'666f88',.34)
-mountains(1,79,88,[(-68,25,.48),(-43,22,.6),(-22,9,.76),(28,12,.57),(39,23,.62),(61,20,.64)],'41496a',.29)
-mountains(0,47,56,[(-35,15,.48),(-24,10,.57),(26,8,.55),(41,18,.63)],'273951',.24)
+mountains(2,122,135,[(-102,36,.67),(-65,30,.75),(-26,33,.84),(-12,26,1),(10,45,1.34),(26,33,1.12),(49,24,.8),(78,39,.81),(110,29,.6)],'5e6382',.19)
+mountains(1,79,88,[(-68,25,.48),(-43,22,.6),(-22,9,.76),(28,12,.57),(39,23,.62),(61,20,.64)],'41496a',.16)
+meadow=[finish(c,'velvet',0,.86,2.94,.93,.13) for c in ['506746','7f894b','2b514b','4d474d']]
+def ground(p,n):
+ if n.z<.40:return 3
+ patch=field(p.x*.45,p.y*.48)
+ return 1 if patch>.22 else 2 if patch<-.14 else 0
+nx=521
+verts=[]
+for j in range(250):
+ for i in range(nx):
+  x=(i-260)*.14
+  y=24.1+j*.144
+  verts.append((x,y,hillside(x,y)))
+ridge_mesh('Juniper valley',verts,nx,meadow,ground,True)
+del verts
+
+# Sun-catching lime plaster, tiled parapets and recessed windows.
+plaster=[finish(c,'stone',0,.78,6,.4,.17) for c in ['ffddaf','ddaa84','efe3c8','d09677']]
+roof=[finish(c,'terracotta',0,.73,7,.5,.11) for c in ['a64e33','563653','386677']]
+foundation=finish('786054','stone',0,.87,5,.81,.13)
+glass=finish('182033','glass',.18,.24,3,.29)
+lantern=finish('ffb45a','glass',.07,.36,2,.25,1.8)
+houses=[]
+def dwelling(x,y,scale):
+ z=hillside(x,y)
+ w=scale*land.uniform(.87,1.27);d=w*.76
+ floor=z+.23*w
+ wall=land.choice(plaster)
+ cap=land.choice(roof)
+ # A battered stone base spreads into the steep hillside.
+ def base(z,r):
+  return [(x+i*w*.595*r,y+j*d*.645*r,z) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+ solid(base(floor-1.65*w,1.64),base(floor,1),foundation)
+ for k in range(1,4):
+  box(x,y,floor-k*.19*w,w*1.21,d*1.3,.026*w,cap)
+ box(x,y,floor,w*1.23,d*1.32,.058*w,plaster[1])
+ levels=land.choice([1,1,2,2,2,3])
+ for k in range(levels):
+  h=.435*w
+  box(x,y,floor,w,d,h,wall)
+  for col in (-.31,0,.31):
+   window=land.choice([glass,glass,glass,lantern])
+   box(x+col*w,y-d/2-.01,floor+.138*w,.128*w,.036,.196*w,window)
+   box(x+col*w,y-d/2-.022,floor+.108*w,.172*w,.063,.03*w,cap)
+  floor+=h
+  box(x,y,floor,w*1.09,d*1.09,.067*w,cap)
+  floor+=.067*w
+  if k==0 and levels>1:
+   x+=w*land.uniform(-.1,.1);w*=.82;d*=.87
+ if land.random()<.52:
+  box(x+w*.24,y,floor,w*.34,d*.57,.22*w,wall)
+  box(x+w*.24,y,floor+.22*w,w*.4,d*.62,.043*w,cap)
+ houses.append((x,y,scale))
+# Groups of homes climb the slopes, leaving a wooded ravine at the centre.
+for cx,cy,count,size in [(-7.4,42,10,1.01),(-5.6,49,8,.74),(5.4,45,10,1.01),(11.9,49,8,.78),(-15,50,6,.79),(2.2,51,4,.66)]:
+ for j in range(count):
+  for _ in range(60):
+   x=cx+land.uniform(-3,3);y=cy+land.uniform(-2.4,2.4)
+   if hillside(x,y)<.25:continue
+   if all(hypot(x-a,y-b1)>1.35*size for a,b1,_ in houses):
+    dwelling(x,y,size)
+    break
+
+# Contour paths connect neighbouring homes. Low retaining walls catch the sun
+# on the downhill edge. Follow the grade in short segments even on tight bends.
+ochre=finish('d4b283','stone',0,.89,8,.75,.12)
+def footpath(a,b):
+ x,y,_=a
+ dx,dy=b[0]-x,b[1]-y
+ length=hypot(dx,dy)
+ count=ceil(length*13)
+ last=None
+ for i in range(count+1):
+  t=i/count
+  bend=.135*sin(t*tau)
+  section=[]
+  for offset in (-.093,.093):
+   px=x+dx*t-dy*(bend+offset/length)
+   py=y+dy*t+dx*(bend+offset/length)
+   z=hillside(px,py)+.043
+   section.append((px,py,z))
+  if last:
+   strip(last,section,ochre,False)
+   for p,q in zip(last,section):
+    face([p,q,(*q[:2],q[2]-.145),(*p[:2],p[2]-.145)],foundation)
+  last=section
+linked=houses[:1]
+remaining=houses[1:]
+while remaining:
+ distance,a,d=min((hypot(u[0]-v[0],u[1]-v[1]),u,v) for u in linked for v in remaining)
+ if distance<5.6:footpath(a,d)
+ linked.append(d)
+ remaining.remove(d)
+
+# Each conifer has overlapping, ragged skirts with tips that catch the light.
+needles=[finish(c,'velvet',0,.84,4,.75,.16) for c in ['173837','285449','416348','527040','768b44','38625a']]
+def grove():
+ verts=[];polys=[];colors=[]
+ for j in range(9200):
+  x=land.uniform(-29,29);y=land.uniform(26,55)
+  z=hillside(x,y)
+  if z< -1.7 or z>14 or field(x*.39,y*.38)<-.26:continue
+  if any(abs(x-a)<.84*w and abs(y-b1)<.85*w for a,b1,w in houses):continue
+  garden=any(abs(x-a)<1.22*w and 0<b1-y<2.5*w for a,b1,w in houses)
+  h=land.uniform(.36,1.48)*(.62 if z>10 else 1)
+  if land.random()<.24:h*=.41
+  if garden:h*=.56
+  width=h*land.uniform(.13,.29)
+  tint=land.choice([0,1,1,2,2,3,4,5])
+  lean=land.uniform(-.07,.07)*h
+  for k in range(5):
+   angle=land.random()*tau
+   start=len(verts)
+   for i in range(14):
+    a=angle+i*tau/14
+    r=width*(1-k*.163)*land.uniform(.75,1.25)*(.64 if i%2 else 1.1)
+    verts.append((x+cos(a)*r+lean*k*.25,y+sin(a)*r,z+h*(k*.158+land.uniform(-.055,.036)+(.075 if i%2 else 0))))
+   verts.append((x+lean*(k+1)*.25,y,z+h*(.39+.153*k)))
+   for i in range(14):
+    polys.append((start+i,start+(i+1)%14,start+14))
+    colors.append(tint if k<3 or tint>2 else tint+1)
+ mesh=b.data.meshes.new('Mountain forest')
+ mesh.from_pydata(verts,[],polys)
+ for m in needles:mesh.materials.append(m)
+ mesh.polygons.foreach_set('material_index',colors)
+ s.collection.objects.link(b.data.objects.new('Mountain forest',mesh))
+grove()
+
+# A second, more distant tree line steps down into the pass. Cooler pigments
+# here let the closer cedar groves and plaster walls stand out in sunlight.
+def treeline(x,y):
+ return (9.6+.34*abs(x+3)+1.35*sin(.39*x+y*.2)+.9*cos(.66*x-.31*y)
+         +1.56*field(x*.32,y*.28)-abs(y-70)*.84)
+farwoods=[finish(c,'velvet',0,.87,2,.84,.32) for c in ['324c5a','415a65','35495e','516967']]
+verts=[]
+for j in range(98):
+ for i in range(285):
+  x=(i-142)*.18
+  y=54+j*.22
+  verts.append((x,y,treeline(x,y)))
+ridge_mesh('Wooded pass',verts,285,farwoods,lambda p,n:1 if n.z>.68 else 0,True)
+del verts
+# Small broken crowns silhouette against the distant rock. Use a separate
+# random stream to keep the settlement and cherry trees stable.
+brush=random.Random(442)
+for j in range(4900):
+ x=brush.uniform(-20,20);y=brush.uniform(56,71)
+ z=treeline(x,y)
+ if field(x*.51,y*.6)<-.23:continue
+ height=brush.uniform(.29,.98)
+ width=height*brush.uniform(.16,.34)
+ color=brush.choice(farwoods)
+ lean=brush.uniform(-.06,.06)
+ for tier in range(3):
+  ring=circle(x+lean*tier/3,y,z+height*(tier*.3-.21),width*(1-.23*tier),6)
+  ring=[(px,py,pz+(.09*height if i%2 else 0)) for i,(px,py,pz) in enumerate(ring)]
+  tip=(x+lean*(tier+1)/3,y,z+height*(.44+tier*.28))
+  for k in range(6):face([ring[k-1],ring[k],tip],color)
+
+# Low orchard crowns cluster around the footpaths and soften retaining walls.
+orchard=[finish(c,'velvet',0,.86,5,.76,.18) for c in ['617739','abb04f','769749','c18c49','426a47']]
+for x,y,w in houses:
+ for i in range(9):
+  px=x+brush.uniform(-.96,.96)*w
+  py=y-brush.uniform(.58,1.06)*w
+  z=hillside(px,py)
+  radius=brush.uniform(.09,.245)*w
+  c=brush.choice(orchard)
+  last=circle(px,py,z-radius*.49,radius*.65,7)
+  for dz,r in [(.39,1),(.95,.81),(1.31,.34)]:
+   ring=[(a,b1,h+brush.uniform(-.14,.14)*radius)
+         for a,b1,h in circle(px,py,z+radius*dz,radius*r,7)]
+   strip(last,ring,c)
+   last=ring
+  face(last,c)
+
 # Alternate pale and carmine sprays, each built around a branching spur.
 # A small transmitted component lets the sun illuminate the back of each blade.
 def foliage(rgb,transmission):
@@ -423,8 +667,9 @@ for (c,r),lines in curves.items():
   sp.points.foreach_set('co',[v for p in line for v in (*p,1)])
  s.collection.objects.link(b.data.objects.new('Filigree',data))
 s.render.filepath=str(Path('build/cherry-terrace-proof.png' if draft else 'build/cherry-terrace.png').resolve())
-assert all(c.get("finish") for c in mats+petals+leaves+[pollen,bark]+[c for c,r in curves])
-print("Textured materials",len(set(mats+petals+leaves+[pollen,bark]).union(c for c,r in curves)),flush=True)
+materials={m for obj in s.objects if obj.type in {'CURVE','MESH'} for m in obj.data.materials}
+assert all(m.get("finish") for m in materials)
+print("Textured materials",len(materials),"Hillside homes",len(houses),flush=True)
 del V,F,curves
 import gc
 gc.collect()

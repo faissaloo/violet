@@ -1,6 +1,8 @@
 # Violet wallpapers
 
-[Cherry Terrace](cherry-terrace.png) is the 1920 × 1200 desktop master. Its Blender scene lives in [courtyard.py](../src/courtyard.py) beside [studio.py](../src/studio.py). It renders the cherry trees, mountains, water and mosaic from geometry and procedural materials.
+[Cherry Terrace](cherry-terrace.png) is the 1920 × 1200 desktop master. Its Blender scene lives in [courtyard.py](../src/courtyard.py) beside [studio.py](../src/studio.py). Cycles renders the cherry trees, mountain villages, water and mosaic from geometry and procedural materials.
+
+The snow cover follows elevation and slope. `hillside()` sets the ground level for the foreground forest, houses, orchards and paths. Edit the village centres above `footpath()` to move the clusters. The mountain terrain and distant trees use separate random seeds so edits leave the cherry blossoms in place.
 
 Run these commands at the project root after setting up the [local renderer](../docs/setup.md#project-workspace).
 
