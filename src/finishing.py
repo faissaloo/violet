@@ -5,6 +5,8 @@ def pawn(x,y,z,c):
   b.ops.mesh.primitive_cone_add(vertices=48,radius1=r,radius2=t,depth=hi-lo,location=(0,(lo+hi)*.5,0))
   finish(c,.063).rotation_euler.x=-pi/2
  ball(0,1.281,0,.717,c)
+ for y,r in [(-1.577,1.051),(-1.192,.794),(.513,.632)]:
+  ring(0,y,0,r,.035,brass).rotation_euler.x=pi/2
  pop()
 
 def blocks(x,y,z,c,i):
@@ -20,6 +22,9 @@ def capsule(x,y,z,sc=1):
  sub(x,y,z,0,sc)
  box(0,0,0,1.402,2.421,.749,aluminium,.134)
  box(0,1.254,0,.618,.272,.45,nickel)
+ for d in [-1,1]:
+  box(d*.152,1.309,.226,.183,.101,.019,brass,.004)
+  box(d*.621,0,.387,.051,1.954,.042,steel,.008)
  box(0,0,.351,1.17,2.153,.181,black)
  for i in range(4):box(0,-.748+i*.488,.468,1.004,.418,.091,mint)
  pop()

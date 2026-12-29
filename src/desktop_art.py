@@ -7,6 +7,7 @@ def note_symbol(x,y,z,scale,c,mark):
   plate([(-1.773,-1.466),(1.773,-1.466),(0,1.613)],.289,.124,c)
   box(0,.193,.393,.369,1.431,.117,ink)
   disc(0,-.971,.387,.232,.127,ink)
+  for x,y in [(0,1.187),(-1.416,-1.258),(1.416,-1.258)]:pin(x,y,.359)
  else:
   for j,(r,material) in enumerate([(2.088,nickel),(1.956,c)]):plate([(r*cos(pi/8+i*pi/4),r*sin(pi/8+i*pi/4)) for i in range(8)],.216*j,.24,material)
   if mark=='x':crossing(0,0,.374,1.745,white)

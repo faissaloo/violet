@@ -36,6 +36,9 @@ def paintbrush(x,y,rot):
  for bottom,top,l,r,c in [(-1.86,.56,.039,.122,walnut),(.56,1.12,.13,.149,silver),(1.12,1.96,.146,.005,ink)]:
   b.ops.mesh.primitive_cone_add(vertices=48,radius1=l,radius2=r,depth=top-bottom,location=(0,(top+bottom)/2,0))
   finish(c,.01).rotation_euler.x=-pi/2
+ for j in range(7):
+  x=(j-3)*.031
+  wire([(x,1.12,.089),(x*.86,1.39,.087),(x*.14,1.874,.016)],.009,walnut)
  for yy in [.59,.66,.95,1.06]:
   ring(0,yy,0,.138,.012,brass).rotation_euler.x=pi/2
  g=parent
@@ -78,6 +81,10 @@ def gear(x,y,z,r,c):
   box(x+.43*r*cos(a),y+.43*r*sin(a),z+.164,.41*r,.14*r,.084,c,.023,a)
  disc(x,y,z+.189,r*.32,.165,c)
  disc(x,y,z+.278,r*.173,.037,black)
+ ring(x,y,z+.294,r*.206,.022*r,brass)
+ for j in range(6):
+  a=j*pi/3
+  disc(x+.744*r*cos(a),y+.744*r*sin(a),z+.113,.045*r,.019,graphite,.004)
 exec(Path(__file__).with_name("objects.py").read_text())
 def brand(key):
  if key=='torbrowser':return onion()

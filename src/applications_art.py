@@ -28,6 +28,9 @@ def mobile_case(x,y,z,sc,a=0,c=graphite):
  print_photo(0,-.018,.236,2.064,3.768,photograph('Northan_lights_by_mizuno.webp'))
  box(0,2.03,.224,.61,.091,.044,nickel)
  disc(.546,2.021,.221,.077,.041,graphite)
+ disc(.546,2.021,.246,.041,.014,azure,.004)
+ for j in range(5):disc(-.212+j*.106,2.031,.249,.028,.009,ink,.003)
+ box(0,-2.074,.221,.733,.054,.028,nickel,.008)
  for yy in [-.374,.768]:box(1.193,yy,.038,.059,.723,.184,steel)
  pop()
 
@@ -39,6 +42,8 @@ def toolbox(x,y,z,sc,col):
   box(i*1.342,-.335,.932,.497,.94,.196,graphite,.09)
   box(i*1.342,-.366,1.037,.372,.429,.118,aluminium)
   pin(i*1.342,-.011,1.042)
+  hinge(i*1.342,-.619,1.101,.055,.412,nickel)
+  for j in range(3):box(i*1.342,-.273-j*.093,1.099,.237,.029,.017,steel,.004)
  pop()
 
 def bench_meter(x,y,z,col,scale):

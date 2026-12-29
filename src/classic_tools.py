@@ -10,6 +10,9 @@ def sample_font(x,y,z,sc,c):
  sub(x,y,z,.061,sc)
  box(0,0,0,3.823,3.961,.346,c)
  box(.086,0,.166,3.346,3.706,.126,paper)
+ for i in [-1,1]:
+  box(.088,i*.591,.238,3.021,.017,.009,steel,.002)
+  pin(-1.748,i*1.626,.191,brass)
  for j,(txt,font) in enumerate([('Ag','Serif-Bold'),('Aeø','Sans-Bold'),('aBcD','SansMono-Bold')]):
   text(.066,1.124-1.168*j,.247,txt,1.341-.137*j,ink,font)
  pop()

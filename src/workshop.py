@@ -38,6 +38,9 @@ def plug(x,y,z,size=1,a=0):
  box(0,.064,0,1.875,1.647,.786,graphite,.118)
  for j in range(5):box(0,.534-j*.219,.396,1.57,.061,.087,nickel)
  box(0,-.863,0,.756,.398,.66,steel)
+ for d in [-1,1]:
+  disc(.466*d,1.141,0,.153,.509,black).rotation_euler.x=pi/2
+ for j in range(3):ring(0,-1.079-j*.107,0,.207-j*.019,.046,graphite).rotation_euler.x=pi/2
  wire([(0,-1.002,0),(0,-1.392,0),(.252,-1.792,0),(.755,-1.902,0)],.166,ink)
  pop()
 def keycover(x,y,z,caption,sc,c=cream):

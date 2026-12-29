@@ -28,6 +28,8 @@ def winehandler(k):
    for i in range(9):box(0,1.199-i*.317,.077,2.638,.073,.038,steel)
    pop()
   hinge(.062,-1.283,1.01,.633,3.764,aluminium)
+  for d in [-1,1]:
+   for j in range(3):ring(.062+d*(1.347+j*.121),-1.283,1.01,.636,.044,graphite).rotation_euler.y=pi/2
   for x in [-1.651,1.65]:
    hinge(x,-1.279,1.011,.724,.177,graphite)
    hinge(x*1.166,-1.279,1.011,.337,.394,nickel)

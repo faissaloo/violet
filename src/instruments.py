@@ -23,6 +23,8 @@ def signal_frame(x,y,z,w,h,c):
  box(x,y,z,w,h,.713,c,.118)
  box(x,y,z+.345,w-.251,h-.251,.093,black)
  box(x,y,z+.397,w-.426,h-.412,.051,crystal)
+ for j in range(5):box(x-w*.38+j*.112,y-h/2+.091,z+.398,.073,.042,.026,steel,.004)
+ disc(x+w*.376,y-h/2+.091,z+.404,.038,.027,mint,.006)
 
 @register('lagrange kdenlive eog image sound praat mpv vlc monitor gnome-monitor htop speed terminal xterm uxterm phoenix python runner net.minetest.minetest')
 def instrument(k):

@@ -106,10 +106,18 @@ def box(x,y,z,w,h,t,c,r=.04,a=0):
  b.ops.mesh.primitive_cube_add(size=1,location=(x,y,z))
  b.context.object.dimensions=(w,h,t)
  b.ops.object.transform_apply(location=False,rotation=False,scale=True)
- return finish(c,r,a)
+ part=finish(c,r,a)
+ if outdir=='build/masters':
+  from joinery import case_joint
+  case_joint(part,w,h,t,min(.16,r),black)
+ return part
 def disc(x,y,z,r,t,c,e=.025):
  b.ops.mesh.primitive_cylinder_add(vertices=96,radius=r,depth=t,location=(x,y,z))
- return finish(c,e)
+ part=finish(c,e)
+ if outdir=='build/masters':
+  from joinery import turned_lip
+  turned_lip(part,r,t,min(.16,e),len(part.data.vertices)//2,black)
+ return part
 def ring(x,y,z,r,t,c):
  b.ops.mesh.primitive_torus_add(major_radius=r,minor_radius=t,major_segments=96,minor_segments=16,location=(x,y,z))
  b.ops.object.shade_smooth()
@@ -258,13 +266,42 @@ def surface(a,kind=None):
  tex.inputs['Detail'].default_value=3
  tex.inputs['Distortion'].default_value=.49 if kind=='oak' else .087
  link(vec.outputs[0],tex.inputs['Vector'])
+ # Larger structures survive reduction to dock size. Keep a finer grain
+ # underneath for highlights and the sides of folded or machined parts.
+ if outdir=='build/masters':
+  broad=n.new('ShaderNodeVectorMath')
+  broad.operation='MULTIPLY'
+  broad.inputs[1].default_value={
+   'alloy':(1.3,22,8), 'glass':(2,3,2), 'paper':(13,28,14),
+   'oak':(14,.61,4), 'linen':(8,61,23), 'enamel':(12,12,12),
+  }.get(kind,(5,9,6))
+  link(uv.outputs['Object'],broad.inputs[0])
+  grain2=n.new('ShaderNodeTexNoise')
+  grain2.inputs['Scale'].default_value=1
+  grain2.inputs['Detail'].default_value=4
+  grain2.inputs['Distortion'].default_value=.73 if kind=='oak' else .14
+  link(broad.outputs[0],grain2.inputs[0])
+  mix=n.new('ShaderNodeMath')
+  mix.operation='MULTIPLY_ADD'
+  mix.inputs[1].default_value={'oak':.72,'alloy':.84,'glass':.29}.get(kind,.56)
+  mix.inputs[2].default_value=-.5*mix.inputs[1].default_value
+  link(grain2.outputs['Fac'],mix.inputs[0])
+  relief=n.new('ShaderNodeMath')
+  relief.operation='ADD'
+  link(tex.outputs['Fac'],relief.inputs[0])
+  link(mix.outputs[0],relief.inputs[1])
+  signal=relief.outputs[0]
+  if kind=='glass':
+   p['Thin Film Thickness'].default_value=315
+   p['Thin Film IOR'].default_value=1.32
+ else:signal=tex.outputs['Fac']
  def remap(low,high):
   f=n.new('ShaderNodeMapRange')
   f.inputs[1].default_value=.18
   f.inputs[2].default_value=.82
   f.inputs[3].default_value=low
   f.inputs[4].default_value=high
-  link(tex.outputs['Fac'],f.inputs[0])
+  link(signal,f.inputs[0])
   return f.outputs[0]
  tint=n.new('ShaderNodeMixRGB')
  tint.blend_type='MULTIPLY'
@@ -279,7 +316,7 @@ def surface(a,kind=None):
  bump=n.new('ShaderNodeBump')
  bump.inputs['Strength'].default_value=.42
  bump.inputs['Distance'].default_value=height
- link(tex.outputs['Fac'],bump.inputs['Height'])
+ link(signal,bump.inputs['Height'])
  if p['Normal'].is_linked:link(p['Normal'].links[0].from_socket,bump.inputs['Normal'])
  link(bump.outputs[0],p['Normal'])
  return a
@@ -300,5 +337,8 @@ def printed_page(x,y,z,w,h):
 def antireflective(tint):
  # Low-reflectance coating on a display, retaining a dim shape of the window.
  material=surface(mat(tint,0,.177),'glass')
- material.node_tree.nodes.get('Principled BSDF').inputs['Specular IOR Level'].default_value=.058
+ inputs=material.node_tree.nodes.get('Principled BSDF').inputs
+ inputs['Specular IOR Level'].default_value=.058
+ # Interference colours obscure low-luminance display backgrounds.
+ inputs['Thin Film Thickness'].default_value=0
  return material

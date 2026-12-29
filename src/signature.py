@@ -25,6 +25,11 @@ def signature(k):
   box(0,.116,1.061,2.644,.928,.133,brass)
   box(0,.116,1.149,2.173,.661,.064,cream)
   text(0,.127,1.19,'Dolphin',.451,ink)
+  # Crimped label frame, with the card sliding in from above.
+  for d in [-1,1]:
+   box(d*1.08,.116,1.183,.046,.689,.051,brass,.009)
+   box(0,.116+.336*d,1.174,2.182,.043,.049,brass,.007)
+   for i in range(3):disc(1.633*d,.043+.186*i,1.111,.039,.017,ink,.004)
   for sign in [-1,1]:
    pin(1.198*sign,.109,1.14)
    box(1.636*sign,-.302,1.042,.232,2.847,.131,leather)
@@ -101,6 +106,9 @@ def signature(k):
   g.rotation_euler.x=-1.274
   box(0,-.297,-.158,4.322,2.575,.318,nickel)
   programmer_dvorak()
+  for d in [-1,1]:
+   for j in range(8):
+    box(d*(.981+.117*j),-1.083,.009,.048,.247,.034,black,.007)
   box(0,-1.111,.022,1.593,.724,.037,graphite)
   # Mount ports in the tilted chassis so the sockets stay flush with its wall.
   for d in [-1,1]:
@@ -147,6 +155,9 @@ def signature(k):
   box(0,1.022,.348,3.957,1.392,.102,black)
   for i in range(8):box(.148+i*.226,1.459,.425,.207,.316,.042,mat('612f1a',.32,.194))
   stamp(-.987,1.461,.431,'SOLAR SCIENTIFIC',.165,cream)
+  for j in range(8):
+   box(.148+j*.226,1.459,.449,.012,.302,.008,copper,.002)
+  for j in range(2):box(-1.668+.191*j,1.129,.466,.108,.019,.008,ink,.003)
   for d in [-1,1]:
    for j in range(8):box(2.153*d,-1.321+j*.179,0,.038,.081,.257,steel,.009)
    for y in [-1.714,1.714]:pin(d*2.011,y,.338)
@@ -191,6 +202,10 @@ def signature(k):
   for i in range(8):box(-1.642+.154*i,0,.217,.113,1.671,.314,copper)
   for i in range(17):
    for sign in [-1,1]:box(-.382+.123*i,.867*sign,.094,.064,.146,.051,brass)
+  for j in range(5):
+   y=.177*j-.369
+   wire([(-.431,y,.083),(-.349,y,.083),(-.29,y+.059,.083),(-.213,y+.059,.083)],.012,copper)
+   disc(-.39,-.587+.283*j,.083,.034,.024,brass,.005)
   socket(-1.953,0,.093,.204)
   stamp(-1.906,.58,.101,'M2',.179,white)
  elif k=='home':
@@ -214,6 +229,16 @@ def signature(k):
    pop()
   box(1.131,1.551,-.639,.484,1.615,.517,walnut)
   box(1.131,2.322,-.639,.617,.146,.674,buff)
+  # Mortar courses, staggered vertical joints and lead flashing.
+  for j in range(6):
+   y=1.279+.168*j
+   box(1.131,y,-.639,.493,.017,.524,buff,.003)
+   box(1.131+(-1)**j*.094,y+.079,-.379,.017,.152,.012,buff,.002)
+   box(1.376,y+.079,-.639+(-1)**j*.115,.012,.152,.017,buff,.002)
+  for d in [-1,1]:
+   wire([(1.845*d,.221,-1.549),(1.845*d,.221,1.566)],.068,graphite)
+   wire([(1.845*d,.221,1.312),(1.845*d,-.041,1.312),(1.744*d,-.156,1.312),(1.744*d,-1.651,1.312),(1.744*d,-1.711,1.476)],.051,steel)
+   for y in [-1.424,-.381]:ring(1.744*d,y,1.312,.056,.017,brass).rotation_euler.x=pi/2
   for x in [-1.051,1.051]:
    box(x,-1.291,1.574,.874,.219,.322,walnut)
    for i in range(6):ball(x-.345+i*.139,-1.114+(i%2)*.067,1.616,.122,emerald if i%2==0 else ruby)
@@ -228,6 +253,10 @@ def signature(k):
    box(0,2.007*sign,.161,4.133,.099,.359,nickel)
   annulus(.231,1.911,.189,surface(mat('c9d9ed',.64,.204),'glass'),True)
   for r,c in [(.256,graphite),(.381,silver),(1.88,nickel)]:ring(0,0,.218,r,.023,c)
+  for j in range(12):
+   a=j*pi/6
+   box(.192*cos(a),.192*sin(a),.219,.17,.072,.107,graphite,.013,a)
+  for j in range(4):ring(0,0,.207,1.768+j*.026,.004,nickel)
   pop()
   sub(-.543,-.406,.193,.132,.773)
   box(0,0,0,3.893,3.894,.221,black)
@@ -240,4 +269,6 @@ def signature(k):
   botanical()
   pop()
   print_photo(0,0,.792,3.942,3.937,acrylic('c2d0e9',.058))
-  for x in [-1.91,1.91]:box(x,0,.422,.068,3.912,.764,clear)
+  for x in [-1.91,1.91]:
+   box(x,0,.422,.068,3.912,.764,clear)
+   for y in [-1.284,1.284]:box(.964*x,y,.777,.176,.388,.072,clear,.026)

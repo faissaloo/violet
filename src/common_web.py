@@ -5,6 +5,7 @@ def folio(x,y,z,sc,c,a=0):
  for i in range(4):box(.11,-.017,.16+.075*i,3.123,3.935,.067,cream if i%2 else buff)
  sheet(.122,0,.49,3.113,3.92)
  box(-1.47,0,.396,.441,4.174,.379,c,.102)
+ for j in range(15):box(-1.361,-1.454+j*.208,.587,.023,.115,.014,buff,.004)
  for y in (-1.667,1.667):box(-1.471,y,.598,.433,.081,.067,brass)
  pop()
 
@@ -15,6 +16,10 @@ def porthole(x,y,z,r,c):
  for j in range(10):
   a=j*pi/5; pin(1.763*cos(a),1.763*sin(a),.492)
  disc(0,0,.312,1.577,.057,navy)
+ ring(0,0,.365,1.499,.033,brass)
+ for i in range(24):
+  a=i*pi/12
+  box(1.421*cos(a),1.421*sin(a),.359,.131 if i%3==0 else .073,.029,.025,nickel,.004,a)
  for i in [-1,0,1]:
   y=i*.684;box(0,y,.387,2*(1.492**2-y*y)**.5,.058,.075,ice)
  for a in [-.82,0,.82]:

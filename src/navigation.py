@@ -7,6 +7,8 @@ def dart(x,y,z,a,scale=1,col=nickel):
  for i in range(3):
   box(.784+.277*i,0,.455,.097,.876,.042,steel,.007,-.204)
  pin(-.898,0,.461)
+ for d in [-1,1]:line(-1.563,0,-.539,d*.96,.453,.043,graphite)
+ for d in [-1,1]:pin(1.693,d*.362,.454,brass)
  pop()
 def star(x,y,z,r,c=brass):
  pts=[(x+r*(.465 if i%2 else 1)*sin(pi*i/5),y+r*(.465 if i%2 else 1)*cos(pi*i/5)) for i in range(10)]
@@ -29,6 +31,8 @@ def cabinet(c=indigo,tab=True):
   box(j*2.021,-.966,.1,.217,.684,.128,nickel)
   box(j*1.794,-1.214,.106,.611,.174,.111,nickel)
   pin(j*2.019,-.788,.186)
+ for d in [-1,1]:
+  for j in range(11):box(d*1.974,-.513+j*.152,.093,.026,.088,.019,buff,.003)
  for y in [1.204,-1.201]:box(0,y,.102,3.871,.026,.034,lilac)
  pop()
 def bin_mesh(full):

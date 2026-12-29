@@ -10,7 +10,10 @@ def secondary(k):
    for j in [-1,1]:pin(i*1.576,j*1.796,.653)
   for j in range(8):
    box(.214+j*.17,.919,.666,.083,1.138,.094,nickel)
-  for j in range(4):socket(-1.281+.336*j,1.441,.667,.138)
+  for j in range(4):
+   socket(-1.281+.336*j,1.441,.667,.138)
+   stamp(-1.281+.336*j,1.071,.641,str(j+1),.166,cream)
+   box(-1.281+.336*j,.764,.647,.127,.068,.052,mint if j<2 else steel,.008)
   if k=='insidecase':
    box(-.164,-.739,.698,2.641,1.376,.137,steel)
    stamp(-.162,-.429,.782,'SYSTEM',.536,white)

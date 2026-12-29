@@ -23,6 +23,9 @@ def display(x,y,z,sc,mode='day',angle=0):
   for j,c in enumerate([white,honey,cyan,mint,lilac,ruby,blue]):box(-1.678+j*.56,.522,.274,.553,2.077,.038,c)
   for j,c in enumerate([black,steel,nickel,white]):box(-1.462+j*.976,-.763,.266,.969,.384,.046,c)
  disc(1.827,-1.194,.212,.06,.053,mint)
+ for j in range(5):box(.927+.15*j,-1.194,.219,.086,.041,.051,nickel,.006)
+ for j in range(9):box(-.652+j*.163,1.75,-.027,.085,.016,.193,black,.005)
+ box(0,-1.909,-.23,.612,.106,.463,graphite)
  pop()
 
 def sash(x,y,z,sc,col,a=0,kind=''):
@@ -31,6 +34,11 @@ def sash(x,y,z,sc,col,a=0,kind=''):
  box(0,-.241,.131,3.463,2.201,.071,cream)
  box(0,1.088,.144,3.513,.511,.146,col)
  for i in range(3):box(.761+i*.38,1.09,.239,.278,.285,.078,red if i==2 else nickel)
+ line(.686,1.029,.836,1.029,.282,.026,ink)
+ for j in [-1,1]:
+  line(1.141+j*.069,1.02,1.141+j*.069,1.158,.282,.022,ink)
+  line(1.072,1.09+j*.069,1.21,1.09+j*.069,.282,.022,ink)
+  line(1.455,1.09+j*.066,1.587,1.09-j*.066,.282,.027,cream)
  if kind=='photo':print_photo(0,-.241,.178,3.436,2.164,photograph('Clouds_by_Tibor_Mokanszki.jpg'))
  elif kind=='list':
   for j,c in enumerate([ruby,honey,azure,emerald]):
@@ -87,6 +95,8 @@ def fader(x,y,z,p,c,h=2.8):
  for j in range(11):box(x-.229,y+h*(j/10-.5),z,.239 if j%5==0 else .138,.052,.043,cream)
  box(x,y+p,z+.088,.719,.492,.236,c,.071)
  box(x,y+p,z+.214,.616,.059,.04,ink)
+ for d in [-1,1]:
+  for i in range(2):box(x,y+p+d*(.09+.059*i),z+.21,.482,.022,.032,steel,.004)
 
 @register('calibration nightlight brightness desktops switcher windowrules winbuttons wintasks winscript winoptions windecor winfx xbridge composition quicksetup workspace splash cursor appstyle wallpaper screensaver multitask workspacegrid')
 def display_settings(k):

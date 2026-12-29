@@ -48,6 +48,7 @@ def connecting(k):
  for i in range(count):
   a=pi/2-i*pi*2/count
   box(1.922*cos(a),1.922*sin(a),0,.753,.437,.431,[mint,ice,azure,steel][min((j-i-1)%count,3)],.089,a)
+  box(2.131*cos(a),2.131*sin(a),.222,.051,.255,.032,nickel,.007,a)
  if phase==4:latch(0,0,.222,1.055)
  else:
   for i in range(3):

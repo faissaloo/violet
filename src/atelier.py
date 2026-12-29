@@ -38,6 +38,7 @@ def pop():
 def stamp(x,y,z,msg,h,col=ink):
  return text(x,y,z,msg,h,col,'SansMono-Bold')
 def pin(x,y,z,c=steel):
+ disc(x,y,z-.012,.118,.022,graphite,.006)
  disc(x,y,z,.096,.037,c)
  box(x,y,z+.02,.129,.026,.015,ink,.005,.78)
 def hinge(x,y,z,r,h,c):
@@ -47,12 +48,32 @@ def sight(x,y,z,r):
  disc(x,y,z,r,.129,black)
  for i,c in enumerate([silver,graphite,brass]):
   ring(x,y,z+.091,r*(.963-.092*i),.028,c)
- ball(x,y,z+.099,r*.726,mat('123152',.21,.134)).scale.z=.221
+ # Overlapping iris blades and a recessed optical stop under coated glass.
+ for j in range(9):
+  a=j*2*pi/9
+  def point(rad,da):return (x+r*rad*cos(a+da),y+r*rad*sin(a+da))
+  plate([point(.725,0),point(.725,.691),point(.396,1.067),point(.396,.379)],z+.118,.026,navy if j%2 else graphite,.004)
+ disc(x,y,z+.116,r*.396,.027,glass,.005)
+ ring(x,y,z+.137,r*.386,.012,steel)
+ coating=antireflective('4c73ad')
+ p=coating.node_tree.nodes['Principled BSDF'].inputs
+ p['Specular IOR Level'].default_value=.66
+ p['Roughness'].default_value=.125
+ tree=coating.node_tree
+ mix=tree.nodes.new('ShaderNodeMixShader')
+ mix.inputs[0].default_value=.28
+ tree.links.new(tree.nodes.new('ShaderNodeBsdfTransparent').outputs[0],mix.inputs[1])
+ tree.links.new(tree.nodes['Principled BSDF'].outputs[0],mix.inputs[2])
+ tree.links.new(mix.outputs[0],tree.nodes['Material Output'].inputs['Surface'])
+ ball(x,y,z+.147,r*.724,coating).scale.z=.168
 def pencil(x,y,z,a,c=gold,L=3.98):
  sub(x,y,z,a)
  for low,high,ra,rb,material in [(-.50,-.453,.144,.144,ruby),(-.453,-.383,.15,.15,silver),(-.383,.36,.138,.138,c),(.36,.475,.138,.033,buff),(.475,.5,.033,.002,black)]:
   b.ops.mesh.primitive_cone_add(vertices=6,radius1=ra,radius2=rb,depth=(high-low)*L,location=(0,(low+high)*L/2,0))
   finish(material,.005).rotation_euler.x=-pi/2
+ for y in [-.442,-.429,-.399]:
+  ring(0,y*L,0,.139,.013,graphite).rotation_euler.x=pi/2
+ box(0,-.213*L,.125,.057,.418,.014,brass,.004)
  pop()
 def clip(x,y,z,w):
  box(x,y,z,w,.427,.134,silver,.069)
@@ -70,6 +91,7 @@ def graph(x,y,z,w,h,c,steps=28,phase=0):
   if last:line(*last,*pt,z,.059,c)
   last=pt
 def pad(x,y,z,w,h,c,caption=''):
+ box(x,y,z-.054,w+.021,h+.019,.104,black,.033)
  box(x,y,z,w,h,.159,c,.047)
  if caption:stamp(x,y,z+.084,caption,min(h*.88,w*1.7/len(caption)),white if c!=cream else ink)
 def arc(x,y,z,r,a,d,w,c):

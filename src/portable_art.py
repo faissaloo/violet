@@ -17,6 +17,11 @@ def processor_board(x,y,z,sc,a,substrate):
  box(0,0,.262,2.142,2.081,.304,black)
  box(0,0,.448,1.789,1.765,.174,graphite)
  disc(-.743,.721,.54,.08,.031,nickel)
+ for d in [-1,1]:
+  for j in range(5):
+   u=d*(1.016+j*.111)
+   wire([(u,d*1.132,.116),(u,d*1.263,.116),(u-.168*d,d*1.431,.116)],.011,brass)
+   disc(u-.168*d,d*1.431,.123,.029,.019,copper,.003)
  pop()
 
 @register('dosstation siliconlens privatesafe jvmpanel jvmdiagnostic usbdebug cloudterminal tensorstack runningpatch browsertest codefob')

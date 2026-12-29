@@ -23,6 +23,9 @@ def binder(x,y,z,r,c):
  box(0,0,0,3.167,4.337,.454,c,.124)
  for j in range(7):ring(-1.553,1.713-j*.556,.111,.302,.073,nickel).rotation_euler.x=1.32
  box(.188,.548,.241,2.216,1.629,.051,cream)
+ for d in [-1,1]:
+  pin(.188+d*.939,1.203,.28,brass)
+  box(1.393*d,-1.981,.239,.363,.231,.056,brass)
  for i in range(4):box(.188,.98-i*.271,.277,1.797,.059,.024,steel)
  pop()
 

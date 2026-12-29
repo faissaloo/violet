@@ -2,9 +2,12 @@ def socket(x,y,z,r=.231,c=nickel):
  disc(x,y,z,r,.134,c)
  disc(x,y,z+.077,r*.689,.048,black)
  ring(x,y,z+.12,r*.577,.024,brass)
+ ring(x,y,z+.109,r*.402,.013,steel)
+ disc(x,y,z+.106,r*.166,.029,copper,.009)
 def handle(x,y,z,w):
  for q in [-1,1]:box(x+q*w/2,y,z,.163,.166,.288,steel)
  hinge(x,y,z+.138,.095,w+.061,silver)
+ for q in [-1,1]:hinge(x+q*(w*.5-.114),y,z+.138,.113,.065,graphite)
 def connector(x,y,z):
  box(x,y,z,1.523,1.328,.54,nickel,.069)
  for q in [-1,1]:box(x+.336*q,y+.168,z+.279,.251,.213,.031,black)
@@ -13,6 +16,8 @@ def spanner(x,y,z,a,L=1,c=nickel):
  sub(x,y,z,a,L)
  plate([(-.203,-1.38),(.203,-1.38),(.213,.991),(.618,1.271),(.65,1.773),(.353,2.083),(.342,1.452),(-.343,1.452),(-.364,2.092),(-.659,1.783),(-.632,1.248),(-.204,.953)],0,.312,c,.052)
  box(0,-.163,.16,.182,1.879,.034,steel)
+ for j in range(6):box(0,-.83+j*.106,.182,.156,.034,.018,graphite,.006)
+ stamp(0,.567,.183,'12',.133,cream)
  ring(0,-1.632,0,.345,.17,c)
  pop()
 def key(x,y,z,size,a,c):

@@ -4,6 +4,7 @@ def driver(x,y,z,r,c):
  for j,(rad,matl) in enumerate([(1,nickel),(.919,black),(.792,c),(.512,graphite)]):
   disc(0,0,j*.06,rad,.163,matl)
  ring(0,0,.233,.789,.068,graphite)
+ for j in range(3):ring(0,0,.218,.547+j*.063,.016,steel)
  ball(0,0,.261,.413,graphite).scale.z=.535
  for i in range(4):
   a=pi*(.25+i*.5)
@@ -17,6 +18,8 @@ def cabinet_speaker(x,y,z,size,angle=0):
  driver(0,-.643,.72,.99,aluminium)
  driver(0,1.015,.719,.594,honey)
  disc(.863,-1.593,.744,.068,.055,green)
+ box(0,-1.784,.69,1.106,.13,.051,black,.031)
+ box(0,-1.804,.717,.981,.023,.014,steel,.004)
  for d in [-1,1]:
   box(.814*d,-2.011,0,.347,.128,.787,black)
   for q in [-1,1]:pin(.957*d,1.767*q,.699)

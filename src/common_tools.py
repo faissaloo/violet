@@ -10,6 +10,8 @@ def rackbox(x,y,z,r,c):
   box(0,yy,.916,3.201,.648,.191,graphite)
   for i in range(7):box(-1.35+.241*i,yy,1.022,.106,.411,.062,black)
   disc(1.303,yy,1.042,.108,.097,mint if j!=1 else orange)
+  box(.641,yy,1.034,.819,.322,.061,aluminium)
+  stamp(.641,yy,1.069,f'0{j+1}',.231,ink)
  pop()
 def container_box(x,y,z,r,c):
  sub(x,y,z,0,r)
@@ -19,6 +21,10 @@ def container_box(x,y,z,r,c):
   for q in [-1,1]:pin(1.937*d,.811*q,.978)
   box(0,d*.888,.872,3.839,.118,.188,c)
  for i in range(11):box(-1.573+i*.314,0,.907,.172,1.584,.194,c)
+ for d in [-1,1]:
+  box(.294*d,0,1.024,.057,1.624,.067,nickel)
+  hinge(.438*d,-.211,1.074,.061,.327,graphite)
+  for q in [-1,1]:box(.294*d,q*.711,1.047,.187,.141,.094,steel)
  pop()
 
 @register('keycabinet vaultwall masterkey tunnelpath sealdrive piecebank parcelcross virtualframe cargoqueue splitdisk rewindunit linkdesk packetlens')

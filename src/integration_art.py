@@ -6,6 +6,8 @@ def errortape(x,y,z,sc):
   yy=1.621-j*.322
   stamp(0,yy,.121,('%05d   %04X'%(j+12,j*134)) if j!=5 else 'FAULT  016',.336,ruby if j==5 else ink)
   for i in [-1,1]:disc(1.507*i,yy,.114,.081,.024,graphite)
+ for d in [-1,1]:
+  for j in range(12):box(d*1.284,1.546-j*.294,.113,.016,.203,.015,steel,.003)
  hinge(0,1.906,.026,.416,3.563,buff)
  pop()
 def passkey(x,y,z,sc):
@@ -15,6 +17,8 @@ def passkey(x,y,z,sc):
  stamp(0,.561,.601,'492 081',.404,mint)
  knob(0,-.731,.441,.691,navy)
  ring(0,1.769,0,.611,.111,brass)
+ for d in [-1,1]:pin(d*.863,-1.678,.351)
+ for j in range(6):box(-.406+.163*j,-1.668,.347,.119,.068,.037,mint if j<4 else steel,.009)
  pop()
 
 @register('livesession winmanual winlegacy fontbook wintrust vbscript presentationhost crashreceipt faultmeter printerfirmware blueparcel breezetuner keyviewer welcomepack translator imeditor apptecla opensctoken fontlens editrules xnest compositor walletsentry typepicker typeinput wayinput stuffbox gdialog oauthkey discoverping activitymeter lxdrivers lxpackages qtpackages otherportal colorset networkindicator netattach')

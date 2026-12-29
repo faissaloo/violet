@@ -58,7 +58,12 @@ def game_terminal(k):
    a=j*pi/2
    disc(1.187+.493*cos(a),.493*sin(a),.701,.253,.299,c)
    stamp(1.187+.493*cos(a),.493*sin(a),.858,'AXYB'[j],.279,cream)
-  for i in [-1,1]:box(.191*i,-.436,.613,.298,.157,.158,ink,.054,.42)
+  for i in [-1,1]:
+   box(.191*i,-.436,.613,.298,.157,.158,ink,.054,.42)
+   stamp(.241*i,-.689,.609,'SEL' if i<0 else 'RUN',.128,ink)
+  for j in range(4):
+   a=j*pi/2
+   plate([(-1.197+r*cos(a+t),r*sin(a+t)) for r,t in [(.603,0),(.428,.181),(.428,-.181)]],.876,.017,steel,.003)
  elif k=='stageblocks':
   root.rotation_euler=(.437,-.516,.047)
   for j,(x,y,z) in enumerate([(-1.282,-.858,.682),(.034,-.211,-.128),(1.394,.554,-.927)]):

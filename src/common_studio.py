@@ -2,9 +2,12 @@
 def sourcepanel(x,y,z,r,c,a=0):
  sub(x,y,z,a,r)
  signal_frame(0,0,0,4.061,3.442,c)
+ box(-1.414,0,.446,.019,2.74,.019,steel,.003)
+ box(1.692,0,.446,.041,2.763,.026,graphite,.006)
+ box(1.692,.791,.465,.041,.675,.026,nickel,.006)
  for i in range(7):
   y=1.172-i*.388
-  box(-1.538,y,.462,.167,.109,.041,steel)
+  stamp(-1.564,y,.459,str(i+1),.213,nickel)
   for j in range(2):
    w=[.691,1.234,.504,.897][(i+j)%4]
    box(-1.286+.348*(i%3)+.917*j+w*.5,y,.478,w,.156,.064,([mint,orange,lilac][i%3] if not j else aluminium))

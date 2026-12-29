@@ -5,6 +5,8 @@ def bind_calendar(x,y,z,size,day='29'):
  for i in range(4):box(0,-.152+.052*i,.269+.057*i,3.769,3.434,.067,cream)
  box(0,1.274,.458,3.769,.921,.133,ruby)
  stamp(0,1.239,.542,'DEC',.766,white)
+ for j in range(6):ring(-1.469+j*.591,1.511,.539,.115,.029,nickel)
+ for j in range(15):box(-1.526+j*.218,.702,.483,.129,.025,.021,steel,.003)
  text(0,-.48,.499,day,2.914,ink)
  for i in range(6):ring(-1.469+i*.591,1.817,.331,.363,.082,steel).rotation_euler.y=pi/2
  pop()
@@ -15,6 +17,10 @@ def powerbank(x,y,z,a=0,size=1):
  box(0,0,.438,2.464,3.891,.236,aluminium,.142)
  box(0,1.548,.559,1.791,.373,.051,black)
  for j in range(5):box(-.663+j*.331,1.566,.598,.183,.239,.069,mint)
+ for d in [-1,1]:
+  pin(d*1.012,-1.726,.573)
+  box(d*.571,2.042,0,.654,.042,.283,black)
+  box(d*.571,2.069,0,.514,.031,.062,steel)
  boltmark(0,-.327,.65,1.054)
  pop()
 
@@ -45,6 +51,9 @@ def bundle(x,y,z,sc,c):
  for i in [-1,1]:
   box(1.262*i,0,.962,.233,3.043,.071,buff)
   box(1.263*i,1.534,0,.234,.067,1.914,buff)
+  box(1.262*i,-.579,1.006,.283,.261,.046,steel,.011)
+  for j in [-1,1]:box(1.262*i,-.579+.064*j,1.031,.249,.031,.019,nickel,.003)
+ for x,w in [(-1.632,.521),(0,2.285),(1.632,.521)]:box(x,1.529,0,w,.015,.027,walnut,.003)
  box(0,0,.962,1.737,1.023,.038,cream)
  for j in range(13):box(-.644+.104*j,0,1,.057 if j%2 else .086,.691,.063,ink)
  pop()

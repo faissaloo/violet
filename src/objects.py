@@ -50,6 +50,10 @@ def telegram():
   for j in range(10):
    t=.089+j*.083
    band(.014,t,.043,.054,stock_blue if j%2==0 else cobalt)
+  # Perforated fold guide tapering towards the nose.
+  for i in range(15):
+   t=.11+.054*i
+   band(.68*(1-t),t,.012,.031,cobalt)
   wire([a,tip],.014,azure)
  wire([spine,tip],.015,silver)
  wire([ridge,tip],.013,cream)
@@ -68,6 +72,13 @@ def firefox():
  ring(0,.12,0,1.77,.063,brass).rotation_euler=(0,.814,-.255)
  for sign in [-1,1]:
   disc(.465*sign,.12+1.747*sign,0,.127,.267,brass).rotation_euler=(pi/2,0,-.255)
+  for depth in (1.652,1.79):
+   ring(depth*sin(.255)*sign,.12+depth*cos(.255)*sign,0,.137,.028,nickel).rotation_euler=(pi/2,0,-.255)
+ # Brass graduation dots follow the tilted equator on the globe.
+ for i in range(24):
+  a=i*pi/12
+  x=1.621*cos(a)
+  ball(x*cos(.255),.12-x*sin(.255),1.621*sin(a),.041 if i%3 else .063,brass)
  # Swept ribbons with a narrow spine, thick cast edge, and paler inner ridges.
  def flame(ctrl,col):
   pts=[]
@@ -119,6 +130,10 @@ def thunderbird():
   box(-1.873+i*.234,.962,.241,.139,.149,.028,ruby if i%2 else blue,.004,-.344)
   box(-1.873+i*.234,-1.447,.247,.137,.133,.024,ruby if i%2 else cream,.004,-.344)
  disc(.026,-.554,.694,.679,.147,navy)
+ ring(.026,-.554,.774,.556,.016,brass)
+ for j in range(16):
+  a=j*pi/8
+  disc(.026+.591*cos(a),-.554+.591*sin(a),.78,.019,.016,cream,.003)
  ring(.026,-.554,.771,.642,.054,silver)
  slab([(.103,-.061),(-.337,-.621),(-.039,-.621),(-.177,-1.054),(.339,-.456),(.072,-.456)],.089,honey).location.z=.824
 

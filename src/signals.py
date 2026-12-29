@@ -13,6 +13,9 @@ def latch(x,y,z,size=1,opened=False):
  for u in [-.487,.487]:box(dx+u,.211,0,.299,.447,.291,silver,.095)
  box(0,-.395,.045,1.61,1.174,.537,brass,.137)
  box(0,-.39,.307,1.484,.985,.079,honey,.064)
+ for x in [-.539,.539]:
+  pin(x,-.394,.349)
+  box(x,.161,0,.388,.102,.382,graphite)
  disc(0,-.27,.379,.188,.083,ink)
  plate([(-.067,-.289),(.067,-.289),(.15,-.739),(-.15,-.739)],.381,.073,ink)
  pop()
@@ -35,6 +38,9 @@ def battery_cell(k):
  for y in [-2.061,1.846]:
   box(0,y,.101,2.79,.373,1.267,aluminium,.094)
   for x in [-1.085,1.085]:pin(x,y,.746)
+ for x in [-.416,0,.416]:box(x,2.124,.399,.239,.179,.027,brass,.012)
+ stamp(0,1.844,.747,'+',.39,ink)
+ stamp(0,-2.061,.747,'−',.39,ink)
  for j in range(10):
   y=-1.671+.346*j
   c=(ruby if amount<=10 else honey if amount<=30 else mint) if j<amount//10 else graphite
@@ -62,6 +68,7 @@ def waves(k):
    plate(pts,0,.343,aluminium if j<n else black)
    pts=[(R*sin(t*a/26),-1.63+R*cos(t*a/26)) for R,seq in [(r+.181,range(-25,26)),(r-.181,range(25,-26,-1))] for t in seq]
    plate(pts,.195,.115,mint if j<n else dark)
+   arc(0,-1.63,.254,r+.129,pi/2-a*.91,pi/2+a*.91,.014,ice if j<n else steel)
  else:
   for j in range(5):
    x=-1.795+.903*j
