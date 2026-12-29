@@ -7,9 +7,9 @@ rand=random.uniform
 draft='--draft' in sys.argv
 s.render.resolution_x,s.render.resolution_y=1920,1200
 s.render.resolution_percentage=35 if draft else 100
-s.cycles.samples=4 if draft else 32
-s.cycles.adaptive_min_samples=3 if draft else 8
-s.cycles.adaptive_threshold=.055
+s.cycles.samples=4 if draft else 48
+s.cycles.adaptive_min_samples=3 if draft else 12
+s.cycles.adaptive_threshold=.045
 s.render.film_transparent=False
 s.render.image_settings.color_mode='RGB'
 for ob in list(s.objects):
@@ -201,53 +201,150 @@ rim.data.color=(1,.82,.74)
 mountains(2,122,135,[(-102,36,.67),(-65,30,.75),(-26,33,.84),(-12,26,1),(10,45,1.34),(26,33,1.12),(49,24,.8),(78,39,.81),(110,29,.6)],'666f88',.34)
 mountains(1,79,88,[(-68,25,.48),(-43,22,.6),(-22,9,.76),(28,12,.57),(39,23,.62),(61,20,.64)],'41496a',.29)
 mountains(0,47,56,[(-35,15,.48),(-24,10,.57),(26,8,.55),(41,18,.63)],'273951',.24)
-# Flowering cherries. Linked sprays keep the individual petals affordable.
-bark=finish('553440','oak',0,.77,4,.9)
-petals=[finish(c,'velvet',0,.58,14,.35,.27) for c in ['ffcadc','fff1ed','ec8bab','ffb3cc','ffdce6']]
-def spray():
+# Alternate pale and carmine sprays, each built around a branching spur.
+# A small transmitted component lets the sun illuminate the back of each blade.
+def foliage(rgb,transmission):
+ m=finish(rgb,'velvet',0,.58,16,.42)
+ tree=m.node_tree
+ p=tree.nodes.get('Principled BSDF')
+ back=tree.nodes.new('ShaderNodeBsdfTranslucent')
+ mix=tree.nodes.new('ShaderNodeMixShader')
+ mix.inputs[0].default_value=transmission
+ tree.links.new(p.inputs['Base Color'].links[0].from_socket,back.inputs[0])
+ tree.links.new(p.outputs[0],mix.inputs[1])
+ tree.links.new(back.outputs[0],mix.inputs[2])
+ tree.links.new(mix.outputs[0],tree.nodes.get('Material Output').inputs[0])
+ return m
+
+bark=finish('784748','oak',0,.68,5,.96,vein=True)
+# Broken, horizontal lenticels over the long grain of the cherry wood.
+def lenticels(m):
+ tree=m.node_tree
+ new,link=tree.nodes.new,tree.links.new
+ p=tree.nodes.get('Principled BSDF').inputs
+ scale=new('ShaderNodeVectorMath')
+ scale.operation='MULTIPLY'
+ scale.inputs[1].default_value=(8,8,53)
+ link(new('ShaderNodeTexCoord').outputs['Object'],scale.inputs[0])
+ spots=new('ShaderNodeTexNoise')
+ spots.inputs['Scale'].default_value=1
+ spots.inputs['Detail'].default_value=2
+ link(scale.outputs[0],spots.inputs[0])
+ mask=new('ShaderNodeMapRange')
+ mask.inputs[1].default_value=.604
+ mask.inputs[2].default_value=.71
+ link(spots.outputs[0],mask.inputs[0])
+ color=new('ShaderNodeMixRGB')
+ color.inputs[2].default_value=(.54,.29,.19,1)
+ link(mask.outputs[0],color.inputs[0])
+ link(p['Base Color'].links[0].from_socket,color.inputs[1])
+ link(color.outputs[0],p['Base Color'])
+ relief=new('ShaderNodeBump')
+ relief.inputs['Distance'].default_value=.013
+ link(mask.outputs[0],relief.inputs['Height'])
+ link(p['Normal'].links[0].from_socket,relief.inputs['Normal'])
+ link(relief.outputs[0],p['Normal'])
+lenticels(bark)
+petals=[foliage(c,.27) for c in ['c12f61','e6447e','fc6999','ff98bc','ffc0d1','ffe3dc']]
+leaves=[foliage(c,.19) for c in ['315348','617f43','9eac52','a35344','586b37']]
+pollen=finish('ffbf55','paper',0,.6,24,.32)
+soil=finish('382429','stone',0,.9,28,.94)
+up=Vector((0,0,1))
+def spray(tone):
  mesh=b.data.meshes.new('Cherry blossom spray')
- vertices=[];polys=[];colors=[]
- for m in petals:mesh.materials.append(m)
- for j in range(125):
-  a=rand(0,tau);r=rand(0,.46)**.6
-  pos=Vector((cos(a)*r,sin(a)*r,rand(-.29,.29)*(1-r*.76)))
-  normal=Vector((rand(-1,1),rand(-1,1),rand(-.8,1))).normalized()
+ verts=[];polys=[];colors=[]
+ palette=petals+leaves+[bark,pollen]
+ for m in palette:mesh.materials.append(m)
+ def add(points,faces,m,heart=None):
+  start=len(verts)
+  verts.extend(points)
+  for index,f in enumerate(faces):
+   polys.append(tuple(start+i for i in f))
+   colors.append(palette.index(heart if index==0 and heart is not None else m))
+ def stem(a,b,r):
+  axis=(b-a).normalized()
+  side=axis.orthogonal().normalized()
+  across=axis.cross(side)
+  ring=[side*cos(i*tau/4)+across*sin(i*tau/4) for i in range(4)]
+  add([a+v*r for v in ring]+[b+v*r*.52 for v in ring],
+      [((i-1)%4,i,i+4,(i-1)%4+4) for i in range(4)],bark)
+ def leaf(pos,direction):
+  # Raised midrib, folded halves, curved tip and asymmetric shoulders.
+  blade=direction.normalized()*rand(.145,.259)
+  width=blade.cross(up)*rand(.21,.30)
+  lift=up*blade.length
+  add([pos+blade*u+width*v+lift*h for u,v,h in
+       [(0,0,0),(.36,-1,.07),(.71,-.72,.02),(1,0,-.17),
+        (.73,.65,0),(.38,1,.055),(.4,0,.19),(.72,0,.12)]],
+      [(0,1,6),(1,2,7,6),(2,3,7),(7,3,4),(6,7,4,5),(0,6,5)],random.choice(leaves))
+ def flower(pos,normal,tint):
   axis=normal.orthogonal().normalized()
   across=normal.cross(axis)
-  c=random.randrange(5)
-  size=rand(.046,.115)
+  size=rand(.048,.095)
+  heart=petals[max(0,tint-2)]
+  cup=rand(.18,.58)
   for k in range(5):
-   t=k*tau/5
+   t=k*tau/5+rand(-.07,.07)
    out=axis*cos(t)+across*sin(t)
    lateral=normal.cross(out)
-   start=len(vertices)
-   for u,v,z in [(0,0,0),(.64,-.41,.12),(1,-.24,.36),(.89,0,.32),(1,.24,.36),(.64,.41,.12)]:
-    vertices.append(tuple(pos+size*(out*u+lateral*v+normal*z)))
-   polys.append(tuple(range(start,start+6)));colors.append(c)
- mesh.from_pydata(vertices,[],polys)
+   # Two curved lobes and a small cleft on each petal.
+   add([pos+size*(out*u+lateral*v+normal*z) for u,v,z in
+        [(0,0,0),(.36,-.22,.11),(.36,.22,.11),(.69,-.42,cup*.74),
+         (.94,-.32,cup),(1,-.12,cup),(.88,0,cup*.74),(1,.13,cup),
+         (.95,.31,cup),(.69,.42,cup*.78),(.63,0,cup*.36)]],
+       [(0,1,2),(1,3,10,2),(3,4,5,6,10),(6,7,8,9,10),(10,9,2)],petals[tint],heart)
+  add([pos+size*(normal*.09+(axis*cos(t*tau/6)+across*sin(t*tau/6))*.16)
+       for t in range(6)]+[pos+size*normal*.24],
+      [(i,(i+1)%6,6) for i in range(6)],pollen)
+ for j in range(9):
+  a=j*2.4+rand(-.4,.4)
+  out=Vector((cos(a),sin(a),0))
+  side=out.cross(up)
+  tip=out*rand(.29,.62)+up*rand(-.32,.36)
+  elbow=tip*.5+up*.075+side*rand(-.12,.12)
+  stem(Vector(),elbow,.012)
+  stem(elbow,tip,.008)
+  for i in range(4):
+   origin=elbow.lerp(tip,i/3)
+   ray=out*.48+side*(-1)**i+up*rand(-.8,.92)
+   leaf(origin,ray)
+   bud=origin+ray*rand(.028,.104)
+   stem(origin,bud,.004)
+   for _ in range(random.randint(1,3)):
+    normal=Vector((rand(-1,1),rand(-1,1),rand(-.88,1))).normalized()
+    stem(bud,bud+normal*.026,.003)
+    flower(bud+normal*.026,normal,min(5,max(1,tone+random.choice([-1,0,0,1]))))
+ mesh.from_pydata(verts,[],polys)
  mesh.polygons.foreach_set('material_index',colors)
  return mesh
-sprays=[spray() for i in range(8)]
+sprays=[spray(tone) for tone in (2,3,4,3,4,5,3,4,2,4)]
 def bloom(pos,size):
  ob=b.data.objects.new('Blossom',random.choice(sprays))
  ob.location=pos;ob.scale=(size,size,size*rand(.7,1.2))
  ob.rotation_euler=(rand(-.6,.6),rand(-.4,.4),rand(0,tau))
  s.collection.objects.link(ob)
 wood=b.data.curves.new('Cherry limbs','CURVE')
-wood.dimensions='3D';wood.bevel_depth=1;wood.bevel_resolution=2
+wood.dimensions='3D';wood.bevel_depth=1;wood.bevel_resolution=4;wood.resolution_u=6
 wood.materials.append(bark)
 s.collection.objects.link(b.data.objects.new('Cherry limbs',wood))
-def limb(a,d,r,R):
+def limb(a,d,r,R,bend=.1):
  sp=wood.splines.new('BEZIER');sp.bezier_points.add(3)
  for i,pt in enumerate(sp.bezier_points):
   t=i/3
-  pt.co=a.lerp(d,t)+Vector([rand(-.1,.1) for _ in range(3)])*(0 if i in (0,3) else 1)
+  pt.co=a.lerp(d,t)+Vector([rand(-bend,bend) for _ in range(3)])*(0 if i in (0,3) else 1)
   pt.handle_left_type=pt.handle_right_type='AUTO'
   pt.radius=r+(R-r)*t
 def cherry(x,y,h):
  base=Vector((x,y,.55))
  fork=base+Vector((rand(-.54,.54),rand(-.31,.31),h*.43))
- limb(base,fork,.24,.152)
+ limb(base,fork,.232,.156)
+ roots=random.Random(x*37+y)
+ for j in range(9):
+  a=j*2.4
+  radial=Vector((cos(a),sin(a),0))
+  elbow=base+radial*.259+up*.095
+  limb(base.lerp(fork,roots.uniform(.17,.32)),elbow,.121,.082,.026)
+  limb(elbow,base+radial*roots.uniform(.53,.86)-up*.027,.082,.016,.023)
  for j in range(7):
   a=j*2.4+rand(-.3,.3)
   direction=Vector((cos(a),sin(a),0))
@@ -255,7 +352,7 @@ def cherry(x,y,h):
   spread=rand(1.3,2.5) if j else .6
   tip=fork+direction*spread+Vector((0,0,rand(.58,2.02) if j else h*.63))
   knee=fork.lerp(tip,.49)+swing*rand(-.45,.45)+Vector((0,0,.34))
-  limb(fork,knee,.123,.08);limb(knee,tip,.082,.038)
+  limb(base.lerp(fork,rand(.83,1)),knee,.117,.068);limb(knee,tip,.071,.031)
   for i in range(5):
    origin=knee.lerp(tip,i/4)
    end=origin+direction*rand(-.16,.88)+swing*rand(-1.09,1.09)+Vector((0,0,rand(.1,1.07)))
@@ -265,12 +362,38 @@ def cherry(x,y,h):
     twig=end+direction*rand(.12,.67)+swing*sign*rand(.13,.61)+Vector((0,0,rand(-.44,.38)))
     limb(origin.lerp(end,.64),twig,.017,.004)
     bloom(twig,rand(.44,.84))
+# Moss cushions and windfall at the foot of each trunk.
+moss=[finish(c,'velvet',0,.87,32,.85) for c in ['485537','6a773a','728846']]
+def understory(x,y):
+ rng=random.Random(x*31+y)
+ for j in range(68):
+  a=rng.uniform(0,tau)
+  r=rng.uniform(.32,.84)
+  px=x+cos(a)*r;py=y+sin(a)*r
+  width=min(.927-r,rng.uniform(.047,.145))
+  height=rng.uniform(.022,.071)
+  color=rng.choice(moss)
+  base=circle(px,py,.597,width,12)
+  for t in (.42,.77,.96,1):
+   top=circle(px,py,.597+height*t,width*sqrt(1-t*t) if t<1 else .001,12)
+   strip(base,top,color)
+   base=top
+  face(base,color)
+ for j in range(92):
+  a=rng.uniform(0,tau)
+  r=rng.uniform(.42,.89)
+  px=x+cos(a)*r;py=y+sin(a)*r
+  w=rng.uniform(.011,.034)
+  t=rng.uniform(0,tau)
+  face([(px+w*(u*cos(t)-v*sin(t)),py+w*(u*sin(t)+v*cos(t)),.602+w*h)
+        for u,v,h in [(-1,0,.1),(.2,-.62,0),(.92,-.37,.18),(.71,0,.12),(.96,.34,.26),(.23,.62,.14)]],rng.choice(petals))
 for side in [-1,1]:
  for i in range(5):
   x=side*[6.55,8.7,6.45,10.5,7.8][i];y=-1.55+i*5.7
   drum(x,y,.08,1,1,.43,stone,48)
   drum(x,y,.51,1.02,1.02,.07,gold,48)
-  drum(x,y,.58,.93,.93,.02,bark,48)
+  drum(x,y,.58,.93,.93,.02,soil,64)
+  understory(x,y)
   cherry(x,y,rand(4.35,5.85) if i else (5.2 if side>0 else 4.6))
 # Scattered petals collect at the water's edge.
 scatter=random.Random(26)
@@ -300,8 +423,8 @@ for (c,r),lines in curves.items():
   sp.points.foreach_set('co',[v for p in line for v in (*p,1)])
  s.collection.objects.link(b.data.objects.new('Filigree',data))
 s.render.filepath=str(Path('build/cherry-terrace-proof.png' if draft else 'build/cherry-terrace.png').resolve())
-assert all(c.get("finish") for c in mats+petals+[c for c,r in curves])
-print("Textured materials",len(set(mats+petals).union(c for c,r in curves)),flush=True)
+assert all(c.get("finish") for c in mats+petals+leaves+[pollen,bark]+[c for c,r in curves])
+print("Textured materials",len(set(mats+petals+leaves+[pollen,bark]).union(c for c,r in curves)),flush=True)
 del V,F,curves
 import gc
 gc.collect()
