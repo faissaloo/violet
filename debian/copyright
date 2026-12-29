@@ -1,0 +1,19 @@
+Violet by faissaloo
+https://github.com/faissaloo/violet
+
+The theme and original artwork have no separate blanket licence declared.
+See docs/artwork.md in the source for references and credits.
+
+The Spectacle, KMail and Desktop artwork adapts Clouds by Tibor Mokánszki
+and Northan lights by Hajime Mizuno from ubuntu-wallpapers-noble. The
+photographs and adaptations are licensed under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Violet Dock, live icon tools and Plasma components
+https://github.com/faissaloo/plank-reloaded/tree/violet-wayland/violet
+See individual source notices and bundled licences. GPL-3.0-or-later
+code is distributed without warranty. On Debian systems see
+/usr/share/common-licenses/GPL-3 and /usr/share/common-licenses/LGPL-3.
+
+World Clock includes HijriDate and prayer calculation notices in its
+plasmoid directory. City data credits accompany the clock package.

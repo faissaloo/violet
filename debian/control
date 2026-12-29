@@ -1,0 +1,111 @@
+Source: violet
+Section: kde
+Priority: optional
+Maintainer: faissaloo <faissaloo@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), cargo, rustc, qtbase5-dev, qtdeclarative5-dev,
+ python3, python3-pil, libgweather-4-common, tzdata, ubuntu-wallpapers-noble,
+ nodejs <!nocheck>, dbus-daemon <!nocheck>, python3-dbus <!nocheck>, python3-gi <!nocheck>,
+ python3-mutagen <!nocheck>, python3-numpy <!nocheck>, ffmpeg <!nocheck>,
+ gir1.2-gstreamer-1.0 <!nocheck>, gstreamer1.0-plugins-base <!nocheck>,
+ gstreamer1.0-plugins-good <!nocheck>
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://github.com/faissaloo/violet
+
+Package: violet
+Architecture: all
+Depends: ${misc:Depends}, violet-colors (= ${source:Version}), violet-plasma-style (= ${source:Version}),
+ violet-window-decoration (= ${source:Version}), violet-wallpapers (= ${source:Version}),
+ violet-icons (= ${source:Version}), violet-live-icons (= ${source:Version}),
+ violet-live-icon-tools (= ${source:Version}), violet-dock (= ${source:Version}),
+ violet-world-clock (= ${source:Version}), violet-audio (= ${source:Version}),
+ violet-stereo (= ${source:Version}), violet-docs (= ${source:Version})
+Description: complete Violet desktop collection for KDE Plasma 5
+ Installs all Violet components. Each user chooses which to enable.
+
+Package: violet-colors
+Architecture: all
+Depends: ${misc:Depends}
+Description: Violet KDE colour scheme
+ Charcoal surfaces and violet highlights for KDE applications.
+
+Package: violet-plasma-style
+Architecture: all
+Depends: ${misc:Depends}
+Description: Violet Plasma desktop style
+ Includes panel graphics, widget frames and status icons.
+
+Package: violet-window-decoration
+Architecture: all
+Depends: ${misc:Depends}
+Description: Violet Aurorae window decoration
+ Provides KWin title bars, frame graphics and window controls.
+
+Package: violet-wallpapers
+Architecture: all
+Depends: ${misc:Depends}
+Description: Violet desktop wallpapers
+ Cherry Terrace and the solid Violet background for Plasma.
+
+Package: violet-icons
+Architecture: all
+Depends: ${misc:Depends}
+Suggests: breeze-icon-theme
+Description: Violet desktop icons
+ Rendered miniatures at ten sizes with freedesktop application aliases.
+
+Package: violet-live-icons
+Architecture: all
+Depends: ${misc:Depends}
+Description: Violet three-dimensional icons
+ Interactive glTF models and textures for applications including Violet Dock.
+
+Package: violet-live-icon-tools
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: Violet live icon command line utility
+ Inspect and install individual live icon models.
+
+Package: violet-dock
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}, libegl1, libgles2, libglib2.0-bin,
+ libwayland-client0, libwayland-egl1, qml-module-qtquick-controls2,
+ qml-module-qtquick-dialogs, qml-module-qtquick-layouts, qml-module-qtquick-window2,
+ qml-module-qtquick2, xdg-user-dirs, fonts-dejavu-core
+Suggests: violet-icons, violet-live-icons, dolphin, fonts-hack, qtwayland5
+Description: Violet Dock and settings editor
+ A Wayland and X11 dock with launchers, running windows and live icons.
+
+Package: violet-world-clock
+Architecture: all
+Depends: ${misc:Depends}, plasma-workspace (>= 4:5.27), plasma-workspace (<< 4:6),
+ qml-module-qtquick2, qml-module-qtquick-controls2, qml-module-qtquick-layouts
+Description: Violet World Clock for Plasma 5
+ Shows local time, selected cities, Hijri dates and prayer times.
+
+Package: violet-audio
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}, plasma-workspace (>= 4:5.27), plasma-workspace (<< 4:6),
+ qml-module-qtquick-window2, qml-module-qtquick2, qml-module-qtquick-controls2, qml-module-qtquick-layouts,
+ python3, python3-dbus, python3-gi, pulseaudio-utils, bluez
+Suggests: pipewire-pulse, wireplumber, libspa-0.2-bluetooth
+Description: Violet Audio for Plasma 5
+ Control volume and switch between speakers and Bluetooth headphones.
+
+Package: violet-stereo
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}, plasma-workspace (>= 4:5.27), plasma-workspace (<< 4:6),
+ qml-module-qtquick2, qml-module-qtquick-controls2, qml-module-qtquick-layouts,
+ qml-module-qtquick-dialogs, qml-module-qtquick-window2, python3, python3-dbus,
+ python3-gi, python3-mutagen, python3-numpy, ffmpeg, gir1.2-gstreamer-1.0,
+ gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-pulseaudio
+Recommends: gstreamer1.0-libav, gstreamer1.0-plugins-bad
+Description: Violet Stereo for Plasma 5
+ A music library widget with a GStreamer player and MPRIS support.
+
+Package: violet-docs
+Architecture: all
+Section: doc
+Depends: ${misc:Depends}
+Description: Violet application design guide
+ Offline HTML and Markdown with visual references for designers.

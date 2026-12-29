@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+service=/usr/lib/violet/audio/audio_service.py
+if [ ! -f "${XDG_CONFIG_HOME:-$HOME/.config}/violet-audio.json" ]; then
+    /usr/bin/python3 "$service" --configure
+fi
+exec /usr/bin/python3 "$service"

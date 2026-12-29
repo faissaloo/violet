@@ -1,0 +1,6 @@
+/violet*/
+/.debhelper/
+/files
+/*.substvars
+/*.debhelper*
+/debhelper-build-stamp

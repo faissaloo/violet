@@ -1,0 +1,36 @@
+#!/usr/bin/make -f
+include /usr/share/dpkg/architecture.mk
+export DEB_RULES_REQUIRES_ROOT = no
+export DEB_HOST_MULTIARCH
+export RUSTFLAGS += --remap-path-prefix=$(CURDIR)=/usr/src/violet --remap-path-prefix=$(HOME)=/usr/src/builder
+VIOLET_OUTPUT ?= ..
+dock = plank-reloaded/violet
+cargo_args = --manifest-path $(dock)/Cargo.toml --locked --workspace
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	cargo build --release $(cargo_args)
+	/usr/bin/python3 debian/stage.py build
+
+override_dh_auto_test:
+	cargo test $(cargo_args)
+	cd $(dock)/plasma && node test-clock.cjs && node test-prayer.cjs && node test-search.cjs
+	cd $(dock)/plasma && /usr/bin/python3 -B test-audio.py && dbus-run-session -- /usr/bin/python3 -B test-stereo.py
+
+override_dh_auto_install:
+	/usr/bin/python3 debian/stage.py install $(shell dh_listpackages)
+
+override_dh_strip:
+	dh_strip --no-automatic-dbgsym
+
+override_dh_compress:
+	dh_compress -X/usr/share/doc/violet-docs/guide/
+
+override_dh_builddeb:
+	dh_builddeb --destdir=$(VIOLET_OUTPUT) -- -Zxz -z1
+
+override_dh_installdocs:
+	dh_installdocs
+	/usr/bin/python3 debian/notices.py $(shell dh_listpackages)
