@@ -2,7 +2,7 @@
 
 A KDE Plasma 5 desktop with charcoal window frames, violet highlights and hand-modelled icons. The icons are rendered in Blender Cycles and double as 3D models on the dock.
 
-![Violet desktop with Audio on the left, World Clock and Stereo in album view on the right, and a 3D dock below Cherry Terrace](docs/screenshots/violet-desktop.png)
+![Violet desktop with Audio on the left, World Clock and Stereo in album view on the right, and a 3D dock below Cherry Terrace](docs/screenshots/violet-desktop-album-view.png)
 
 [Cherry Terrace wallpaper](wallpapers/cherry-terrace.png) · [Icon gallery](docs/reference/objects.png) · [Design language](DESIGN.md)
 
