@@ -1,6 +1,6 @@
 # KDE theme work
 
-Read [DESIGN.md](DESIGN.md) before changing icons, rendering, desktop styling or installation. Use the approved preview and lighting references linked there. See [README.md](README.md) for build and verification steps.
+Read [DESIGN.md](DESIGN.md) before changing icons, rendering, desktop styling or installation. Use the approved preview and lighting references linked there. See [the setup guide](docs/setup.md) for build and verification steps.
 
 Build dedicated physical objects for each application. Exclude creatures and imported app-logo badges.
 

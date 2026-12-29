@@ -2,7 +2,7 @@
 
 [Cherry Terrace](cherry-terrace.png) is the 1920 × 1200 desktop master. Its Blender scene lives in [courtyard.py](../courtyard.py) beside [studio.py](../studio.py). It renders the cherry trees, mountains, water and mosaic from geometry and procedural materials.
 
-Run these commands at the project root after setting up the [local renderer](../README.md#project-workspace).
+Run these commands at the project root after setting up the [local renderer](../docs/setup.md#project-workspace).
 
 ```sh
 mkdir -p build
