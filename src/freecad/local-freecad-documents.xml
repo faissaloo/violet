@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns='http://www.freedesktop.org/standards/shared-mime-info'>
+  <mime-type type="application/x-extension-fcstd">
+    <comment>FreeCAD document files</comment>
+    <glob pattern="*.fcstd" weight="80"/>
+    <glob pattern="*.fcstd~" weight="80"/>
+    <glob pattern="*.fcstd.bak" weight="80"/>
+    <glob pattern="*.fcbak" weight="80"/>
+    <glob pattern="*.fcstd[0-9]" weight="80"/>
+    <glob pattern="*.fcstd[0-9][0-9]" weight="80"/>
+    <glob pattern="*.fcstd[0-9][0-9][0-9]" weight="80"/>
+    <glob pattern="*.fcstd[0-9][0-9][0-9][0-9]" weight="80"/>
+    <glob pattern="*.fcstd[0-9][0-9][0-9][0-9][0-9]" weight="80"/>
+    <glob pattern="*.fcstd[0-9][0-9][0-9][0-9][0-9][0-9]" weight="80"/>
+    <icon name="violet-freecad_freecad"/>
+    <generic-icon name="application-x-extension-fcstd"/>
+  </mime-type>
+</mime-info>
