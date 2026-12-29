@@ -1,13 +1,13 @@
 # Violet wallpapers
 
-[Cherry Terrace](cherry-terrace.png) is the 1920 × 1200 desktop master. Its Blender scene lives in [courtyard.py](../courtyard.py) beside [studio.py](../studio.py). It renders the cherry trees, mountains, water and mosaic from geometry and procedural materials.
+[Cherry Terrace](cherry-terrace.png) is the 1920 × 1200 desktop master. Its Blender scene lives in [courtyard.py](../src/courtyard.py) beside [studio.py](../src/studio.py). It renders the cherry trees, mountains, water and mosaic from geometry and procedural materials.
 
 Run these commands at the project root after setting up the [local renderer](../docs/setup.md#project-workspace).
 
 ```sh
 mkdir -p build
-.venv/bin/python courtyard.py --draft
-.venv/bin/python courtyard.py
+.venv/bin/python src/courtyard.py --draft
+.venv/bin/python src/courtyard.py
 ```
 
 Review `build/cherry-terrace-proof.png` and `build/cherry-terrace.png` before updating the master. Plasma uses a separate copy under the user's Pictures directory. Rendering leaves the desktop unchanged.

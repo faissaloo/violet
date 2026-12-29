@@ -1,10 +1,10 @@
 """Violet second series. Each registered model supplies an independent silhouette."""
 from pathlib import Path
-exec(Path('studio.py').read_text())
+exec(Path(__file__).with_name('studio.py').read_text())
 # Share existing solid geometry tools without instantiating the first series.
-src=Path('miniatures.py').read_text()
+src=Path(__file__).with_name('miniatures.py').read_text()
 exec(src[src.index('blue=mat('):src.index('def brand(')])
-exec(Path('hardware.py').read_text())
+exec(Path(__file__).with_name('hardware.py').read_text())
 outdir='build/masters'
 Path(outdir).mkdir(exist_ok=True,parents=True)
 s.render.threads_mode='FIXED'
@@ -248,7 +248,7 @@ def office(k):
     line(0,-1.317,0,-1.975,.081,.021,ink)
 from series import modules,state_ids
 for module in modules:
- path=Path(module+'.py')
+ path=Path(__file__).with_name(module+'.py')
  if path.exists():exec(path.read_text())
 for name,builder in models.items():
  if len(sys.argv)>1 and name not in sys.argv:continue

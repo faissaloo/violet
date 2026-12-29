@@ -7,8 +7,8 @@ from catalog import aliases,choose
 build=Path('build')
 output=build/'share/icons/Violet'
 def master(model):
-    if model=='globe' and not (build/'masters/globe.png').exists():return Path('controls/network.png')
-    for root in (build/'masters',Path('icons'),Path('controls')):
+    if model=='globe' and not (build/'masters/globe.png').exists():return Path('preview/controls/network.png')
+    for root in (build/'masters',Path('preview/icons'),Path('preview/controls')):
         p=root/(model+'.png')
         if p.is_file() and (model!='network' or root==build/'masters'):return p
     raise FileNotFoundError(model)

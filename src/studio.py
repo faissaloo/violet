@@ -129,7 +129,7 @@ def screw(x,y,z):
 def start(rx=-.22,ry=-.28,rz=0):
  global g,root
  root=g=group(rot=(rx,ry,rz))
-outdir='icons'
+outdir='preview/icons'
 def save(name):
  global g
  if len(sys.argv)==1 or name in sys.argv:
@@ -287,7 +287,7 @@ def texture_scene():
 surface(walnut,'oak')
 
 def printed_page(x,y,z,w,h):
- a=photograph(Path('chapter.png').resolve())
+ a=photograph(Path('preview/chapter.png').resolve())
  p=a.node_tree.nodes.get('Principled BSDF').inputs
  p['Roughness'].default_value=.74
  p['Coat Weight'].default_value=0

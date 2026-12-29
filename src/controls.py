@@ -1,6 +1,6 @@
 from pathlib import Path
 exec(Path(__file__).with_name('studio.py').read_text())
-outdir='controls'
+outdir='preview/controls'
 s.render.resolution_x=s.render.resolution_y=384
 s.cycles.samples=24
 chrome=mat('f4f7ff',.59,.25)

@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><title>Violet • Dolphin preview</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="finish.css">
-<nav><img class="brand" src="icons/start-here.png" alt="Ubuntu"><b>Dolphin</b><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>G</u>o</span><span><u>T</u>ools</span><span><u>S</u>ettings</span><span><u>H</u>elp</span>
+<link rel="stylesheet" href="preview/finish.css">
+<nav><img class="brand" src="preview/icons/start-here.png" alt="Ubuntu"><b>Dolphin</b><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>G</u>o</span><span><u>T</u>ools</span><span><u>S</u>ettings</span><span><u>H</u>elp</span>
 <div class="tray">
 <svg viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z"/><path d="M15 8Q19 12 15 16M18 5Q25 12 18 19" stroke="white" fill="none" stroke-width="2"/></svg>
 <svg viewBox="0 0 24 24"><path d="M0 7Q12 -3 24 7L21 10Q12 3 3 10ZM5 12Q12 6 19 12L16 15Q12 12 8 15ZM10 17Q12 15 14 17L12 20Z"/></svg>
@@ -10,7 +10,7 @@
 <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7" fill="none" stroke="white" stroke-width="2.5"/><path d="M14 16L16 14L23 21L21 23Z"/></svg>
 </div></nav>
 <main>
-<header><img src="icons/dolphin.png">Applications - Dolphin<div class="group"><button aria-label="Minimize"><img src="controls/minimize.png" alt=""></button><button aria-label="Maximize"><img src="controls/maximize.png" alt=""></button><button aria-label="Close" class="close"><img src="controls/close.png" alt=""></button></div></header>
+<header><img src="preview/icons/dolphin.png">Applications - Dolphin<div class="group"><button aria-label="Minimize"><img src="preview/controls/minimize.png" alt=""></button><button aria-label="Maximize"><img src="preview/controls/maximize.png" alt=""></button><button aria-label="Close" class="close"><img src="preview/controls/close.png" alt=""></button></div></header>
 
 <div class="bar"></div>
 <section><aside></aside><div id="grid"></div></section>
@@ -29,10 +29,10 @@ function fit(){
 onresize=fit;fit()
 </script>
 <script>
-function symbol(id){return '<img class="control" draggable="false" alt="" src="controls/'+id+'.png">'}
+function symbol(id){return '<img class="control" draggable="false" alt="" src="preview/controls/'+id+'.png">'}
 function buttons(...ids){return ids.map(id=>'<button class="'+(id==='grid'?'active':'')+'" style="'+(id==='forward'?'opacity:.5':'')+'">'+symbol(id)+'</button>').join('')}
 document.querySelector('.bar').innerHTML=buttons('back','forward','up')+'<div class="sep"></div>'+buttons('home')+'<div class="path">'+symbol('desktop')+' Computer '+symbol('next')+symbol('apps')+' Applications</div>'+buttons('grid','list')+'<div class="search">'+symbol('search')+'<input type="search" aria-label="Search applications" placeholder="Search"></div>'
-const pic=id=>'<img draggable="false" src="icons/'+id+'.png">'
+const pic=id=>'<img draggable="false" src="preview/icons/'+id+'.png">'
 let menu=''
 for(let [id,title] of [['','Places'],['home','Home'],['desktop','Desktop'],['docs','Documents'],['download','Downloads'],['apps','Applications'],['trash','Trash'],['','Remote'],['network','Network'],['','Devices'],['partitionmanager','System']]){
  menu+=id?'<div class="row '+(id==='apps'?'selected':'')+'">'+(id==='partitionmanager'?pic(id):symbol(id))+title+'</div>':'<h4>'+symbol('expand')+title+'</h4>'
@@ -53,7 +53,7 @@ for(let [id,title] of [['dolphin','Dolphin'],['konsole','Konsole'],['kate','Kate
 <script>grid.firstElementChild.click()</script>
 <dialog id="detail" aria-label="Icon detail">
  <img alt="">
- <div><a id="compare" href="lighting.html">Compare lighting</a> · Click image or press Esc to close</div>
+ <div><a id="compare" href="preview/lighting.html">Compare lighting</a> · Click image or press Esc to close</div>
 </dialog>
 <style>
 #detail{padding:22px;border:1px solid #18181d;background:var(--canvas);color:#ddd;box-shadow:var(--raised),0 16px 54px #0009;text-align:center;cursor:zoom-out}
@@ -94,7 +94,7 @@ const detail=document.querySelector('#detail')
 function inspectIcon(img){
  detail.querySelector('img').src=img.src
  const file=new URL(img.src).pathname.split('/').slice(-2).join('/')
- document.getElementById('compare').href='lighting.html#'+file
+ document.getElementById('compare').href='preview/lighting.html#'+file
  detail.showModal()
 }
 for(const img of document.querySelectorAll('main img,#panel img')){

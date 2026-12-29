@@ -19,7 +19,7 @@ if not args.install:
     gallery(load(build/'plan.json'))
     if (installed/live).exists():
         bpy='.venv/bin/python'
-        subprocess.run([bpy,'export_live.py',*sorted(models)],check=True)
+        subprocess.run([bpy,Path(__file__).with_name('export_live.py'),*sorted(models)],check=True)
 else:
     changes=[]
     folder=Path((state/'latest').read_text())/('artwork-'+time.strftime('%Y%m%d-%H%M%S'))

@@ -1,6 +1,6 @@
-exec(Path('cottage.py').read_text())
-exec(Path('flowers.py').read_text())
-exec(Path('jewel.py').read_text())
+exec(Path(__file__).with_name('cottage.py').read_text())
+exec(Path(__file__).with_name('flowers.py').read_text())
+exec(Path(__file__).with_name('jewel.py').read_text())
 @register('dolphin kate kmail kmix konsole spectacle kcalc kclock partitionmanager home elisa')
 def signature(k):
  global g

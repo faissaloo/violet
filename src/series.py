@@ -12,7 +12,7 @@ states={
 }
 modules=['instruments','hardware2','navigation','signature','actions','signals','settings_art','workshop','services','desktop_art','utility_art','finishing','utilities','applications_art','classic_tools','integration_art','program_art','compatibility','installed_art','portable_art','common_web','common_studio','common_social','common_tools','common_games']
 def model_names(module):
-    path=Path(module+'.py')
+    path=Path(__file__).with_name(module+'.py')
     if not path.exists():return []
     names=[]
     for items in re.findall(r"@register\('([^']+)'",path.read_text()):names.extend(items.split())

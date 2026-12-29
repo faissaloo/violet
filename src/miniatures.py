@@ -1,6 +1,6 @@
 """Violet application models. Run from the project root with bpy."""
 from pathlib import Path
-exec(Path('studio.py').read_text())
+exec(Path(__file__).with_name('studio.py').read_text())
 outdir='build/masters'
 Path(outdir).mkdir(exist_ok=True,parents=True)
 s.render.resolution_x=s.render.resolution_y=384
@@ -78,7 +78,7 @@ def gear(x,y,z,r,c):
   box(x+.43*r*cos(a),y+.43*r*sin(a),z+.164,.41*r,.14*r,.084,c,.023,a)
  disc(x,y,z+.189,r*.32,.165,c)
  disc(x,y,z+.278,r*.173,.037,black)
-exec(Path("objects.py").read_text())
+exec(Path(__file__).with_name("objects.py").read_text())
 def brand(key):
  if key=='torbrowser':return onion()
  if key=="firefox":return firefox()
@@ -415,7 +415,7 @@ def misc(k):
   for j in range(7):ring(-1.431,-1.599+.534*j,.146,.346,.048,silver).rotation_euler.x=1.093
   text(.129,.149,.189,'@',2.235,silver)
 produce('speed printer mouse bluetooth power battery remove sound java usb people'.split(),misc)
-exec(Path('hardware.py').read_text())
+exec(Path(__file__).with_name('hardware.py').read_text())
 def keyboard(k):
  global aluminium
  aluminium=grain('bcc2c9' if k=='keyboard' else '4f515d',(3,170,5),.72,.31)

@@ -79,7 +79,7 @@ if len(sys.argv)==1 or 'keyboard' in sys.argv or ('konsole' in sys.argv and '--i
  s.camera.data.ortho_scale=4.14
  s.render.resolution_x,s.render.resolution_y=1440,558
  texture_scene()
- s.render.filepath=str(Path('keyboard.png').resolve())
+ s.render.filepath=str(Path('preview/keyboard.png').resolve())
  b.ops.render.render(write_still=True)
  s.camera.data.ortho_scale=5.25
  s.render.resolution_x=s.render.resolution_y=512

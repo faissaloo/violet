@@ -38,7 +38,7 @@ with TemporaryDirectory() as d:
  assert '<body>OK 29' in out,out[-300:]
  print('29 distinct assets loaded and inspected')
  # Check all comparison paths as well as the two display modes.
- p.write_text('<base href="'+Path.cwd().as_uri()+'/">'+Path('lighting.html').read_text()+"""<script>
+ p.write_text('<base href="'+Path('preview').resolve().as_uri()+'/">'+Path('preview/lighting.html').read_text()+"""<script>
  window.onload=()=>{
  if(!newImage.naturalWidth||!previousRender.naturalWidth)throw Error('comparison load')
  if(models.options.length!==29)throw Error('comparison count')
@@ -57,7 +57,7 @@ with TemporaryDirectory() as d:
  out=check_output([str(chrome),'--headless','--disable-gpu','--user-data-dir='+d,'--dump-dom',p.as_uri()]).decode()
  assert '<body>Comparison OK' in out,out[-300:]
  for folder in ('icons','controls'):
-  current={f.name for f in Path(folder).glob('*.png')}
-  old={f.name for f in Path('before',folder).glob('*.png')}
+  current={f.name for f in Path('preview',folder).glob('*.png')}
+  old={f.name for f in Path('preview/before',folder).glob('*.png')}
   assert current==old and len(current)==(11 if folder=='icons' else 18)
  print('Comparison sources, selection, split and side-by-side modes verified')

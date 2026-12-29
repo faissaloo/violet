@@ -57,5 +57,5 @@ for j,line in enumerate(lines):
   svg.append(f'<text x="{x}" y="{y}" font-size="{size}">{escape(word)}</text>')
   x+=advance(word,size)+space
 svg.append('</g></svg>')
-Path('chapter.svg').write_text(''.join(svg))
-run(['inkscape','chapter.svg','-w','2048','-o','chapter.png'],check=True)
+Path('preview/chapter.svg').write_text(''.join(svg))
+run(['inkscape','preview/chapter.svg','-w','2048','-o','preview/chapter.png'],check=True)

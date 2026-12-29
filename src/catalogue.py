@@ -11,8 +11,8 @@ mapping=json.loads((build/'icons.json').read_text())
 labels={r['model']:r['name'] for r in plan if r['status']=='menu'}
 aliases=defaultdict(list)
 for name,art in mapping.items():aliases[art].append(name)
-keep=set(Path('approved.txt').read_text().split())
-original=keep|set(Path('redesigned.txt').read_text().split())
+keep=set(Path(__file__).with_name('approved.txt').read_text().split())
+original=keep|set(Path(__file__).with_name('redesigned.txt').read_text().split())
 families={'Standalone':['applications_art'],'Bundles':['portable_art'],'Classic':['classic_tools'],'Programs':['integration_art','compatibility'],'Panels':['program_art'],'Extras':['installed_art'],'Audio':['utility_art'],'Settings':['settings_art','workshop','services'],'Desktop':['desktop_art'],'Applets':['finishing'],'Utilities':['utilities'],'Signals':['signals']}
 families={'Collection':['common_web','common_studio','common_social','common_tools','common_games'],**families}
 labels.update(common_apps.labels)

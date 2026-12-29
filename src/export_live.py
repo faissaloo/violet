@@ -55,7 +55,7 @@ def export(name):
     sections = [np.vstack(groups[k]).astype('<u4') for k in sorted(groups)]
     tri=np.vstack(sections)
     png=Path(outdir,name+'.png').read_bytes()
-    if name=='network' and outdir=='controls': name='globe'
+    if name=='network' and outdir=='preview/controls': name='globe'
     data=bytearray()
     views=[]
     for chunk in [xyz.astype('<f4').tobytes(),uv.astype('<f4').tobytes(),tri.tobytes(),png]:
@@ -119,7 +119,7 @@ def export(name):
 
 # Execute the same assembly scripts, replacing only the render stage and
 # reducing tessellation on curved surfaces for the interactive mesh.
-studio=Path('studio.py').read_text().replace('vertices=96','vertices=32').replace('major_segments=96,minor_segments=16','major_segments=40,minor_segments=8')
+studio=Path(__file__).with_name('studio.py').read_text().replace('vertices=96','vertices=32').replace('major_segments=96,minor_segments=16','major_segments=40,minor_segments=8')
 studio=studio[:studio.index(' if len(sys.argv)==1 or name in sys.argv:')]+' export(name)\n'+studio[studio.index(' for o in list(root.children_recursive)'):]
 import re
 # Both series use the masters in build/masters. Only invoke each model's own builder.
@@ -130,7 +130,6 @@ for script,keys in [('miniatures.py',all_masters-series),('atelier.py',series&al
     if requested:keys &= requested
     if not keys:continue
     sys.argv=[script,'--icon-only',*sorted(keys)]
-    __file__=script
-    code=Path(script).read_text()
+    code=Path(__file__).with_name(script).read_text()
     line=next(row for row in code.splitlines() if 'studio.py' in row)
     exec(code.replace(line,"exec(studio)"))

@@ -20,7 +20,7 @@ manifest=load(backup/'manifest.json')
 # The old generic code file became sourcefile to free the launcher ID for VS Code.
 renames={'code':'sourcefile'} if models.get('code')=='bluebench' else {}
 assert {renames.get(v,v) for v in old.values()}<=set(models.values())
-assert all(models[k]==v for k,v in old.items() if v in Path('approved.txt').read_text().split() and k in models and k==v)
+assert all(models[k]==v for k,v in old.items() if v in Path(__file__).with_name('approved.txt').read_text().split() and k in models and k==v)
 work=[]
 def stage(src,dst,allow_existing=True):
     before=signature(dst)
@@ -68,7 +68,7 @@ current={r['id']:r for r in entries()}
 overrides={row['dest']:row for row in manifest['launchers']}
 edits=[]
 planned=load(build/'plan.json')
-if set(current)!={r['id'] for r in planned}:raise RuntimeError('Launcher list changed. Run rescan.py --merge and rebuild.')
+if set(current)!={r['id'] for r in planned}:raise RuntimeError('Launcher list changed. Run src/rescan.py --merge and rebuild.')
 for row in planned:
     entry=current[row['id']]
     assert row['actions']==entry['actions'],row['id']

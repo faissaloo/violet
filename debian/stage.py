@@ -8,7 +8,7 @@ import subprocess
 import sys
 import tempfile
 
-sys.path.insert(0, str(Path.cwd()))
+sys.path.insert(0, str(Path.cwd() / "src"))
 import catalog
 import pack
 import theme
@@ -31,12 +31,12 @@ def build():
     masters = Path("build/masters")
     masters.mkdir(parents=True, exist_ok=True)
     missing = {m for m in models if not (masters / (m + ".png")).is_file()}
-    first = set(Path("approved.txt").read_text().split())
+    first = set(Path("src/approved.txt").read_text().split())
     for script, keys in [("miniatures.py", missing & first), ("atelier.py", missing - first),
                          ("export_live.py", missing | {m for m in models
                           if not (live / (m + ".glb")).is_file()})]:
         if keys:
-            subprocess.run([".venv/bin/python", script, *sorted(keys)], check=True)
+            subprocess.run([".venv/bin/python", Path("src") / script, *sorted(keys)], check=True)
     theme.scheme()
     theme.decoration()
     theme.plasma_style()
