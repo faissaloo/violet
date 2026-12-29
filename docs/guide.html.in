@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Violet application design language</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f5f4fa;--view:#202127;--rail:#32333c;--frame:#42434c;--accent:#7532db;--focus:#a378ff;--light:#bdbfcb}
+body{margin:0;background:var(--view);color:var(--ink);font:16px/1.55 Hack,"DejaVu Sans Mono",monospace}
+header,.sample{background:var(--frame);border:1px solid;border-color:#a2a3af #0c0c13 #0c0c13 #a2a3af;box-shadow:inset 1px 1px #696a77,inset -1px -1px #272831}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;gap:12px;font-size:14px}
+header strong{font:16pt OCR-A,Hack,monospace;color:white}
+main{display:grid;grid-template-columns:268px minmax(0,1fr)}
+nav{background:var(--rail);border-right:1px solid #0c0c13;padding:24px 8px}
+.toc{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+nav ul{list-style:none;padding:0;margin:0}
+nav a{display:block;text-decoration:none;color:var(--ink);padding:9px 10px;font-size:14px}
+nav a[aria-current]{background:var(--accent);color:white}
+nav a:hover{text-decoration:underline}
+article{width:100%;max-width:1150px;margin:0 auto;padding:32px clamp(16px,4vw,68px) 80px;overflow-wrap:anywhere}
+h1,h2,h3{color:#fff;line-height:1.25;scroll-margin:16px}
+h1{font-size:clamp(24px,3vw,36px);margin:0}
+h2{border-top:1px solid #676873;font-size:23px;padding-top:20px;margin:48px 0 18px}
+h3{font-size:18px;color:#d4baff;margin:28px 0 10px}
+p,li{max-width:86ch}
+article li{margin:.6em 0}
+img{max-width:100%;height:auto;display:block;margin:20px 0}
+a{color:#d4baff;text-underline-offset:3px}
+a:hover{color:#c3a2ff}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;box-shadow:0 0 0 3px #1b1b21}
+.table{overflow:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+td,th{padding:9px 12px;vertical-align:top;border:1px solid #484955}
+th{background:var(--frame)}
+tr:nth-child(even){background:#292a33}
+code{white-space:nowrap;font:inherit}
+code i{display:inline-block;vertical-align:middle;width:32px;height:18px;border:1px solid #90909d;margin-right:8px}
+.sample{display:flex;flex-wrap:wrap;gap:16px;padding:18px;align-items:center;margin-top:24px}
+input{accent-color:var(--accent);width:18px;height:18px;vertical-align:middle}
+button{font:inherit;padding:4px 12px;border:2px solid;border-color:#a2a3af #0c0c13 #0c0c13 #a2a3af;background:#676873;color:white;border-radius:0}
+button:enabled:hover{text-decoration:underline;text-decoration-color:#c3a2ff}
+button:active:enabled{border-color:#0c0c13 #a2a3af #a2a3af #0c0c13}
+button:disabled{color:#bdbfcb;background:#42434c}
+output,.note{font-size:14px;color:var(--light)}
+@media(max-width:900px){main{display:block}nav{padding:8px}.toc{max-height:none}.toc ul{display:flex;flex-wrap:wrap}nav a{padding:6px;font-size:13px}article{padding-top:22px}td,th{padding:6px;font-size:13px}}
+@media print{header,nav,.sample,.note{display:none}main{display:block}body,article{color:#111;background:white;font-size:10pt;padding:0}h1,h2,h3,a,th,td{color:#111;background:white}h1,h2,h3{break-after:avoid}tr,img{break-inside:avoid}.table{overflow:visible}table{font-size:9pt}code i{print-color-adjust:exact}}
+</style>
+<header><strong>Violet</strong><a href="DESIGN.md">Markdown source</a></header>
+<main><nav aria-label="Chapters">@@NAV@@</nav><article>@@GUIDE@@</article></main>
+<script>
+const headings=[...document.querySelectorAll('h2')];
+function track(){
+ const current=headings.filter(h=>h.getBoundingClientRect().top<100).pop();
+ document.querySelectorAll('nav a').forEach(a=>{
+  if(current && a.hash==='#'+current.id)a.setAttribute('aria-current','location');
+  else a.removeAttribute('aria-current');
+ });
+}
+addEventListener('scroll',track);track();
+const check=document.querySelector('.sample input');
+const [restore,apply]=document.querySelectorAll('.sample button');
+const message=document.querySelector('output');
+let saved=check.checked;
+function refresh(){
+ apply.disabled=check.checked===saved;
+ message.value=apply.disabled?'No pending changes':'Unsaved changes';
+}
+check.onchange=refresh;
+restore.onclick=()=>{check.checked=true;refresh()};
+apply.onclick=()=>{saved=check.checked;refresh();message.value='Applied in this example';check.focus()};
+</script>
+</html>

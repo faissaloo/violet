@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Violet application design language</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f5f4fa;--view:#202127;--rail:#32333c;--frame:#42434c;--accent:#7532db;--focus:#a378ff;--light:#bdbfcb}
+body{margin:0;background:var(--view);color:var(--ink);font:16px/1.55 Hack,"DejaVu Sans Mono",monospace}
+header,.sample{background:var(--frame);border:1px solid;border-color:#a2a3af #0c0c13 #0c0c13 #a2a3af;box-shadow:inset 1px 1px #696a77,inset -1px -1px #272831}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;gap:12px;font-size:14px}
+header strong{font:16pt OCR-A,Hack,monospace;color:white}
+main{display:grid;grid-template-columns:268px minmax(0,1fr)}
+nav{background:var(--rail);border-right:1px solid #0c0c13;padding:24px 8px}
+.toc{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+nav ul{list-style:none;padding:0;margin:0}
+nav a{display:block;text-decoration:none;color:var(--ink);padding:9px 10px;font-size:14px}
+nav a[aria-current]{background:var(--accent);color:white}
+nav a:hover{text-decoration:underline}
+article{width:100%;max-width:1150px;margin:0 auto;padding:32px clamp(16px,4vw,68px) 80px;overflow-wrap:anywhere}
+h1,h2,h3{color:#fff;line-height:1.25;scroll-margin:16px}
+h1{font-size:clamp(24px,3vw,36px);margin:0}
+h2{border-top:1px solid #676873;font-size:23px;padding-top:20px;margin:48px 0 18px}
+h3{font-size:18px;color:#d4baff;margin:28px 0 10px}
+p,li{max-width:86ch}
+article li{margin:.6em 0}
+img{max-width:100%;height:auto;display:block;margin:20px 0}
+a{color:#d4baff;text-underline-offset:3px}
+a:hover{color:#c3a2ff}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;box-shadow:0 0 0 3px #1b1b21}
+.table{overflow:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+td,th{padding:9px 12px;vertical-align:top;border:1px solid #484955}
+th{background:var(--frame)}
+tr:nth-child(even){background:#292a33}
+code{white-space:nowrap;font:inherit}
+code i{display:inline-block;vertical-align:middle;width:32px;height:18px;border:1px solid #90909d;margin-right:8px}
+.sample{display:flex;flex-wrap:wrap;gap:16px;padding:18px;align-items:center;margin-top:24px}
+input{accent-color:var(--accent);width:18px;height:18px;vertical-align:middle}
+button{font:inherit;padding:4px 12px;border:2px solid;border-color:#a2a3af #0c0c13 #0c0c13 #a2a3af;background:#676873;color:white;border-radius:0}
+button:enabled:hover{text-decoration:underline;text-decoration-color:#c3a2ff}
+button:active:enabled{border-color:#0c0c13 #a2a3af #a2a3af #0c0c13}
+button:disabled{color:#bdbfcb;background:#42434c}
+output,.note{font-size:14px;color:var(--light)}
+@media(max-width:900px){main{display:block}nav{padding:8px}.toc{max-height:none}.toc ul{display:flex;flex-wrap:wrap}nav a{padding:6px;font-size:13px}article{padding-top:22px}td,th{padding:6px;font-size:13px}}
+@media print{header,nav,.sample,.note{display:none}main{display:block}body,article{color:#111;background:white;font-size:10pt;padding:0}h1,h2,h3,a,th,td{color:#111;background:white}h1,h2,h3{break-after:avoid}tr,img{break-inside:avoid}.table{overflow:visible}table{font-size:9pt}code i{print-color-adjust:exact}}
+</style>
+<header><strong>Violet</strong><a href="DESIGN.md">Markdown source</a></header>
+<main><nav aria-label="Chapters"><div class="toc">
+<ul>
+<li><a href="#1-start-with-the-work">1. Start with the work</a></li>
+<li><a href="#2-build-the-window">2. Build the window</a></li>
+<li><a href="#3-choose-colours-by-role">3. Choose colours by role</a></li>
+<li><a href="#4-type-and-wording">4. Type and wording</a></li>
+<li><a href="#5-communicate-state">5. Communicate state</a></li>
+<li><a href="#6-violet-in-practice">6. Violet in practice</a></li>
+<li><a href="#7-review-before-shipping">7. Review before shipping</a></li>
+<li><a href="#8-artwork-and-frames">8. Artwork and frames</a></li>
+</ul>
+</div>
+</nav><article><h1 id="violet-application-design-language">Violet application design language</h1>
+<p>Violet gives the work area a quiet charcoal background, gives controls a clear physical edge, and lets a few carefully modelled objects carry the identity of each application. A user should be able to tell <strong>where they are, what is selected and what will happen next</strong> without moving the pointer.</p>
+<p>Use this guide for desktop applications, settings windows, utilities and Plasma widgets. The <a href="native_preview.py">native Qt example</a> is the reference for window structure. <a href="theme.py">theme.py</a> defines the shipped colours and frames. The layout measurements below are starting points for new designs. Follow the user's font, scale, accessibility and window manager settings.</p>
+<p><img alt="Native Violet file browser with navigation, location, search, selected place, selected object and status" src="docs/reference/native.png" /></p>
+<p>In this window, <strong>Applications</strong> is the current place. <strong>Dolphin</strong> is the selected object. The status line confirms both the selection and the number of results. The folder stays recognisable because selection changes the label, leaving the artwork intact.</p>
+<h2 id="1-start-with-the-work">1. Start with the work</h2>
+<p>Sketch the window in greyscale first. Place the content, give it a stable origin and put frequent actions beside the things they affect. Add violet for state. Add physical detail where it helps someone recognise an object or read an instrument.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Application</th>
+<th>Give the most space to</th>
+<th>Keep close at hand</th>
+<th>When space runs out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser or library</td>
+<td>Files, tracks or search results</td>
+<td>Location, search, view mode and selection count</td>
+<td>Collapse places into a labelled menu. Preserve the path and search.</td>
+</tr>
+<tr>
+<td>Editor</td>
+<td>Document or canvas</td>
+<td>Open, save, undo and relevant tools</td>
+<td>Hide inspectors before reducing the canvas. Keep unsaved state visible.</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>A labelled column of controls with short explanations</td>
+<td>Current category, defaults and save behaviour</td>
+<td>Stack labels above fields. Keep the acknowledgement or apply action reachable.</td>
+</tr>
+<tr>
+<td>Instrument or widget</td>
+<td>The reading, time or playing item</td>
+<td>Its units, mode and essential controls</td>
+<td>Drop secondary readings first. Offer a larger view for detailed interaction.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Use one main surface.</strong> Group related controls with alignment, a gap or a single rule. Avoid a stack of individually framed cards. A docked inspector can have a divider and its own title. It rarely needs another toolbar, shadow and outer bevel.</p>
+<p><strong>Keep ornament in the right place.</strong> Cherry Terrace uses violet stone, brass inlay and flowering trees across an open landscape. Keep that detail on the <a href="wallpapers/cherry-terrace.png">desktop</a>. Application backgrounds stay opaque and flat. A photograph, album cover, gauge or rendered icon can be rich in colour and material.</p>
+<h2 id="2-build-the-window">2. Build the window</h2>
+<p>Let the window manager draw the outer frame. Use a centred, concise title such as <strong>Notes.txt — Violet Editor</strong>. Show modified state through the toolkit's document-modified convention. Keep the title bar the same tone as the window. Respect the configured order and placement of window buttons.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menu and toolbar</td>
+<td>Group navigation, location, view controls and search in that order for a browser. Use one separator between distinct groups. Put less common actions in menus with visible shortcuts.</td>
+</tr>
+<tr>
+<td>Places</td>
+<td>Keep a stable order and one current location. Align icon and label baselines. Let the user resize or hide the pane.</td>
+</tr>
+<tr>
+<td>Work area</td>
+<td>Give lists, grids and canvases the darkest large surface. Keep the same selection and scroll anchor when switching views.</td>
+</tr>
+<tr>
+<td>Inspector</td>
+<td>Keep edits beside their preview. If nothing is selected, explain what can be inspected.</td>
+</tr>
+<tr>
+<td>Status line</td>
+<td>Show scope, selection, counts and background activity. Put a validation error next to the field that needs attention.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="spacing-and-scale">Spacing and scale</h3>
+<p>Use logical pixels for layout, points for type and device pixels for the final raster. Prefer the native toolkit's metrics when it supplies the control.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Starting measure</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 px</td>
+<td>Gap inside an icon and label pair, or between related toolbar controls</td>
+</tr>
+<tr>
+<td>8 px</td>
+<td>Space between related fields or command groups</td>
+</tr>
+<tr>
+<td>12–16 px</td>
+<td>Window content inset and separation of sections</td>
+</tr>
+<tr>
+<td>28–32 px</td>
+<td>Starting height for compact rows and controls. Grow to fit the font, focus indicator and padding.</td>
+</tr>
+<tr>
+<td>32 px</td>
+<td>Toolbar artwork in the native example. The button's clickable area extends beyond the image.</td>
+</tr>
+<tr>
+<td>200–220 px</td>
+<td>Initial places pane at normal scale. Let longer translations and user resizing change it.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="native_preview.py">native example</a> uses 30 px place icons, 126 px grid artwork and 172 × 177 px cells. Treat these as one tested composition. For a smaller window, reduce columns and move secondary tools to overflow before shrinking labels. Preserve the item under focus during reflow.</p>
+<h2 id="3-choose-colours-by-role">3. Choose colours by role</h2>
+<p>Use the active system palette for native controls. These sRGB values describe Violet at its default settings. The same colour can have a different job on another surface.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Surface or cue</th>
+<th>Colour</th>
+<th>Where to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Window and header</td>
+<td><code><i aria-hidden="true" style="background:#42434c"></i>#42434c</code></td>
+<td>Frame, menu, toolbar and status area</td>
+</tr>
+<tr>
+<td>Secondary surface</td>
+<td><code><i aria-hidden="true" style="background:#32333c"></i>#32333c</code></td>
+<td>Places, sidebar or inspector background</td>
+</tr>
+<tr>
+<td>View</td>
+<td><code><i aria-hidden="true" style="background:#202127"></i>#202127</code></td>
+<td>Main work area</td>
+</tr>
+<tr>
+<td>Alternate view</td>
+<td><code><i aria-hidden="true" style="background:#292a33"></i>#292a33</code></td>
+<td>Optional alternating rows in dense tables</td>
+</tr>
+<tr>
+<td>Inset</td>
+<td><code><i aria-hidden="true" style="background:#1b1b21"></i>#1b1b21</code></td>
+<td>Text entry, recessed wells and tooltips</td>
+</tr>
+<tr>
+<td>Button</td>
+<td><code><i aria-hidden="true" style="background:#676873"></i>#676873</code></td>
+<td>Raised command face</td>
+</tr>
+<tr>
+<td>Selection</td>
+<td><code><i aria-hidden="true" style="background:#7532db"></i>#7532db</code></td>
+<td>Current item, selected text and progress fill</td>
+</tr>
+<tr>
+<td>Keyboard focus</td>
+<td><code><i aria-hidden="true" style="background:#a378ff"></i>#a378ff</code></td>
+<td>Visible outline on a dark surround</td>
+</tr>
+<tr>
+<td>Hover</td>
+<td><code><i aria-hidden="true" style="background:#c3a2ff"></i>#c3a2ff</code></td>
+<td>Restrained edge or underline on a pointed-at control</td>
+</tr>
+<tr>
+<td>Main text</td>
+<td><code><i aria-hidden="true" style="background:#f5f4fa"></i>#f5f4fa</code></td>
+<td>Labels and content on dark surfaces</td>
+</tr>
+<tr>
+<td>Secondary text</td>
+<td><code><i aria-hidden="true" style="background:#bdbfcb"></i>#bdbfcb</code></td>
+<td>Metadata or supporting text on dark surfaces</td>
+</tr>
+<tr>
+<td>Bright text</td>
+<td><code><i aria-hidden="true" style="background:#ffffff"></i>#ffffff</code></td>
+<td>Selected text, button text and active title</td>
+</tr>
+<tr>
+<td>Link</td>
+<td><code><i aria-hidden="true" style="background:#d4baff"></i>#d4baff</code></td>
+<td>Underlined navigation within content</td>
+</tr>
+<tr>
+<td>Negative</td>
+<td><code><i aria-hidden="true" style="background:#ff9685"></i>#ff9685</code></td>
+<td>Error with a reason and a recovery action</td>
+</tr>
+<tr>
+<td>Positive</td>
+<td><code><i aria-hidden="true" style="background:#8fe0bc"></i>#8fe0bc</code></td>
+<td>Confirmed result with a word or symbol</td>
+</tr>
+<tr>
+<td>Neutral</td>
+<td><code><i aria-hidden="true" style="background:#ffecb3"></i>#ffecb3</code></td>
+<td>Attention or pending state with an explanation</td>
+</tr>
+</tbody>
+</table></div>
+<p>The solid desktop fallback is <code><i aria-hidden="true" style="background:#251b3b"></i>#251b3b</code>. The dock shelf is <code><i aria-hidden="true" style="background:#5e5c70"></i>#5e5c70</code>. Neither is a general-purpose panel fill. Reserve brass, coloured enamel and polished metal for objects and meaningful instrument markings.</p>
+<p><strong>Contrast matters at the boundary.</strong> White on the violet selection measures 6.49 to 1. The focus colour against the window measures 3.13 to 1, but against the button face it measures only 1.76 to 1. Draw the focus ring outside the button with a dark gap. A selected item with focus still needs both cues. On bright faces use the palette's appropriate foreground role.</p>
+<h3 id="edges-and-depth">Edges and depth</h3>
+<p>Light falls from the upper left. Use the native frame as the reference for depth. The panel and square caption buttons have two steps. Interior separators have one thin line. Keep corners square.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Edge</th>
+<th>Outer line</th>
+<th>Inner line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top and left</td>
+<td><code><i aria-hidden="true" style="background:#a2a3af"></i>#a2a3af</code></td>
+<td><code><i aria-hidden="true" style="background:#696a77"></i>#696a77</code></td>
+</tr>
+<tr>
+<td>Bottom and right</td>
+<td><code><i aria-hidden="true" style="background:#0c0c13"></i>#0c0c13</code></td>
+<td><code><i aria-hidden="true" style="background:#272831"></i>#272831</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Reverse the light and dark edges for a pressed surface. An entry field stays inset when it gains focus. Draw its focus indicator separately. Avoid glossy gradients, blurred shadows, pills and brushed textures on general controls.</p>
+<p><img alt="Native Violet panel showing stepped frame edges" src="docs/reference/panel.png" /></p>
+<h2 id="4-type-and-wording">4. Type and wording</h2>
+<p>Use KDE font roles. The workstation reference uses <strong>Hack 12 pt</strong> for ordinary labels and toolbars, <strong>Hack 11 pt</strong> for menus, small and fixed text, and <strong>OCR-A 16 pt</strong> for the active window title. Reserve the display face for titles. Use weight and spacing to distinguish section headings. Prefer the configured fallback for missing glyphs.</p>
+<ul>
+<li>Use sentence case and specific verbs. <strong>Remove city</strong> explains more than <strong>OK</strong>. Add an ellipsis when the command requires another choice, as in <strong>Export…</strong>.</li>
+<li>Give every field a persistent label. A placeholder may illustrate an input. Keep units visible and align numeric values by their end or decimal point.</li>
+<li>Preserve extensions when shortening filenames. Show the full path on demand and expose the complete accessible name.</li>
+<li>Allow translated labels to wrap. Check wide monospace text, Arabic names mixed with times and paths, and right-to-left layouts. Mirror directional navigation while keeping media symbols and printed artwork intact.</li>
+</ul>
+<h2 id="5-communicate-state">5. Communicate state</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Appearance and behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Available</td>
+<td>Raised face or recognisable toolbar action. Provide a name and shortcut where applicable.</td>
+</tr>
+<tr>
+<td>Hovered</td>
+<td>Highlight the edge without moving content. Leave keyboard focus where it is.</td>
+</tr>
+<tr>
+<td>Focused</td>
+<td>Draw a persistent outline around the keyboard target. Keep it visible on selected rows.</td>
+</tr>
+<tr>
+<td>Pressed</td>
+<td>Invert the bevel while held. Releasing outside cancels a normal button.</td>
+</tr>
+<tr>
+<td>Checked</td>
+<td>Retain an inset face and a check or other persistent mark. Expose checked state to assistive technology.</td>
+</tr>
+<tr>
+<td>Selected</td>
+<td>Fill the relevant row, text or grid label with violet and use white text. Keep the object and its colours legible.</td>
+</tr>
+<tr>
+<td>Disabled</td>
+<td>Use the toolkit's disabled palette, omit hover and explain prerequisites nearby if the reason is unclear.</td>
+</tr>
+<tr>
+<td>Busy</td>
+<td>Keep the affected content visible. Name the operation, show progress when measurable and offer cancellation when safe.</td>
+</tr>
+</tbody>
+</table></div>
+
+<section class="sample" aria-label="Interactive button example">
+<label><input type="checkbox" checked> Show file extensions</label>
+<button type="button">Restore defaults</button>
+<button type="button" disabled>Apply</button>
+<output aria-live="polite">No pending changes</output>
+</section>
+<p class="note">Try Tab, Space and Apply. This example keeps its settings in this page only.</p>
+<h3 id="controls-and-keyboard-behaviour">Controls and keyboard behaviour</h3>
+<p>Use a button for an action, a checkbox for an independent choice and radio buttons for one of a few mutually exclusive options. Use a labelled list or combo box for a longer set. Pair a slider with a readable value and keyboard adjustment. Tooltips can explain unfamiliar controls. They must never be the only way to discover an essential action.</p>
+<p>Follow platform shortcuts. Tab moves between groups, arrows navigate within a list or radio group, Space toggles and Enter activates the current action. Escape dismisses a transient layer and returns focus to its invoker. Keep multi-selection conventions and provide a keyboard equivalent for drag operations. Use real semantic controls and label icon-only buttons. Announce meaningful changes without reading every progress tick.</p>
+<p><strong>Search example.</strong> Ctrl+F focuses Search. Typing filters the current location. Show the result count. If nothing matches, show <strong>No tracks match “winter”</strong> and <strong>Clear search</strong>. Restore the previous selection when clearing if it still exists. An empty library instead offers <strong>Choose music folder…</strong>. A failed scan keeps the chosen path and offers <strong>Retry</strong>.</p>
+<h3 id="dialogs-and-recovery">Dialogs and recovery</h3>
+<ul>
+<li>Choose one settings model per surface. Apply reversible display choices immediately or collect changes behind <strong>Apply</strong> and <strong>Cancel</strong>. Make the behaviour clear before the first edit.</li>
+<li>For irreversible operations, name the affected item and consequence. Use <strong>Delete recording</strong> and <strong>Cancel</strong>. Give initial focus to the safe choice. Prefer undo for routine reversible changes.</li>
+<li>Preserve user input on failure. For example, <strong>Couldn’t save Notes.txt. The folder is read-only.</strong> Offer <strong>Save as…</strong>. Keep the unsaved document open.</li>
+<li>Keep motion brief and purposeful. A drag preview may show a new insertion point. An idle button stays still. Respect reduced motion and provide a static equivalent for animated feedback.</li>
+</ul>
+<h2 id="6-violet-in-practice">6. Violet in practice</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Example</th>
+<th>What to carry into another application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="plank-reloaded/violet/plasma/README.md">World Clock</a></td>
+<td>The dial can use gold and violet to encode time. Keep the city, time and day difference readable as text. Separate the featured clock from editing the city list.</td>
+</tr>
+<tr>
+<td><a href="plank-reloaded/violet/plasma/README.md">Stereo</a></td>
+<td>Give transport controls a stable position. Distinguish playing, selected and queued tracks even when the same row has all three states. A counter or labelled marker complements colour.</td>
+</tr>
+<tr>
+<td><a href="plank-reloaded/violet/README.md">Dock</a></td>
+<td>Use a live model or reflection where it helps identify a launcher. In a normal window, use the static themed icon. Preserve the same identity across both.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For <strong>Qt and KDE</strong>, use native actions, palette groups, font roles, standard dialogs and themed icon lookup. Let KWin own decorations. For <strong>GTK</strong>, request the same icon names and respect the installed widget style. Violet's GTK integration configures icons only. For <strong>Plasma</strong>, test the compact and expanded forms with the panel on each supported edge. For a <strong>custom surface</strong>, implement focus, keyboard traversal, text scaling and accessibility roles alongside drawing the controls.</p>
+<h2 id="7-review-before-shipping">7. Review before shipping</h2>
+<ul>
+<li>[ ] Identify the primary task, current location, selection and keyboard target in one glance.</li>
+<li>[ ] At the smallest supported size and with larger system fonts, reach every action without clipping. Check normal, fractional and double scaling.</li>
+<li>[ ] Complete the main task with only the keyboard. Verify focus return, accessible names and an alternative to drag or hover.</li>
+<li>[ ] Exercise first launch, empty, no match, busy, success, failure, cancellation and reopening with saved preferences.</li>
+<li>[ ] Check long labels, bidirectional text, many items and one item. Cover colour cues and confirm that state remains understandable.</li>
+<li>[ ] Compare the result with the native window at normal desktop scale. Check the icon in the launcher, task manager, app window and dock.</li>
+</ul>
+<h2 id="8-artwork-and-frames">8. Artwork and frames</h2>
+<p>Use <a href="preview.png">the original desktop study</a>, the lower row of <a href="lighting.png">the lighting comparison</a> and <a href="devices.png">the device sheet</a> for direction. The <a href="docs/reference/native.png">native window</a> and <a href="docs/reference/panel.png">panel</a> take precedence for bevels. Violet combines the photographic miniatures of Snow Leopard with the compact, square controls of Windows 2000.</p>
+<p>Preserve the forty objects in <a href="approved.txt">approved.txt</a>. Consult the <a href="docs/reference/objects.png">object sheet</a> and the local catalogue generated by <a href="catalogue.py">catalogue.py</a>. Share aliases between launchers of one program and related controls.</p>
+<p>Plasma hides borders that touch the screen edge. Draw the missing steps inside the centre element of the corresponding directional SVG prefix. Check both normal and solid panel artwork with the launcher visible.</p>
+<h3 id="objects">Objects</h3>
+<ul>
+<li>Give each application a recognisable silhouette and a physical purpose. Use modern equipment where appropriate. Examples include a solar scientific calculator showing τ, an M.2 SSD, a digital clock and a CD jewel case. Use real key spacing and Programmer Dvorak legends on every keyboard.</li>
+<li>Model the side and back edges, joints and fasteners. Vary roughness, grain, reflections and relief with the material. Keep paper matte, metal directional and glass transmissive. The house has glazed, warmly lit windows and a proportionate panelled door. Use the same depth and finish for toolbar and sidebar icons.</li>
+<li>Use the machined silver Ubuntu Circle of Friends for Meta. Use colours and materials to suggest application identity. Build the object from its own geometry. Never mount an imported application logo on a disc, medallion or tile. Avoid gratuitous inscriptions.</li>
+<li>No creatures, animal silhouettes, mascots, faces or characters in any icon, including settings, crash reports, tiny badges and alternate states. Use a flamework globe for Firefox, a folded airmail plane for Telegram, a lightning-sealed envelope for Thunderbird, and a locked wallet for Sparrow. Emphasise the function even at 22 px. The Ubuntu launcher remains the explicit geometric brand mark.</li>
+<li>Use the opening of Emily Brontë’s <em>Wuthering Heights</em> on literary pages. Set enough type to read as a real page. Reserve the <em>Three Cheers for Sweet Revenge</em> reference and sculpted rose petals for the music collection. Leave unrelated equipment free of both references.</li>
+</ul>
+<h3 id="render-and-review">Render and review</h3>
+<p>For icon renders, use the shared Blender Cycles setup in <code>studio.py</code>. Keep the interior HDR window light, broad key from upper left, cool rim, AgX contrast and transparent film. Keep up to eight bounces and adaptive sampling. Review reflections under daylight, especially on dark glass. Avoid a shared clear coat or global brightness filter.</p>
+<p>Inspect masters against charcoal, then check 16, 22, 32, 48 and 128 px on the desktop. Preserve a clear outline, meaningful differences between neighbouring apps and a little transparent padding. Test pressed and inactive states and verify actual icon lookup by desktop ID. Keep installed files per user and preserve panel layout, keyboard settings and fonts.</p>
+<h3 id="toolkit-coverage">Toolkit coverage</h3>
+<p>Give each distinct graphical program a model, including standalone tools and hidden launchers. Check the desktop ID, icon field, executable name, window class and any tray variants against the same design. Where independent programs request a shared icon, use per-user launcher icon fields to distinguish them. Keep the commands, file associations and menu layout intact. Check the resulting names in both the PNG theme and the dock's mesh directory.</p>
+<p>Keep GTK and KDE on Violet together. Inspect the actual icon name at the point of use, especially for PulseAudio streams, applets and System Settings modules. Multiple names for one function may share art. Give unrelated functions separate models even when their launchers originally reused an icon name. A toolkit requesting one name for several functions can display only one themed asset at that lookup.</p>
+<p>Check an applet's named SVG elements as well as the freedesktop theme. Keep the battery gauge aligned across all eleven readings and verify the charging and unavailable overlays. Preserve signal strength and distinguish unlocked, secured, limited and disconnected states at panel scale. Test both the smallest GTK and KDE controls and a larger catalogue view.</p></article></main>
+<script>
+const headings=[...document.querySelectorAll('h2')];
+function track(){
+ const current=headings.filter(h=>h.getBoundingClientRect().top<100).pop();
+ document.querySelectorAll('nav a').forEach(a=>{
+  if(current && a.hash==='#'+current.id)a.setAttribute('aria-current','location');
+  else a.removeAttribute('aria-current');
+ });
+}
+addEventListener('scroll',track);track();
+const check=document.querySelector('.sample input');
+const [restore,apply]=document.querySelectorAll('.sample button');
+const message=document.querySelector('output');
+let saved=check.checked;
+function refresh(){
+ apply.disabled=check.checked===saved;
+ message.value=apply.disabled?'No pending changes':'Unsaved changes';
+}
+check.onchange=refresh;
+restore.onclick=()=>{check.checked=true;refresh()};
+apply.onclick=()=>{saved=check.checked;refresh();message.value='Applied in this example';check.focus()};
+</script>
+</html>

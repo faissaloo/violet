@@ -31,7 +31,7 @@ onresize=fit;fit()
 <script>
 function symbol(id){return '<img class="control" draggable="false" alt="" src="controls/'+id+'.png">'}
 function buttons(...ids){return ids.map(id=>'<button class="'+(id==='grid'?'active':'')+'" style="'+(id==='forward'?'opacity:.5':'')+'">'+symbol(id)+'</button>').join('')}
-document.querySelector('.bar').innerHTML=buttons('back','forward','up')+'<div class="sep"></div>'+buttons('home')+'<div class="path">'+symbol('desktop')+' Computer '+symbol('next')+symbol('apps')+' Applications</div>'+buttons('grid','list')+'<div class="search">'+symbol('search')+'<input type="search" aria-label="Search applications" placeholder="Search"></div>' 
+document.querySelector('.bar').innerHTML=buttons('back','forward','up')+'<div class="sep"></div>'+buttons('home')+'<div class="path">'+symbol('desktop')+' Computer '+symbol('next')+symbol('apps')+' Applications</div>'+buttons('grid','list')+'<div class="search">'+symbol('search')+'<input type="search" aria-label="Search applications" placeholder="Search"></div>'
 const pic=id=>'<img draggable="false" src="icons/'+id+'.png">'
 let menu=''
 for(let [id,title] of [['','Places'],['home','Home'],['desktop','Desktop'],['docs','Documents'],['download','Downloads'],['apps','Applications'],['trash','Trash'],['','Remote'],['network','Network'],['','Devices'],['partitionmanager','System']]){
