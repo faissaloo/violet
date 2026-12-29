@@ -1,6 +1,6 @@
 """Botanical geometry in sleeve-local coordinates. Each bloom has its own phyllotaxis."""
 import random
-def patch(name,nu,nv,position,materials,thickness):
+def botanical_patch(name,nu,nv,position,materials,thickness):
  verts=[position(2*i/nu-1,j/nv) for j in range(nv+1) for i in range(nu+1)]
  faces=[]
  for j in range(nv):
@@ -42,7 +42,7 @@ def botanical():
   def shape(u,t):
    w=m.sin(pi*t)**.82
    return (.254*w*u*(1+.049*m.sin(88*t)),t,.11*w*(1-.68*abs(u))+.072*t+.019*u*m.sin(9*t))
-  patch('Lamina',18,93,shape,[leaf,leaf],.004)
+  botanical_patch('Lamina',18,93,shape,[leaf,leaf],.004)
   def rib(first,last,r):
    x,y,z=first
    X,Y,Z=last
@@ -80,7 +80,7 @@ def botanical():
     z-=.04*m.exp(-((u-.14*m.sin(phase))/.119)**2)*roll
     return (r*m.cos(a),r*m.sin(a),z)
    color=reds[min(6,int(1+q*4+rng.uniform(-1,2)))]
-   patch('Rose petal',46,35,shape,[color,rim],.0038)
+   botanical_patch('Rose petal',46,35,shape,[color,rim],.0038)
  rose(-.965,.196,.776,(.062,-.049,.43),14)
  rose(-1.296,-.974,.444,(-.145,.128,-.63),27)
  g=sleeve
